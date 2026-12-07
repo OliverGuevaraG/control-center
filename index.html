@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#1c1c1e">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Centro de Mando">
@@ -1971,7 +1971,7 @@ header{margin-bottom:10px}
 .sv-dl{display:flex;flex-direction:column;gap:4px;font-size:11.5px;color:var(--text-secondary)}
 #fin-suggest{margin:10px 0 4px;width:100%}
 .fin-tip{font-size:12px;color:var(--text-secondary);margin:2px 0 10px;line-height:1.45}
-.mobile-bottom-nav{grid-template-columns:repeat(7,1fr)!important}
+.mobile-bottom-nav{grid-template-columns:repeat(6,1fr)!important}
 .mobile-bottom-nav button{font-size:8.5px!important}
 .quick-expense-tools{flex-direction:column!important;align-items:flex-start!important;gap:2px}#expense-batch-btn,.fin-go{margin:4px 0!important;padding-left:0!important}
 
@@ -2220,6 +2220,53 @@ details.cd-new>summary{cursor:pointer;padding:13px 0;font-size:14.5px;font-weigh
 .cd-days{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .cd-days label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text-tertiary)}
 .cd-form input,.cd-act .cd-in{background:var(--bg-card);color:var(--text-primary);border:1px solid var(--border);border-radius:10px;padding:0 12px;font:inherit;height:42px}
+
+</style>
+<style id="v12-css">
+/* ===== V12: iPhone (zoom, zonas seguras), menú y celebraciones ===== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulation}
+@media (max-width:760px){
+  input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file]),select,textarea{font-size:16px!important}
+  body{padding-top:env(safe-area-inset-top)}
+  .cc-sheet{max-height:90vh;max-height:90dvh}
+  .mobile-bottom-nav{grid-template-columns:repeat(6,1fr)!important;gap:0!important;padding-left:max(6px,env(safe-area-inset-left))!important;padding-right:max(6px,env(safe-area-inset-right))!important}
+  .mobile-bottom-nav button{font-size:10px!important;padding:7px 0 5px!important;min-height:50px;letter-spacing:.01em}
+  .mobile-bottom-nav .nav-ico{font-size:0!important;margin-bottom:3px!important}
+  .mobile-bottom-nav .nav-ico svg{width:23px;height:23px;display:block;margin:0 auto;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .mobile-bottom-nav button.active{color:var(--accent-light,var(--accent))!important}
+  .mobile-bottom-nav button.active .nav-ico svg{stroke-width:2}
+}
+/* calendario: días con meta cumplida */
+.cal-cell{position:relative}
+.cal-cell .cal-met{position:absolute;top:2px;right:4px;font-size:10px;line-height:1;font-weight:800;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.cal-cell.cal-full{border-color:#ffd60a!important;box-shadow:0 0 0 1px #ffd60a inset,0 0 10px rgba(255,214,10,.25)}
+.cal-cell.cal-full .cal-met{color:#ffd60a}
+.cal-cell .cal-ach{position:absolute;left:3px;bottom:2px;font-size:9px;line-height:1}
+.cal-cell.cal-live{border-style:dashed}
+.cal-legend .lg-ico{font-weight:800;font-size:11px}
+.cal-legend .lg-ico.met{color:var(--accent-light,var(--accent))}
+.cal-legend .lg-ico.full{color:#ffd60a}
+.cal-met-count{margin-top:10px;font-size:12px;color:var(--text-secondary);text-align:right}
+.cal-met-count b{color:var(--text);font-weight:700}
+/* celebración */
+.cele-canvas{position:fixed;inset:0;z-index:400;pointer-events:none}
+.cele-banner{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translate(-50%,-140%);z-index:401;width:min(92vw,420px);display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:20px;background:color-mix(in srgb,var(--bg-elevated,#1c1c1e) 92%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--border-strong,rgba(255,255,255,.14));box-shadow:0 12px 40px rgba(0,0,0,.45);color:var(--text);cursor:pointer;transition:transform .45s cubic-bezier(.2,1.2,.3,1),opacity .3s}
+.cele-banner.show{transform:translate(-50%,0)}
+.cele-banner.gold{border-color:#ffd60a;box-shadow:0 12px 40px rgba(0,0,0,.45),0 0 26px rgba(255,214,10,.28)}
+.cele-ico{font-size:34px;line-height:1;animation:celePop .7s cubic-bezier(.2,1.6,.3,1) both}
+.cele-txt b{display:block;font-size:16px;letter-spacing:-.01em}
+.cele-txt span{display:block;font-size:13px;color:var(--text-secondary);margin-top:2px}
+@keyframes celePop{0%{transform:scale(.2) rotate(-25deg)}100%{transform:scale(1) rotate(0)}}
+@media (prefers-reduced-motion:reduce){.cele-banner{transition:opacity .2s}.cele-ico{animation:none}}
+/* iPhone: el calendario y la tendencia no deben ensanchar la tarjeta */
+.analytics-cal,.analytics-trend{min-width:0}
+.calendar-weekdays,.calendar-grid{grid-template-columns:repeat(7,minmax(0,1fr))!important}
+@media (max-width:760px){
+  .analytics-split{grid-template-columns:minmax(0,1fr)!important}
+  .cal-legend{flex-wrap:wrap;justify-content:flex-start!important;row-gap:6px}
+  .cal-met-count{text-align:left}
+  .trend-toolbar{flex-wrap:wrap;gap:8px}
+}
 
 </style>
 </head>
@@ -2513,7 +2560,11 @@ details.cd-new>summary{cursor:pointer;padding:13px 0;font-size:14.5px;font-weigh
       <span>Bajo</span><span class="legend-swatch cal-low"></span>
       <span>Medio</span><span class="legend-swatch cal-mid"></span>
       <span>Meta</span><span class="legend-swatch cal-good"></span>
+      <span class="lg-ico met">✓</span><span>Meta cumplida</span>
+      <span class="lg-ico full">★</span><span>100%</span>
+      <span>🎯</span><span>Objetivo</span>
     </div>
+    <div class="cal-met-count" id="cal-met-count"></div>
 
     </div><div class="analytics-trend"><div class="trend-toolbar">
       <div class="card-subtitle-inline">Tendencia</div>
@@ -2853,13 +2904,12 @@ details.cd-new>summary{cursor:pointer;padding:13px 0;font-size:14.5px;font-weigh
 </div>
 
 <nav class="mobile-bottom-nav" id="mobile-bottom-nav" aria-label="Navegación móvil">
-  <button data-mobile-view="dashboard" class="active" type="button"><span class="nav-ico">⌂</span>Inicio</button>
-  <button data-mobile-view="habits" type="button"><span class="nav-ico">✓</span>Hábitos</button>
-  <button data-mobile-view="content" type="button"><span class="nav-ico">🎬</span>Contenido</button>
-  <button data-mobile-view="gym" type="button"><span class="nav-ico">🏋️</span>Gym</button>
-  <button data-mobile-view="finance" type="button"><span class="nav-ico">💰</span>Dinero</button>
-  <button data-mobile-view="analytics" type="button"><span class="nav-ico">📊</span>Analíticas</button>
-  <button data-mobile-view="goals" type="button"><span class="nav-ico">🎯</span>Objetivos</button>
+  <button data-mobile-view="dashboard" class="active" type="button"><span class="nav-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/></svg></span> Inicio</button>
+  <button data-mobile-view="content" type="button"><span class="nav-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="3.5"/><path d="m10.2 9.6 4.6 2.4-4.6 2.4z"/></svg></span> Contenido</button>
+  <button data-mobile-view="gym" type="button"><span class="nav-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 7.5v9M17.5 7.5v9M3.5 10v4M20.5 10v4M6.5 12h11"/></svg></span> Gym</button>
+  <button data-mobile-view="finance" type="button"><span class="nav-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3.5"/><path d="M3 10.5h18"/><circle cx="16.5" cy="14.8" r="1"/></svg></span> Dinero</button>
+  <button data-mobile-view="analytics" type="button"><span class="nav-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 19.5v-8M12 19.5V5M18.5 19.5v-5"/></svg></span> Analíticas</button>
+  <button data-mobile-view="goals" type="button"><span class="nav-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8"/></svg></span> Objetivos</button>
 </nav>
 
 <div class="workout-overlay" id="gym-progress-overlay" aria-hidden="true">
@@ -5766,13 +5816,22 @@ details.cd-new>summary{cursor:pointer;padding:13px 0;font-size:14.5px;font-weigh
     const leadingPad = (firstOfMonth.getDay() + 6) % 7; // Monday-first offset
     const totalDays = new Date(year, month + 1, 0).getDate();
     const todayIsoVal = todayISO();
+    let metN = 0, fullN = 0, achN = 0;
+    const achByDay = {};
+    ((state.gamification && state.gamification.achievements) || []).forEach((a) => {
+      if (a && a.date) (achByDay[a.date] = achByDay[a.date] || []).push(a.title);
+    });
 
     for (let i = 0; i < leadingPad; i++) {
       grid.appendChild(el("div", "cal-cell cal-pad"));
     }
     for (let day = 1; day <= totalDays; day++) {
       const iso = localISO(new Date(year, month, day));
-      const entry = map[iso];
+      let entry = map[iso];
+      if (!entry && iso === todayIsoVal) {
+        const lp = computeWeightedPercent(iso);
+        if (lp > 0) entry = { percent: lp, live: true };
+      }
       let cls = "cal-cell";
       if (entry) {
         cls +=
@@ -5793,6 +5852,21 @@ details.cd-new>summary{cursor:pointer;padding:13px 0;font-size:14.5px;font-weigh
       } else {
         cell.title = `${formatDateLabel(iso)  }: sin registro`;
       }
+      if (entry && entry.live) cell.classList.add("cal-live");
+      if (entry && entry.percent >= threshold) {
+        metN++;
+        const mk = el("span", "cal-met");
+        mk.textContent = entry.percent >= 100 ? "★" : "✓";
+        cell.appendChild(mk);
+        if (entry.percent >= 100) { fullN++; cell.classList.add("cal-full"); }
+      }
+      if (achByDay[iso]) {
+        achN += achByDay[iso].length;
+        const ac = el("span", "cal-ach");
+        ac.textContent = "🎯";
+        cell.appendChild(ac);
+        cell.title += " · 🎯 " + achByDay[iso].join(", ");
+      }
       cell.addEventListener(
         "click",
         (function (dayIso) {
@@ -5804,6 +5878,11 @@ details.cd-new>summary{cursor:pointer;padding:13px 0;font-size:14.5px;font-weigh
       grid.appendChild(cell);
     }
 
+    const metBox = document.getElementById("cal-met-count");
+    if (metBox) {
+      metBox.innerHTML = "<b>✓ " + metN + "</b> " + (metN === 1 ? "día" : "días") + " con meta" +
+        (fullN ? " · <b>★ " + fullN + "</b> al 100%" : "") + (achN ? " · <b>🎯 " + achN + "</b> " + (achN === 1 ? "objetivo" : "objetivos") : "");
+    }
     const now = new Date();
     document.getElementById("cal-next").disabled =
       year === now.getFullYear() && month === now.getMonth();
@@ -6480,6 +6559,8 @@ details.cd-new>summary{cursor:pointer;padding:13px 0;font-size:14.5px;font-weigh
       ccRefresh();
       renderRemaining();
       renderWeekCard();
+      celeCheck();
+      ccBadge();
     }
     return pct;
   }
@@ -8204,6 +8285,7 @@ details.cd-new>summary{cursor:pointer;padding:13px 0;font-size:14.5px;font-weigh
       const cur = Math.min(o.target, raw);
       if (cur >= o.target && !o.completed) {
         o.completed = true;
+        celeObjective(o);
         if (state.gamification.claimedObjectiveIds.indexOf(o.id) === -1) {
           state.gamification.xp += o.xp;
           state.gamification.claimedObjectiveIds.push(o.id);
@@ -13151,6 +13233,142 @@ details.cd-new>summary{cursor:pointer;padding:13px 0;font-size:14.5px;font-weigh
     });
   })();
 
+  // ---------- V12: celebración al llegar a la meta ----------
+  let celeLastPct = null;
+  let celeBusyUntil = 0;
+  function celeStore() {
+    try { return JSON.parse(localStorage.getItem("cc_cele") || "{}"); } catch (e) { return {}; }
+  }
+  function celeSave(s) {
+    try { localStorage.setItem("cc_cele", JSON.stringify(s)); } catch (e) { /* sin almacenamiento */ }
+  }
+  function celeConfetti(strong) {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const old = document.querySelector(".cele-canvas");
+    if (old) old.remove();
+    const cv = document.createElement("canvas");
+    cv.className = "cele-canvas";
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const W = window.innerWidth, H = window.innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    cv.style.width = W + "px"; cv.style.height = H + "px";
+    document.body.appendChild(cv);
+    const c = cv.getContext("2d");
+    c.scale(dpr, dpr);
+    const cols = strong ? ["#ffd60a", "#ff9f0a", "#ffffff", "#30d158", "#0a84ff", "#ff375f"] : ["#0a84ff", "#64d2ff", "#30d158", "#ffffff", "#ffd60a"];
+    const N = strong ? 190 : 120;
+    const ps = [];
+    for (let i = 0; i < N; i++) {
+      const burst = i < N * 0.6;
+      const a = -Math.PI / 2 + (Math.random() - 0.5) * 1.9;
+      const sp = 7 + Math.random() * 9;
+      ps.push({
+        x: burst ? W / 2 : Math.random() * W,
+        y: burst ? H * 0.42 : -20 - Math.random() * H * 0.25,
+        vx: burst ? Math.cos(a) * sp : (Math.random() - 0.5) * 2.2,
+        vy: burst ? Math.sin(a) * sp : 2 + Math.random() * 3,
+        g: burst ? 0.28 : 0.06,
+        s: 6 + Math.random() * 6,
+        r: Math.random() * 6.28,
+        vr: (Math.random() - 0.5) * 0.35,
+        col: cols[Math.floor(Math.random() * cols.length)],
+        round: Math.random() < 0.3,
+      });
+    }
+    const t0 = performance.now();
+    const DUR = 3200;
+    (function frame(now) {
+      const t = now - t0;
+      c.clearRect(0, 0, W, H);
+      const fade = t > DUR - 800 ? Math.max(0, (DUR - t) / 800) : 1;
+      ps.forEach((p) => {
+        p.vx *= 0.992; p.vy += p.g; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+        c.save();
+        c.globalAlpha = fade;
+        c.translate(p.x, p.y);
+        c.rotate(p.r);
+        c.fillStyle = p.col;
+        if (p.round) { c.beginPath(); c.arc(0, 0, p.s / 2, 0, 6.28); c.fill(); }
+        else c.fillRect(-p.s / 2, -p.s / 3, p.s, p.s * 0.66);
+        c.restore();
+      });
+      if (t < DUR) requestAnimationFrame(frame); else cv.remove();
+    })(t0);
+  }
+  function ccCelebrate(kind, title, sub) {
+    const wait = Math.max(0, celeBusyUntil - Date.now());
+    if (wait > 0) { setTimeout(() => ccCelebrate(kind, title, sub), wait + 200); return; }
+    celeBusyUntil = Date.now() + 3600;
+    const full = kind === "full";
+    const ico = full ? "🏆" : kind === "objective" ? "🎯" : "✅";
+    const b = document.createElement("div");
+    b.className = "cele-banner" + (full ? " gold" : "");
+    b.setAttribute("role", "status");
+    b.innerHTML = '<div class="cele-ico">' + ico + '</div><div class="cele-txt"><b></b><span></span></div>';
+    b.querySelector("b").textContent = title;
+    b.querySelector("span").textContent = sub || "";
+    document.body.appendChild(b);
+    void b.offsetHeight;
+    b.classList.add("show");
+    const close = () => { b.classList.remove("show"); setTimeout(() => b.remove(), 500); };
+    b.addEventListener("click", close);
+    setTimeout(close, 3400);
+    celeConfetti(full || kind === "objective");
+    try { Haptics.buzz(full ? "full" : "success"); } catch (e) { /* sin háptico */ }
+  }
+  function celeCheck() {
+    if (!state || !state.settings) return;
+    const iso = activeISO();
+    if (iso !== todayISO()) { celeLastPct = null; return; }
+    const pct = computeWeightedPercent(iso);
+    const thr = Number(state.settings.streakThreshold) || 80;
+    let s = celeStore();
+    if (s.iso !== iso) s = { iso, goal: false, full: false };
+    const prev = celeLastPct;
+    celeLastPct = pct;
+    if (prev === null) {
+      // primera lectura tras abrir: no se celebra lo que ya estaba cumplido
+      if (pct >= thr) s.goal = true;
+      if (pct >= 100) s.full = true;
+      celeSave(s);
+      return;
+    }
+    if (pct >= 100 && prev < 100 && !s.full) {
+      s.full = true; s.goal = true; celeSave(s);
+      ccCelebrate("full", "¡Día completo! 100%", "Cumpliste todo lo de hoy. Eso es constancia.");
+    } else if (pct >= thr && prev < thr && !s.goal) {
+      s.goal = true; celeSave(s);
+      ccCelebrate("goal", "¡Meta del día alcanzada!", pct + "% hoy · tu meta es " + thr + "%");
+    }
+  }
+  function celeObjective(o) {
+    setTimeout(() => ccCelebrate("objective", "¡Objetivo logrado!", (o.title || "Objetivo") + (o.xp ? " · +" + o.xp + " XP" : "")), 700);
+  }
+  // insignia en el ícono de la app (iOS 16.4+ con la app instalada; Android/Chrome)
+  function ccBadge() {
+    try {
+      if (!navigator.setAppBadge || !state) return;
+      const n = remainingPlan(todayISO()).reduce((s, r) => s + (r.pending || 0), 0);
+      if (n > 0) navigator.setAppBadge(n); else navigator.clearAppBadge();
+    } catch (e) { /* no soportado */ }
+  }
+  // accesos directos: ?go=gym | finance | content | goals | analytics | gasto
+  function ccDeepLink() {
+    try {
+      const g = new URLSearchParams(location.search).get("go");
+      if (!g) return;
+      if (g === "gasto") {
+        switchWorkspace("dashboard");
+        ccFocusSet(false);
+        const i = document.getElementById("quick-expense-input");
+        if (i) { ccReveal(i); setTimeout(() => i.scrollIntoView({ block: "center" }), 80); }
+      } else if (["dashboard", "analytics", "content", "goals", "finance", "gym"].indexOf(g) > -1) {
+        switchWorkspace(g);
+      }
+      history.replaceState(null, "", location.pathname);
+    } catch (e) { /* sin acceso directo */ }
+  }
+
   function initApp(loadedState) {
     state = loadedState;
     applyTheme(state.settings.theme);
@@ -13164,6 +13382,7 @@ details.cd-new>summary{cursor:pointer;padding:13px 0;font-size:14.5px;font-weigh
     resetGoalCarouselTimer();
     checkMissedDay();
     maybeShowWeeklySummaryPopup();
+    ccDeepLink();
   }
 
   function translateAuthError(err) {
