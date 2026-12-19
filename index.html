@@ -1971,7 +1971,7 @@ header{margin-bottom:10px}
 .sv-dl{display:flex;flex-direction:column;gap:4px;font-size:11.5px;color:var(--text-secondary)}
 #fin-suggest{margin:10px 0 4px;width:100%}
 .fin-tip{font-size:12px;color:var(--text-secondary);margin:2px 0 10px;line-height:1.45}
-.mobile-bottom-nav{grid-template-columns:repeat(6,1fr)!important}
+.mobile-bottom-nav{grid-template-columns:repeat(7,1fr)!important}
 .mobile-bottom-nav button{font-size:8.5px!important}
 .quick-expense-tools{flex-direction:column!important;align-items:flex-start!important;gap:2px}#expense-batch-btn,.fin-go{margin:4px 0!important;padding-left:0!important}
 
@@ -2229,8 +2229,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulati
   input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file]),select,textarea{font-size:16px!important}
   body{padding-top:env(safe-area-inset-top)}
   .cc-sheet{max-height:90vh;max-height:90dvh}
-  .mobile-bottom-nav{grid-template-columns:repeat(6,1fr)!important;gap:0!important;padding-left:max(6px,env(safe-area-inset-left))!important;padding-right:max(6px,env(safe-area-inset-right))!important}
-  .mobile-bottom-nav button{font-size:10px!important;padding:7px 0 5px!important;min-height:50px;letter-spacing:.01em}
+  .mobile-bottom-nav{grid-template-columns:repeat(7,1fr)!important;gap:0!important;padding-left:max(6px,env(safe-area-inset-left))!important;padding-right:max(6px,env(safe-area-inset-right))!important}
+  .mobile-bottom-nav button{font-size:9.5px!important;white-space:nowrap;padding:7px 0 5px!important;min-height:50px;letter-spacing:.01em}
   .mobile-bottom-nav .nav-ico{font-size:0!important;margin-bottom:3px!important}
   .mobile-bottom-nav .nav-ico svg{width:23px;height:23px;display:block;margin:0 auto;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
   .mobile-bottom-nav button.active{color:var(--accent-light,var(--accent))!important}
@@ -2269,7 +2269,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulati
 }
 
 </style>
-<style id="v13-css">
+<style id="v14-css">
 /* ===== V13: Sueño ===== */
 :root{--sl-ok:#30d158;--sl-late:#ff9f0a}
 .sl-card{padding:12px 14px!important;margin-bottom:12px}
@@ -2296,31 +2296,43 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulati
 body.cc-night #habits-card,body.cc-night #cc-stack{display:none!important}
 body.cc-night::after{content:"";position:fixed;inset:0;z-index:300;pointer-events:none;background:rgba(255,120,0,.08)}
 /* hoja */
-#sl-sheet .sl-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-#sl-sheet .sl-sum div{background:var(--bg-elevated-2);border-radius:14px;padding:10px 8px;text-align:center}
-#sl-sheet .sl-sum b{display:block;font-size:22px;letter-spacing:-.02em}
-#sl-sheet .sl-sum span{display:block;font-size:11px;color:var(--text-secondary);margin-top:2px}
-#sl-sheet .sl-grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-#sl-sheet .sl-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
-#sl-sheet label{font-size:12px;color:var(--text-secondary);display:block}
-#sl-sheet label .cc-in{margin-top:6px;min-width:0}
-#sl-sheet .sl-hint{font-size:12.5px;color:var(--text-secondary);margin:8px 2px;line-height:1.45}
-#sl-sheet .sl-sw{display:flex;gap:12px;align-items:flex-start;padding:12px 2px;font-size:14px;color:var(--text);border-top:1px solid var(--border)}
-#sl-sheet .sl-sw input{margin-top:3px;width:20px;height:20px;flex:none;accent-color:var(--accent)}
-#sl-sheet .sl-sw b{display:block;font-weight:650}
-#sl-sheet .sl-sw small{display:block;color:var(--text-secondary);font-size:12px;margin-top:2px;line-height:1.4}
-#sl-sheet .sl-small{margin-top:8px;min-height:40px}
-#sl-sheet .sl-chart{width:100%;height:auto;display:block;margin-top:4px}
-#sl-sheet .sl-legend{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:11.5px;color:var(--text-secondary);margin:6px 2px}
-#sl-sheet .sl-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
-#sl-sheet .sl-cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
-#sl-sheet .sl-cmp div{background:var(--bg-elevated-2);border-radius:14px;padding:12px}
-#sl-sheet .sl-cmp b{display:block;font-size:24px}
-#sl-sheet .sl-cmp span{font-size:12px;color:var(--text-secondary)}
-#sl-sheet .sl-tom{margin-top:8px;padding:13px 14px;background:var(--bg-elevated-2)}
-#sl-sheet .sl-btnwrap{display:flex;align-items:flex-end}
-#sl-sheet .sl-btnwrap .btn{width:100%;min-height:48px}
+#sleep-screen .sl-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#sleep-screen .sl-sum div{background:var(--bg-elevated-2);border-radius:14px;padding:10px 8px;text-align:center}
+#sleep-screen .sl-sum b{display:block;font-size:22px;letter-spacing:-.02em}
+#sleep-screen .sl-sum span{display:block;font-size:11px;color:var(--text-secondary);margin-top:2px}
+#sleep-screen .sl-grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#sleep-screen .sl-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+#sleep-screen label{font-size:12px;color:var(--text-secondary);display:block}
+#sleep-screen label .cc-in{margin-top:6px;min-width:0}
+#sleep-screen .sl-hint{font-size:12.5px;color:var(--text-secondary);margin:8px 2px;line-height:1.45}
+#sleep-screen .sl-sw{display:flex;gap:12px;align-items:flex-start;padding:12px 2px;font-size:14px;color:var(--text);border-top:1px solid var(--border)}
+#sleep-screen .sl-sw input{margin-top:3px;width:20px;height:20px;flex:none;accent-color:var(--accent)}
+#sleep-screen .sl-sw b{display:block;font-weight:650}
+#sleep-screen .sl-sw small{display:block;color:var(--text-secondary);font-size:12px;margin-top:2px;line-height:1.4}
+#sleep-screen .sl-small{margin-top:8px;min-height:40px}
+#sleep-screen .sl-chart{width:100%;height:auto;display:block;margin-top:4px}
+#sleep-screen .sl-legend{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:11.5px;color:var(--text-secondary);margin:6px 2px}
+#sleep-screen .sl-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+#sleep-screen .sl-cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+#sleep-screen .sl-cmp div{background:var(--bg-elevated-2);border-radius:14px;padding:12px}
+#sleep-screen .sl-cmp b{display:block;font-size:24px}
+#sleep-screen .sl-cmp span{font-size:12px;color:var(--text-secondary)}
+#sleep-screen .sl-btnwrap{display:flex;align-items:flex-end}
+#sleep-screen .sl-btnwrap .btn{width:100%;min-height:48px}
 @media (prefers-reduced-motion:reduce){body.cc-night::after{transition:none}}
+
+/* pantalla de Sueño */
+#sleep-screen .sl-hero{text-align:center;padding:22px 14px 18px;border-radius:22px;background:var(--bg-elevated-2);margin:14px 0 12px;border:1px solid transparent}
+#sleep-screen .sl-hero[data-kind=night],#sleep-screen .sl-hero[data-kind=late]{border-color:rgba(255,159,10,.5)}
+#sleep-screen .sl-kick{font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--text-tertiary)}
+#sleep-screen .sl-big{font-size:clamp(36px,13vw,60px);line-height:1.1;font-weight:700;letter-spacing:-.03em;margin:8px 0 6px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#sleep-screen .sl-subtxt{font-size:14px;color:var(--text-secondary);line-height:1.45;max-width:32ch;margin:0 auto}
+#sleep-screen .sl-hero .sl-actions{justify-content:center;margin-top:16px}
+#sleep-screen .sl-hero .sl-tom,#sleep-screen .sl-hero .sl-why{text-align:left;background:var(--bg-elevated);margin-top:14px}
+#sleep-screen .sl-hero .sl-why{padding:2px 2px 0;background:none}
+#sleep-screen .sl-tom-in{margin-top:8px}
+#sleep-screen .sl-settings{margin-top:12px}
+#sleep-screen .sl-settings .details-body{padding-top:4px}
 
 </style>
 </head>
@@ -2394,6 +2406,7 @@ body.cc-night::after{content:"";position:fixed;inset:0;z-index:300;pointer-event
     <button class="main-nav-btn" data-view="content" type="button"><span class="emo">🎬</span> Contenido</button>
     <button class="main-nav-btn" data-view="goals" type="button"><span class="emo">🎯</span> Objetivos</button>
     <button class="main-nav-btn" data-view="gym" type="button"><span class="emo">🏋️</span> Entrenamiento</button>
+    <button class="main-nav-btn" data-view="sleep" type="button"><span class="emo">😴</span> Sueño</button>
     <button class="main-nav-btn" data-view="finance" type="button"><span class="emo">💰</span> Finanzas</button>
     <button class="main-nav-btn" data-view="diet" type="button"><span class="emo">🥗</span> Dieta</button>
     <button class="main-nav-btn" data-view="journal" type="button"><span class="emo">📔</span> Diario</button>
@@ -2755,6 +2768,9 @@ body.cc-night::after{content:"";position:fixed;inset:0;z-index:300;pointer-event
     <div id="gym-view-slot"></div>
     <div class="card" id="gym-config"></div>
   </div>
+  <div id="sleep-view" class="workspace-view" style="display:none;">
+    <div id="sleep-screen"></div>
+  </div>
   <div id="finance-view" class="workspace-view" style="display:none;">
     <div class="card fin-screen">
       <div class="workspace-head"><div><div class="focus-kicker">Finanzas</div><h2 style="margin:4px 0 0;">Tu dinero, claro</h2><p class="subtitle">Lo importante primero. Toca una categoría para ver sus gastos.</p></div></div>
@@ -2961,6 +2977,7 @@ body.cc-night::after{content:"";position:fixed;inset:0;z-index:300;pointer-event
   <button data-mobile-view="dashboard" class="active" type="button"><span class="nav-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/></svg></span> Inicio</button>
   <button data-mobile-view="content" type="button"><span class="nav-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="3.5"/><path d="m10.2 9.6 4.6 2.4-4.6 2.4z"/></svg></span> Contenido</button>
   <button data-mobile-view="gym" type="button"><span class="nav-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 7.5v9M17.5 7.5v9M3.5 10v4M20.5 10v4M6.5 12h11"/></svg></span> Gym</button>
+  <button data-mobile-view="sleep" type="button"><span class="nav-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.3 8.3 0 1 1 9.8 4a6.6 6.6 0 0 0 10.2 10.2z"/></svg></span> Sueño</button>
   <button data-mobile-view="finance" type="button"><span class="nav-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3.5"/><path d="M3 10.5h18"/><circle cx="16.5" cy="14.8" r="1"/></svg></span> Dinero</button>
   <button data-mobile-view="analytics" type="button"><span class="nav-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 19.5v-8M12 19.5V5M18.5 19.5v-5"/></svg></span> Analíticas</button>
   <button data-mobile-view="goals" type="button"><span class="nav-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8"/></svg></span> Objetivos</button>
@@ -8672,7 +8689,7 @@ body.cc-night::after{content:"";position:fixed;inset:0;z-index:300;pointer-event
   })();
 
   function switchWorkspace(view) {
-    const views = ["dashboard", "analytics", "content", "goals", "finance", "gym"];
+    const views = ["dashboard", "analytics", "content", "goals", "finance", "gym", "sleep"];
     const actualView = views.indexOf(view) !== -1 ? view : "dashboard";
     views.forEach((v) => {
       const node = document.getElementById(v === "dashboard" ? "dashboard-view" : `${v  }-view`);
@@ -8686,6 +8703,7 @@ body.cc-night::after{content:"";position:fixed;inset:0;z-index:300;pointer-event
     if (actualView === "goals") renderObjectives();
     if (actualView === "finance") { renderFinanceScreen(); window.scrollTo({ top: 0 }); }
     if (actualView === "gym") { renderGym(); renderGymConfig(); window.scrollTo({ top: 0 }); }
+    if (actualView === "sleep") { renderSleepScreen(); window.scrollTo({ top: 0 }); }
     if (actualView === "dashboard") { try { renderRemaining(); } catch (e) { /* ignore */ } }
     document.querySelectorAll("[data-mobile-view]").forEach((x) => x.classList.toggle("active", x.dataset.mobileView === view));
     let target = null;
@@ -13417,7 +13435,7 @@ body.cc-night::after{content:"";position:fixed;inset:0;z-index:300;pointer-event
         ccFocusSet(false);
         const i = document.getElementById("quick-expense-input");
         if (i) { ccReveal(i); setTimeout(() => i.scrollIntoView({ block: "center" }), 80); }
-      } else if (["dashboard", "analytics", "content", "goals", "finance", "gym"].indexOf(g) > -1) {
+      } else if (["dashboard", "analytics", "content", "goals", "finance", "gym", "sleep"].indexOf(g) > -1) {
         switchWorkspace(g);
       }
       history.replaceState(null, "", location.pathname);
@@ -13517,6 +13535,44 @@ body.cc-night::after{content:"";position:fixed;inset:0;z-index:300;pointer-event
     return { kind, sd, diff, tMin, tonight, lastLog, lastKey: shiftISO(localISO(now), -1) };
   }
 
+  // ---------- modelo de vista (lo comparten la tarjeta y la pantalla) ----------
+  function slModel(st, now) {
+    const s = sleepCfg();
+    const target = slFmt(st.tMin);
+    const gradual = s.step.on && target !== s.bed;
+    const m = { ico: "🌙", kicker: "Hoy a dormir", big: target, title: "", sub: "", actions: "", extra: "", st };
+    if (st.kind === "wake") {
+      m.ico = "☀️"; m.kicker = "Buenos días"; m.big = "☀️"; m.title = "Buenos días";
+      m.sub = "Te acostaste a las " + st.lastLog.bed + ". ¿A qué hora despertaste?";
+      m.actions = '<button class="btn btn-accent" data-sl-wake type="button">Me desperté ahora</button>';
+    } else if (st.kind === "morning") {
+      const d = slDur(st.lastLog), streak = slStreak(st.lastKey);
+      m.ico = "☀️"; m.kicker = "Anoche dormiste"; m.big = slHM(d); m.title = "Dormiste " + slHM(d);
+      m.sub = (st.lastLog.late <= 20 ? "Te acostaste a tu hora. " : "Te acostaste " + slHM(Math.abs(st.lastLog.late)) + (st.lastLog.late > 0 ? " tarde. " : " antes. ")) + (streak > 0 ? "Racha de sueño: " + streak + "." : "Hoy es buen día para volver a empezar.");
+      const t = s.tomorrow && s.tomorrow.for === localISO(now) ? (s.tomorrow.items || []).filter(Boolean) : [];
+      if (t.length) m.extra = '<div class="sl-tom"><span>Lo que dejaste planeado anoche</span>' + t.map((x) => "<b>" + escapeHtml(x) + "</b>").join("") + "</div>";
+    } else if (st.kind === "asleep") {
+      m.ico = "😴"; m.kicker = "Buenas noches"; m.big = st.tonight.bed; m.title = "Descansa, ya te acostaste";
+      m.sub = "Registrado a las " + st.tonight.bed + (typeof st.tonight.late === "number" ? (st.tonight.late <= 20 ? " · a tu hora" : " · " + slHM(st.tonight.late) + " tarde") : "") + ". Mañana despiertas a las " + s.wake + ".";
+      if (st.tonight.askReason) {
+        m.extra = '<div class="sl-why"><span>¿Qué te robó la hora?</span><div>' + SL_REASONS.map((r) => '<button type="button" class="sl-chip" data-sl-why="' + escapeHtml(r) + '">' + escapeHtml(r) + "</button>").join("") + '<button type="button" class="sl-chip ghost" data-sl-why="">Omitir</button></div></div>';
+      }
+    } else if (st.kind === "night") {
+      m.kicker = "Hora de cerrar el día"; m.title = "Hora de cerrar el día";
+      m.sub = "Dormir a las " + target + " · en " + slHM(st.diff) + ". Celular lejos y rutina nocturna.";
+      m.actions = '<button class="btn btn-accent" data-sl-bed type="button">Ya me acosté</button><button class="btn btn-ghost" data-sl-routine type="button">Rutina nocturna</button>';
+    } else if (st.kind === "late") {
+      m.ico = "⏰"; m.kicker = "Ya pasó tu hora"; m.title = "Ya pasó tu hora hace " + slHM(-st.diff);
+      m.sub = "Apaga pantallas y a la cama: mañana te levantas a las " + s.wake + ".";
+      m.actions = '<button class="btn btn-accent" data-sl-bed type="button">Ya me acosté</button><button class="btn btn-ghost" data-sl-routine type="button">Rutina nocturna</button>';
+    } else {
+      m.title = "Dormir a las " + target;
+      m.sub = "Faltan " + slHM(st.diff) + (gradual ? " · meta final " + s.bed : " · despertar " + s.wake);
+      m.actions = '<button class="btn btn-ghost" data-sl-routine type="button">Probar la rutina nocturna</button>';
+    }
+    return m;
+  }
+
   // ---------- tarjeta en Inicio ----------
   let slTimer = null;
   function slCard() { return document.getElementById("sleep-card"); }
@@ -13527,42 +13583,12 @@ body.cc-night::after{content:"";position:fixed;inset:0;z-index:300;pointer-event
     const s = sleepCfg();
     const now = new Date();
     const st = slState(now);
-    const target = slFmt(st.tMin);
-    const gradual = s.step.on && target !== s.bed;
-    let ico = "🌙", title = "", sub = "", actions = "", extra = "";
-    if (st.kind === "wake") {
-      ico = "☀️"; title = "Buenos días";
-      sub = "Te acostaste a las " + st.lastLog.bed + ". ¿A qué hora despertaste?";
-      actions = '<button class="btn btn-accent" data-sl-wake type="button">Me desperté ahora</button><button class="btn btn-ghost" data-sl-open type="button">Otra hora</button>';
-    } else if (st.kind === "morning") {
-      ico = "☀️"; const d = slDur(st.lastLog);
-      title = "Dormiste " + slHM(d);
-      sub = (st.lastLog.late <= 20 ? "Te acostaste a tu hora. " : "Te acostaste " + slHM(Math.abs(st.lastLog.late)) + (st.lastLog.late > 0 ? " tarde. " : " antes. ")) + (slStreak(st.lastKey) > 0 ? "Racha de sueño: " + slStreak(st.lastKey) + "." : "Hoy es buen día para volver a empezar.");
-      const t = s.tomorrow && s.tomorrow.for === localISO(now) ? (s.tomorrow.items || []).filter(Boolean) : [];
-      if (t.length) extra = '<div class="sl-tom"><span>Lo que dejaste planeado anoche</span>' + t.map((x) => "<b>" + escapeHtml(x) + "</b>").join("") + "</div>";
-    } else if (st.kind === "asleep") {
-      ico = "😴"; title = "Descansa, ya te acostaste";
-      sub = "Registrado a las " + st.tonight.bed + (typeof st.tonight.late === "number" ? (st.tonight.late <= 20 ? " · a tu hora" : " · " + slHM(st.tonight.late) + " tarde") : "") + ". Mañana te toca despertar a las " + s.wake + ".";
-      if (st.tonight.askReason) {
-        extra = '<div class="sl-why"><span>¿Qué te robó la hora?</span><div>' + SL_REASONS.map((r) => '<button type="button" class="sl-chip" data-sl-why="' + escapeHtml(r) + '">' + escapeHtml(r) + "</button>").join("") + '<button type="button" class="sl-chip ghost" data-sl-why="">Omitir</button></div></div>';
-      }
-    } else if (st.kind === "night") {
-      title = "Hora de cerrar el día";
-      sub = "Dormir a las " + target + " · en " + slHM(st.diff) + ". Celular lejos y rutina nocturna.";
-      actions = '<button class="btn btn-accent" data-sl-routine type="button">Empezar rutina nocturna</button><button class="btn btn-ghost" data-sl-bed type="button">Ya me acosté</button>';
-    } else if (st.kind === "late") {
-      ico = "⏰"; title = "Ya pasó tu hora hace " + slHM(-st.diff);
-      sub = "Apaga pantallas y a la cama: mañana te levantas a las " + s.wake + ".";
-      actions = '<button class="btn btn-accent" data-sl-bed type="button">Ya me acosté</button><button class="btn btn-ghost" data-sl-routine type="button">Rutina nocturna</button>';
-    } else {
-      title = "Dormir a las " + target;
-      sub = "Faltan " + slHM(st.diff) + (gradual ? " · meta final " + s.bed : " · despertar " + s.wake);
-    }
+    const m = slModel(st, now);
+    const homeActions = st.kind === "day" || st.kind === "soon" ? "" : m.actions;
     box.dataset.kind = st.kind;
     box.innerHTML =
-      '<div class="sl-row" data-sl-open role="button" tabindex="0" aria-label="Abrir sueño"><div class="sl-ico">' + ico + '</div><div class="sl-main"><b>' + escapeHtml(title) + "</b><span>" + escapeHtml(sub) + '</span></div><div class="sl-go" aria-hidden="true">›</div></div>' +
-      extra + (actions ? '<div class="sl-actions">' + actions + "</div>" : "");
-    // posición: en la noche va primero
+      '<div class="sl-row" data-sl-open role="button" tabindex="0" aria-label="Abrir sueño"><div class="sl-ico">' + m.ico + '</div><div class="sl-main"><b>' + escapeHtml(m.title) + "</b><span>" + escapeHtml(m.sub) + '</span></div><div class="sl-go" aria-hidden="true">›</div></div>' +
+      m.extra + (homeActions ? '<div class="sl-actions">' + homeActions + "</div>" : "");
     const dash = document.getElementById("dashboard-view");
     const r100 = document.getElementById("r100-card");
     if (dash && r100) {
@@ -13572,15 +13598,18 @@ body.cc-night::after{content:"";position:fixed;inset:0;z-index:300;pointer-event
     }
     let off = false;
     try { off = localStorage.getItem("cc_night_off") === st.sd; } catch (e) { /* sin almacenamiento */ }
-    document.body.classList.toggle("cc-night", !!(s.night && (st.kind === "night" || st.kind === "late") && !off));
-    if (st.kind === "night" || st.kind === "late") {
-      if (!box.querySelector("[data-sl-nightoff]") && s.night && !off) {
-        const a = box.querySelector(".sl-actions");
-        if (a) a.insertAdjacentHTML("beforeend", '<button class="sl-link" data-sl-nightoff type="button">Salir del modo noche</button>');
-      }
+    const nightOn = !!(s.night && (st.kind === "night" || st.kind === "late") && !off);
+    document.body.classList.toggle("cc-night", nightOn);
+    if (nightOn) {
+      const a = box.querySelector(".sl-actions");
+      if (a) a.insertAdjacentHTML("beforeend", '<button class="sl-link" data-sl-nightoff type="button">Salir del modo noche</button>');
     }
   }
-  function slSave() { saveState(); sleepRender(); }
+  function sleepScreenVisible() {
+    const v = document.getElementById("sleep-view");
+    return !!v && v.style.display !== "none";
+  }
+  function slSave() { saveState(); sleepRender(); if (sleepScreenVisible()) renderSleepScreen(); }
   function slLogBed(when) {
     const s = sleepCfg();
     const now = when || new Date();
@@ -13627,11 +13656,9 @@ body.cc-night::after{content:"";position:fixed;inset:0;z-index:300;pointer-event
     state.activeRoutineId = r.id;
     saveState();
     renderRoutines();
-    closeSleepSheet();
     startRoutinePlayer();
   }
 
-  // ---------- hoja de Sueño ----------
   function slChart() {
     const s = sleepCfg();
     const today = slDayISO(new Date());
@@ -13678,62 +13705,68 @@ body.cc-night::after{content:"";position:fixed;inset:0;z-index:300;pointer-event
     if (!e.length) return "";
     return '<span class="cc-lbl">Lo que más te roba la hora</span><div class="sl-chips">' + e.map((r) => '<span class="sl-chip static">' + escapeHtml(r) + " · " + c[r] + "</span>").join("") + "</div>";
   }
-  function slSheetHTML() {
+  // ---------- pantalla de Sueño (simple: lo de hoy primero, ajustes plegados) ----------
+  let slSettingsOpen = false;
+  function slScreenHTML() {
     const s = sleepCfg();
     const now = new Date();
-    const sd = slDayISO(now);
+    const st = slState(now);
+    const m = slModel(st, now);
+    const sd = st.sd;
+    const inBed = ((slMin(s.wake) - slMin(s.bed) + 1440) % 1440) / 60;
+    const eta = slEtaText();
     const lastKey = shiftISO(localISO(now), -1);
     const lastLog = s.log[lastKey] || {};
-    const inBed = ((slMin(s.wake) - slMin(s.bed) + 1440) % 1440) / 60;
-    const target = slFmt(slTargetMin(sd));
-    const eta = slEtaText();
     const vals = Object.keys(s.log).sort().slice(-7).map((d) => s.log[d]).filter((l) => l && typeof l.late === "number");
     const avgLate = vals.length ? Math.round(vals.reduce((p, l) => p + l.late, 0) / vals.length) : null;
+    const streak = slStreak(s.log[sd] && s.log[sd].bed ? sd : shiftISO(sd, -1));
     const tom = (s.tomorrow && s.tomorrow.for === (now.getHours() < 5 ? localISO(now) : shiftISO(localISO(now), 1)) ? s.tomorrow.items : []) || [];
     const opt = (list, cur, suf) => list.map((v) => '<option value="' + v + '"' + (Number(cur) === v ? " selected" : "") + ">" + v + suf + "</option>").join("");
     const perm = "Notification" in window ? Notification.permission : "denied";
+    const gradual = s.step.on && slFmt(st.tMin) !== s.bed;
+    const insights = slCompare() + slReasons();
     return (
-      '<div class="cc-grab"></div><div class="cc-sh-head"><h3>Sueño</h3><button type="button" class="cc-x" data-sl-close aria-label="Cerrar">×</button></div>' +
-      '<div class="sl-sum"><div><b>' + target + "</b><span>te toca hoy</span></div><div><b>" + slStreak(s.log[sd] && s.log[sd].bed ? sd : shiftISO(sd, -1)) + "</b><span>noches a tiempo</span></div><div><b>" + (avgLate === null ? "–" : (avgLate > 0 ? "+" : "") + avgLate) + "</b><span>min vs meta (7 noches)</span></div></div>" +
-      '<span class="cc-lbl">Tu horario</span><div class="sl-grid2"><label>Dormir a las<input class="cc-in" type="time" data-sl-f="bed" value="' + s.bed + '"></label><label>Despertar a las<input class="cc-in" type="time" data-sl-f="wake" value="' + s.wake + '"></label></div>' +
-      '<p class="sl-hint">Eso son ' + (Math.round(inBed * 10) / 10) + " h en cama.</p>" +
-      '<label class="sl-sw"><input type="checkbox" data-sl-f="step.on"' + (s.step.on ? " checked" : "") + "><span><b>Ajuste gradual</b><small>Adelantar tu hora poco a poco es más fácil que cambiarla de golpe.</small></span></label>" +
-      (s.step.on ? '<div class="sl-from"><label>Mi hora actual de dormir (de aquí empiezo)<input class="cc-in" type="time" data-sl-f="step.from" value="' + s.step.from + '"></label></div><div class="sl-grid2" style="margin-top:10px"><label>Adelantar<select class="cc-in" data-sl-f="step.by">' + opt([10, 15, 20, 30], s.step.by, " min") + '</select></label><label>Cada<select class="cc-in" data-sl-f="step.every">' + opt([2, 3, 4, 7], s.step.every, " días") + "</select></label></div>" + (eta ? '<p class="sl-hint">' + eta + "</p>" : "") + '<button class="btn btn-ghost sl-small" data-sl-restart type="button">Reiniciar el ajuste desde hoy</button>' : "") +
+      '<div class="card sl-screen">' +
+      '<div class="workspace-head"><div><div class="focus-kicker">Sueño</div><h2 style="margin:4px 0 0;">Dormir a tu hora</h2></div></div>' +
+      '<div class="sl-hero" data-kind="' + st.kind + '"><div class="sl-kick">' + escapeHtml(m.kicker) + '</div><div class="sl-big">' + escapeHtml(m.big) + '</div><div class="sl-subtxt">' + escapeHtml(m.sub) + "</div>" + m.extra + (m.actions ? '<div class="sl-actions">' + m.actions + "</div>" : "") + "</div>" +
+      '<div class="sl-sum"><div><b>' + streak + "</b><span>noches a tiempo</span></div><div><b>" + (avgLate === null ? "–" : (avgLate > 0 ? "+" : "") + avgLate) + "</b><span>min vs meta</span></div><div><b>" + s.wake + "</b><span>despertar</span></div></div>" +
       '<span class="cc-lbl">Últimas 7 noches</span>' + slChart() +
       '<div class="sl-legend"><i style="background:var(--sl-ok)"></i>a tiempo<i style="background:var(--sl-late)"></i>tarde<i style="background:var(--border)"></i>sin registro</div>' +
-      slCompare() + slReasons() +
-      '<span class="cc-lbl">Anoche</span><div class="sl-grid2"><label>Me acosté<input class="cc-in" type="time" data-sl-last="bed" value="' + (lastLog.bed || "") + '"></label><label>Desperté<input class="cc-in" type="time" data-sl-last="wake" value="' + (lastLog.wake || "") + '"></label></div>' +
-      '<span class="cc-lbl">Planear mañana (3 prioridades)</span>' + [0, 1, 2].map((i) => '<input class="cc-in sl-tom" type="text" data-sl-tom="' + i + '" placeholder="Prioridad ' + (i + 1) + '" value="' + escapeHtml(tom[i] || "") + '" enterkeyhint="done" autocomplete="off">').join("") +
-      '<p class="sl-hint">Dejarlas escritas ayuda a que la cabeza deje de darles vueltas. Mañana te las muestro al despertar.</p>' +
-      '<span class="cc-lbl">Rutina nocturna</span><div class="sl-grid2"><label>Empieza antes de dormir<select class="cc-in" data-sl-f="nightMin">' + opt([30, 45, 60], s.nightMin, " min") + '</select></label><div class="sl-btnwrap"><button class="btn btn-accent" data-sl-routine type="button">Empezar ahora</button></div></div>' +
-      '<p class="sl-hint">Si no existe, se crea "Rutina nocturna". Puedes editar sus pasos en la sección Rutinas.</p>' +
-      '<span class="cc-lbl">Avisos y modo noche</span>' +
+      (insights.indexOf("sl-hint") === -1 ? insights : slReasons()) +
+      '<span class="cc-lbl">Para mañana</span>' + [0, 1, 2].map((i) => '<input class="cc-in sl-tom-in" type="text" data-sl-tom="' + i + '" placeholder="Prioridad ' + (i + 1) + '" value="' + escapeHtml(tom[i] || "") + '" enterkeyhint="done" autocomplete="off">').join("") +
+      "</div>" +
+      '<details class="content-details sl-settings" id="sl-settings"' + (slSettingsOpen ? " open" : "") + "><summary>Ajustes de sueño</summary><div class=\"details-body\">" +
+      '<span class="cc-lbl">Horario</span><div class="sl-grid2"><label>Dormir a las<input class="cc-in" type="time" data-sl-f="bed" value="' + s.bed + '"></label><label>Despertar a las<input class="cc-in" type="time" data-sl-f="wake" value="' + s.wake + '"></label></div>' +
+      '<p class="sl-hint">Son ' + (Math.round(inBed * 10) / 10) + " h en cama.</p>" +
+      '<label class="sl-sw"><input type="checkbox" data-sl-f="step.on"' + (s.step.on ? " checked" : "") + "><span><b>Ajuste gradual</b><small>Adelantar tu hora poco a poco es más fácil que cambiarla de golpe.</small></span></label>" +
+      (s.step.on ? '<div class="sl-from"><label>Mi hora actual de dormir (de aquí empiezo)<input class="cc-in" type="time" data-sl-f="step.from" value="' + s.step.from + '"></label></div><div class="sl-grid2" style="margin-top:10px"><label>Adelantar<select class="cc-in" data-sl-f="step.by">' + opt([10, 15, 20, 30], s.step.by, " min") + '</select></label><label>Cada<select class="cc-in" data-sl-f="step.every">' + opt([2, 3, 4, 7], s.step.every, " días") + "</select></label></div>" + (eta ? '<p class="sl-hint">Hoy te toca ' + slFmt(st.tMin) + (gradual ? ". " : ". ") + eta + "</p>" : "") + '<button class="btn btn-ghost sl-small" data-sl-restart type="button">Reiniciar el ajuste desde hoy</button>' : "") +
       '<label class="sl-sw"><input type="checkbox" data-sl-f="remind"' + (s.remind ? " checked" : "") + "><span><b>Avisarme 1 h, 30 min y a la hora</b><small>Funcionan con la app abierta o instalada y usada hace poco.</small></span></label>" +
       (s.remind && perm !== "granted" && perm !== "denied" ? '<button class="btn btn-ghost sl-small" data-sl-perm type="button">Permitir notificaciones</button>' : "") +
       '<label class="sl-sw"><input type="checkbox" data-sl-f="night"' + (s.night ? " checked" : "") + "><span><b>Modo noche</b><small>Una hora antes: tono cálido y solo lo esencial en Inicio.</small></span></label>" +
-      '<label class="sl-sw"><input type="checkbox" data-sl-auto' + (s.autoHabit && state.habits.some((h) => h.id === s.autoHabit) ? " checked" : "") + "><span><b>Hábito \"Dormir a tiempo\"</b><small>Se marca solo cuando registras que te acostaste a tu hora (±20 min).</small></span></label>" +
-      '<div class="cc-actions"><button type="button" class="btn btn-accent" data-sl-close>Listo</button></div>'
+      '<label class="sl-sw"><input type="checkbox" data-sl-auto' + (s.autoHabit && state.habits.some((h) => h.id === s.autoHabit) ? " checked" : "") + "><span><b>Hábito \"Dormir a tiempo\"</b><small>Se marca solo cuando te acuestas a tu hora (±20 min).</small></span></label>" +
+      '<span class="cc-lbl">Rutina nocturna</span><div class="sl-grid2"><label>Empieza antes de dormir<select class="cc-in" data-sl-f="nightMin">' + opt([30, 45, 60], s.nightMin, " min") + '</select></label><div class="sl-btnwrap"><button class="btn btn-ghost" data-sl-routine type="button">Empezar ahora</button></div></div>' +
+      '<span class="cc-lbl">Corregir anoche</span><div class="sl-grid2"><label>Me acosté<input class="cc-in" type="time" data-sl-last="bed" value="' + (lastLog.bed || "") + '"></label><label>Desperté<input class="cc-in" type="time" data-sl-last="wake" value="' + (lastLog.wake || "") + '"></label></div>' +
+      "</div></details>"
     );
   }
-  function ensureSleepSheet() {
-    if (document.getElementById("sl-sheet")) return;
-    const bd = document.createElement("div");
-    bd.className = "cc-backdrop"; bd.id = "sl-backdrop"; bd.hidden = true;
-    const sh = document.createElement("section");
-    sh.className = "cc-sheet"; sh.id = "sl-sheet"; sh.hidden = true;
-    sh.setAttribute("role", "dialog"); sh.setAttribute("aria-modal", "true"); sh.setAttribute("aria-label", "Sueño");
-    document.body.appendChild(bd); document.body.appendChild(sh);
-    bd.addEventListener("click", closeSleepSheet);
-    sh.addEventListener("click", (e) => {
-      if (e.target.closest("[data-sl-close]")) return closeSleepSheet();
-      if (e.target.closest("[data-sl-routine]")) return slStartRoutine();
-      if (e.target.closest("[data-sl-restart]")) { const s = sleepCfg(); s.step.start = todayISO(); slSave(); return repaintSleepSheet(); }
+  function renderSleepScreen() {
+    const box = document.getElementById("sleep-screen");
+    if (!box) return;
+    box.innerHTML = slScreenHTML();
+  }
+  function wireSleepScreen() {
+    const box = document.getElementById("sleep-screen");
+    if (!box || box.dataset.wired) return;
+    box.dataset.wired = "1";
+    box.addEventListener("toggle", (e) => { if (e.target && e.target.id === "sl-settings") slSettingsOpen = e.target.open; }, true);
+    box.addEventListener("click", (e) => {
+      if (slClick(e)) return;
+      if (e.target.closest("[data-sl-restart]")) { const s = sleepCfg(); s.step.start = todayISO(); return slSave(); }
       if (e.target.closest("[data-sl-perm]")) {
-        try { Notification.requestPermission().then(repaintSleepSheet); } catch (x) { /* sin permiso */ }
-        return;
+        try { Notification.requestPermission().then(renderSleepScreen); } catch (x) { /* sin permiso */ }
       }
     });
-    const onChange = (e) => {
+    box.addEventListener("change", (e) => {
       const t = e.target;
       const s = sleepCfg();
       if (t.dataset.slF) {
@@ -13744,21 +13777,20 @@ body.cc-night::after{content:"";position:fixed;inset:0;z-index:300;pointer-event
         const o = path.length === 2 ? s[path[0]] : s;
         o[path[path.length - 1]] = v;
         if (path.join(".") === "step.from") s.step.start = todayISO();
-        slSave(); return repaintSleepSheet();
+        return slSave();
       }
       if (t.dataset.slLast) {
         const key = shiftISO(localISO(new Date()), -1);
         const l = (s.log[key] = s.log[key] || {});
         if (/^\d{2}:\d{2}$/.test(t.value)) l[t.dataset.slLast] = t.value; else delete l[t.dataset.slLast];
         if (l.bed) l.late = slLate(key, l.bed);
-        slSave(); return repaintSleepSheet();
+        return slSave();
       }
       if (t.dataset.slTom !== undefined) {
         const n = new Date();
-        const forDay = n.getHours() < 5 ? localISO(n) : shiftISO(localISO(n), 1);
-        const items = [0, 1, 2].map((i) => (sh.querySelector('[data-sl-tom="' + i + '"]').value || "").trim());
-        s.tomorrow = { for: forDay, items };
-        slSave(); return;
+        const items = [0, 1, 2].map((i) => (box.querySelector('[data-sl-tom="' + i + '"]').value || "").trim());
+        s.tomorrow = { for: n.getHours() < 5 ? localISO(n) : shiftISO(localISO(n), 1), items };
+        saveState(); return;
       }
       if (t.hasAttribute("data-sl-auto")) {
         if (t.checked) {
@@ -13770,34 +13802,29 @@ body.cc-night::after{content:"";position:fixed;inset:0;z-index:300;pointer-event
           s.autoHabit = null;
           if (h && !Object.keys(h.doneLog || {}).length) state.habits = state.habits.filter((x) => x.id !== h.id);
         }
-        saveState(); renderHabits(); updateProgress(); sleepRender(); repaintSleepSheet();
+        renderHabits(); updateProgress(); slSave();
       }
-      if (t.dataset.slF === "remind" && t.checked && "Notification" in window && Notification.permission === "default") repaintSleepSheet();
-    };
-    sh.addEventListener("change", onChange);
+    });
   }
-  function repaintSleepSheet() {
-    const sh = document.getElementById("sl-sheet");
-    if (!sh || sh.hidden) return;
-    const top = sh.scrollTop;
-    sh.innerHTML = slSheetHTML();
-    sh.scrollTop = top;
+  // acciones que existen en la tarjeta y en la pantalla
+  function slClick(e) {
+    if (e.target.closest("[data-sl-bed]")) { slLogBed(); return true; }
+    if (e.target.closest("[data-sl-wake]")) { slLogWake(); return true; }
+    if (e.target.closest("[data-sl-routine]")) { slStartRoutine(); return true; }
+    if (e.target.closest("[data-sl-nightoff]")) {
+      try { localStorage.setItem("cc_night_off", slState(new Date()).sd); } catch (x) { /* sin almacenamiento */ }
+      sleepRender(); return true;
+    }
+    const why = e.target.closest("[data-sl-why]");
+    if (why) {
+      const s = sleepCfg(); const sd = slDayISO(new Date());
+      const l = s.log[sd] || (s.log[sd] = {});
+      if (why.dataset.slWhy) l.reason = why.dataset.slWhy;
+      l.askReason = false; slSave(); return true;
+    }
+    return false;
   }
-  function openSleepSheet() {
-    ensureSleepSheet();
-    const bd = document.getElementById("sl-backdrop"), sh = document.getElementById("sl-sheet");
-    sh.innerHTML = slSheetHTML();
-    bd.hidden = false; sh.hidden = false;
-    void sh.offsetWidth;
-    bd.classList.add("open"); sh.classList.add("open");
-  }
-  function closeSleepSheet() {
-    const bd = document.getElementById("sl-backdrop"), sh = document.getElementById("sl-sheet");
-    if (!sh) return;
-    bd.classList.remove("open"); sh.classList.remove("open");
-    setTimeout(() => { bd.hidden = true; sh.hidden = true; }, 260);
-    sleepRender();
-  }
+  function openSleepSheet() { switchWorkspace("sleep"); }
 
   // ---------- avisos escalonados ----------
   function sleepTick(now) {
@@ -13829,6 +13856,7 @@ body.cc-night::after{content:"";position:fixed;inset:0;z-index:300;pointer-event
   window.__ccSleepTick = sleepTick;
 
   function sleepInit() {
+    wireSleepScreen();
     if (slCard()) { sleepRender(); return; }
     const dash = document.getElementById("dashboard-view");
     if (!dash) return;
@@ -13838,29 +13866,22 @@ body.cc-night::after{content:"";position:fixed;inset:0;z-index:300;pointer-event
     const r100 = document.getElementById("r100-card");
     if (r100) r100.after(card); else dash.insertBefore(card, dash.firstChild);
     card.addEventListener("click", (e) => {
-      if (e.target.closest("[data-sl-bed]")) return slLogBed();
-      if (e.target.closest("[data-sl-wake]")) return slLogWake();
-      if (e.target.closest("[data-sl-routine]")) return slStartRoutine();
-      if (e.target.closest("[data-sl-nightoff]")) {
-        try { localStorage.setItem("cc_night_off", slState(new Date()).sd); } catch (x) { /* sin almacenamiento */ }
-        return sleepRender();
-      }
-      const why = e.target.closest("[data-sl-why]");
-      if (why) {
-        const s = sleepCfg(); const sd = slDayISO(new Date());
-        const l = s.log[sd] || (s.log[sd] = {});
-        if (why.dataset.slWhy) l.reason = why.dataset.slWhy;
-        l.askReason = false; return slSave();
-      }
-      if (e.target.closest("[data-sl-open]")) return openSleepSheet();
+      if (slClick(e)) return;
+      if (e.target.closest("[data-sl-open]")) openSleepSheet();
     });
     card.addEventListener("keydown", (e) => {
       if ((e.key === "Enter" || e.key === " ") && e.target.matches(".sl-row")) { e.preventDefault(); openSleepSheet(); }
     });
     sleepRender();
     if (!slTimer) {
-      slTimer = setInterval(() => { sleepRender(); sleepTick(); }, 30000);
-      document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") { sleepRender(); sleepTick(); } });
+      const refresh = () => {
+        sleepRender();
+        const box = document.getElementById("sleep-screen");
+        if (sleepScreenVisible() && box && !box.contains(document.activeElement)) renderSleepScreen();
+        sleepTick();
+      };
+      slTimer = setInterval(refresh, 30000);
+      document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") refresh(); });
     }
     sleepTick();
   }
