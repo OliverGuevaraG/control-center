@@ -2269,6 +2269,60 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulati
 }
 
 </style>
+<style id="v13-css">
+/* ===== V13: Sueño ===== */
+:root{--sl-ok:#30d158;--sl-late:#ff9f0a}
+.sl-card{padding:12px 14px!important;margin-bottom:12px}
+.sl-row{display:flex;align-items:center;gap:12px;cursor:pointer;min-height:44px}
+.sl-ico{font-size:26px;line-height:1;width:36px;text-align:center}
+.sl-main{flex:1;min-width:0}
+.sl-main b{display:block;font-size:15px;letter-spacing:-.01em}
+.sl-main span{display:block;font-size:12.5px;color:var(--text-secondary);margin-top:2px;line-height:1.35}
+.sl-go{color:var(--text-tertiary);font-size:22px;padding:0 4px}
+.sl-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.sl-actions .btn{flex:1 1 140px;min-height:44px;font-weight:700}
+.sl-link{border:0;background:none;color:var(--text-tertiary);font-size:12px;text-decoration:underline;padding:8px 4px;flex:1 1 100%;cursor:pointer}
+.sl-card[data-kind=night],.sl-card[data-kind=late]{border-color:rgba(255,159,10,.55)!important;box-shadow:0 0 0 1px rgba(255,159,10,.25),0 8px 30px rgba(255,159,10,.12)}
+.sl-card[data-kind=late] .sl-main b{color:var(--sl-late)}
+.sl-tom{margin-top:12px;padding:10px 12px;border-radius:14px;background:var(--bg-elevated-2)}
+.sl-tom span{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-tertiary);margin-bottom:6px}
+.sl-tom b{display:block;font-size:14px;font-weight:600;padding:3px 0}
+.sl-why{margin-top:12px}
+.sl-why>span{display:block;font-size:12.5px;color:var(--text-secondary);margin-bottom:8px}
+.sl-why>div,.sl-chips{display:flex;flex-wrap:wrap;gap:8px}
+.sl-chip{border:1px solid var(--border-strong,var(--border));background:var(--bg-elevated-2);color:var(--text);border-radius:99px;padding:8px 13px;font-size:13px;cursor:pointer}
+.sl-chip.ghost{background:none;color:var(--text-tertiary)}
+.sl-chip.static{cursor:default;font-size:12px;padding:6px 11px}
+body.cc-night #habits-card,body.cc-night #cc-stack{display:none!important}
+body.cc-night::after{content:"";position:fixed;inset:0;z-index:300;pointer-events:none;background:rgba(255,120,0,.08)}
+/* hoja */
+#sl-sheet .sl-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#sl-sheet .sl-sum div{background:var(--bg-elevated-2);border-radius:14px;padding:10px 8px;text-align:center}
+#sl-sheet .sl-sum b{display:block;font-size:22px;letter-spacing:-.02em}
+#sl-sheet .sl-sum span{display:block;font-size:11px;color:var(--text-secondary);margin-top:2px}
+#sl-sheet .sl-grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#sl-sheet .sl-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+#sl-sheet label{font-size:12px;color:var(--text-secondary);display:block}
+#sl-sheet label .cc-in{margin-top:6px;min-width:0}
+#sl-sheet .sl-hint{font-size:12.5px;color:var(--text-secondary);margin:8px 2px;line-height:1.45}
+#sl-sheet .sl-sw{display:flex;gap:12px;align-items:flex-start;padding:12px 2px;font-size:14px;color:var(--text);border-top:1px solid var(--border)}
+#sl-sheet .sl-sw input{margin-top:3px;width:20px;height:20px;flex:none;accent-color:var(--accent)}
+#sl-sheet .sl-sw b{display:block;font-weight:650}
+#sl-sheet .sl-sw small{display:block;color:var(--text-secondary);font-size:12px;margin-top:2px;line-height:1.4}
+#sl-sheet .sl-small{margin-top:8px;min-height:40px}
+#sl-sheet .sl-chart{width:100%;height:auto;display:block;margin-top:4px}
+#sl-sheet .sl-legend{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:11.5px;color:var(--text-secondary);margin:6px 2px}
+#sl-sheet .sl-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+#sl-sheet .sl-cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+#sl-sheet .sl-cmp div{background:var(--bg-elevated-2);border-radius:14px;padding:12px}
+#sl-sheet .sl-cmp b{display:block;font-size:24px}
+#sl-sheet .sl-cmp span{font-size:12px;color:var(--text-secondary)}
+#sl-sheet .sl-tom{margin-top:8px;padding:13px 14px;background:var(--bg-elevated-2)}
+#sl-sheet .sl-btnwrap{display:flex;align-items:flex-end}
+#sl-sheet .sl-btnwrap .btn{width:100%;min-height:48px}
+@media (prefers-reduced-motion:reduce){body.cc-night::after{transition:none}}
+
+</style>
 </head>
 <body>
 
@@ -10031,6 +10085,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulati
     const hc = document.getElementById("cc-haptics");
     if (hc) hc.checked = state.settings.haptics !== false;
     if (!document.getElementById("rem-on")) renderRemindersCard();
+    sleepRender();
   }
 
   // abre la fila que contiene un elemento (para los atajos de la navegación)
@@ -13369,6 +13424,447 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulati
     } catch (e) { /* sin acceso directo */ }
   }
 
+  // =====================================================================
+  // V13 · Sueño: hora meta gradual, cuenta regresiva, modo noche, rutina,
+  // registro de un toque, avisos y comparación con tu % del día
+  // =====================================================================
+  const SL_REASONS = ["Celular", "Tarea o trabajo", "Series o YouTube", "Cena tarde", "Otro"];
+  const SL_ROUTINE = [
+    ["Dejar el celular cargando lejos de la cama", 2],
+    ["Preparar ropa y mochila de mañana", 5],
+    ["Planear mañana: 3 prioridades", 5],
+    ["Lavarte los dientes y cuidado personal", 10],
+    ["Luces bajas: leer o respirar", 15],
+  ];
+  const slPad = (n) => String(n).padStart(2, "0");
+  const slMin = (t) => { const p = String(t || "0:0").split(":").map(Number); return (p[0] || 0) * 60 + (p[1] || 0); };
+  const slFmt = (m) => { m = ((Math.round(m) % 1440) + 1440) % 1440; return slPad(Math.floor(m / 60)) + ":" + slPad(m % 60); };
+  const slScale = (m) => (m - 18 * 60 + 1440) % 1440; // minutos después de las 18:00
+  const slUnscale = (s) => (s + 18 * 60) % 1440;
+  const slHM = (m) => { m = Math.max(0, Math.round(m)); const h = Math.floor(m / 60), r = m % 60; return h ? h + " h" + (r ? " " + r + " min" : "") : r + " min"; };
+  const slDow = ["D", "L", "M", "M", "J", "V", "S"];
+
+  function sleepCfg() {
+    if (!state.sleep || typeof state.sleep !== "object") state.sleep = {};
+    const s = state.sleep;
+    const tm = /^\d{2}:\d{2}$/;
+    if (!tm.test(s.bed || "")) s.bed = "23:00";
+    if (!tm.test(s.wake || "")) s.wake = "08:00";
+    if (!s.step || typeof s.step !== "object") s.step = {};
+    if (typeof s.step.on !== "boolean") s.step.on = true;
+    if (!tm.test(s.step.from || "")) s.step.from = "00:45";
+    s.step.every = [2, 3, 4, 7].indexOf(Number(s.step.every)) !== -1 ? Number(s.step.every) : 3;
+    s.step.by = [10, 15, 20, 30].indexOf(Number(s.step.by)) !== -1 ? Number(s.step.by) : 15;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(s.step.start || "")) s.step.start = todayISO();
+    if (typeof s.remind !== "boolean") s.remind = true;
+    if (typeof s.night !== "boolean") s.night = true;
+    if ([30, 45, 60].indexOf(Number(s.nightMin)) === -1) s.nightMin = 45;
+    if (!s.log || typeof s.log !== "object") s.log = {};
+    return s;
+  }
+  function slDiffDays(a, b) { return Math.round((dateFromISO(b) - dateFromISO(a)) / 864e5); }
+  function slDayISO(now) { return now.getHours() < 5 ? shiftISO(localISO(now), -1) : localISO(now); }
+  function slTargetMin(sd) {
+    const s = sleepCfg();
+    const goal = slScale(slMin(s.bed));
+    if (!s.step.on) return slMin(s.bed);
+    const from = slScale(slMin(s.step.from));
+    if (from <= goal) return slMin(s.bed);
+    const k = Math.floor(Math.max(0, slDiffDays(s.step.start, sd)) / s.step.every);
+    return slUnscale(Math.max(goal, from - k * s.step.by));
+  }
+  function slAbs(sd, minOfDay) {
+    const p = sd.split("-").map(Number);
+    return new Date(p[0], p[1] - 1, p[2] + (minOfDay < 18 * 60 ? 1 : 0), Math.floor(minOfDay / 60) % 24, minOfDay % 60, 0);
+  }
+  function slBedAbs(sd, hhmm) { return slAbs(sd, slMin(hhmm)); }
+  function slLate(sd, hhmm) { return Math.round((slBedAbs(sd, hhmm) - slAbs(sd, slTargetMin(sd))) / 60000); }
+  function slOnTime(log) { return !!(log && log.bed && typeof log.late === "number" && log.late <= 20); }
+  function slDur(log) { return log && log.bed && log.wake ? (slMin(log.wake) - slMin(log.bed) + 1440) % 1440 : null; }
+  function slStreak(fromSd) {
+    const s = sleepCfg();
+    let n = 0, d = fromSd;
+    for (let i = 0; i < 365; i++) { if (slOnTime(s.log[d])) { n++; d = shiftISO(d, -1); } else break; }
+    return n;
+  }
+  function slEtaText() {
+    const s = sleepCfg();
+    const goal = slScale(slMin(s.bed)), from = slScale(slMin(s.step.from));
+    if (!s.step.on || from <= goal) return null;
+    const cur = slScale(slTargetMin(slDayISO(new Date())));
+    if (cur <= goal) return "Ya estás en tu meta final.";
+    const steps = Math.ceil((cur - goal) / s.step.by);
+    const d = new Date(); d.setDate(d.getDate() + steps * s.step.every);
+    return "Llegas a las " + s.bed + " el " + d.getDate() + "/" + (d.getMonth() + 1) + " (en unas " + Math.round(steps * s.step.every / 7 * 10) / 10 + " semanas).";
+  }
+  function slState(now) {
+    const s = sleepCfg();
+    const sd = slDayISO(now);
+    const hour = now.getHours();
+    const tonight = s.log[sd] || {};
+    const lastLog = s.log[shiftISO(localISO(now), -1)] || {};
+    const tMin = slTargetMin(sd);
+    const diff = Math.round((slAbs(sd, tMin) - now) / 60000);
+    let kind;
+    if (hour >= 5 && hour < 15 && lastLog.bed && !lastLog.wake) kind = "wake";
+    else if (hour >= 5 && hour < 15 && lastLog.bed && lastLog.wake && slDur(lastLog) !== null && !s.log[sd]) kind = "morning";
+    else if (tonight.bed) kind = "asleep";
+    else if (diff > 180) kind = "day";
+    else if (diff > 60) kind = "soon";
+    else if (diff > 0) kind = "night";
+    else if (diff > -240) kind = "late";
+    else kind = "day";
+    return { kind, sd, diff, tMin, tonight, lastLog, lastKey: shiftISO(localISO(now), -1) };
+  }
+
+  // ---------- tarjeta en Inicio ----------
+  let slTimer = null;
+  function slCard() { return document.getElementById("sleep-card"); }
+  function sleepRender() {
+    if (!state || !state.settings) return;
+    const box = slCard();
+    if (!box) return;
+    const s = sleepCfg();
+    const now = new Date();
+    const st = slState(now);
+    const target = slFmt(st.tMin);
+    const gradual = s.step.on && target !== s.bed;
+    let ico = "🌙", title = "", sub = "", actions = "", extra = "";
+    if (st.kind === "wake") {
+      ico = "☀️"; title = "Buenos días";
+      sub = "Te acostaste a las " + st.lastLog.bed + ". ¿A qué hora despertaste?";
+      actions = '<button class="btn btn-accent" data-sl-wake type="button">Me desperté ahora</button><button class="btn btn-ghost" data-sl-open type="button">Otra hora</button>';
+    } else if (st.kind === "morning") {
+      ico = "☀️"; const d = slDur(st.lastLog);
+      title = "Dormiste " + slHM(d);
+      sub = (st.lastLog.late <= 20 ? "Te acostaste a tu hora. " : "Te acostaste " + slHM(Math.abs(st.lastLog.late)) + (st.lastLog.late > 0 ? " tarde. " : " antes. ")) + (slStreak(st.lastKey) > 0 ? "Racha de sueño: " + slStreak(st.lastKey) + "." : "Hoy es buen día para volver a empezar.");
+      const t = s.tomorrow && s.tomorrow.for === localISO(now) ? (s.tomorrow.items || []).filter(Boolean) : [];
+      if (t.length) extra = '<div class="sl-tom"><span>Lo que dejaste planeado anoche</span>' + t.map((x) => "<b>" + escapeHtml(x) + "</b>").join("") + "</div>";
+    } else if (st.kind === "asleep") {
+      ico = "😴"; title = "Descansa, ya te acostaste";
+      sub = "Registrado a las " + st.tonight.bed + (typeof st.tonight.late === "number" ? (st.tonight.late <= 20 ? " · a tu hora" : " · " + slHM(st.tonight.late) + " tarde") : "") + ". Mañana te toca despertar a las " + s.wake + ".";
+      if (st.tonight.askReason) {
+        extra = '<div class="sl-why"><span>¿Qué te robó la hora?</span><div>' + SL_REASONS.map((r) => '<button type="button" class="sl-chip" data-sl-why="' + escapeHtml(r) + '">' + escapeHtml(r) + "</button>").join("") + '<button type="button" class="sl-chip ghost" data-sl-why="">Omitir</button></div></div>';
+      }
+    } else if (st.kind === "night") {
+      title = "Hora de cerrar el día";
+      sub = "Dormir a las " + target + " · en " + slHM(st.diff) + ". Celular lejos y rutina nocturna.";
+      actions = '<button class="btn btn-accent" data-sl-routine type="button">Empezar rutina nocturna</button><button class="btn btn-ghost" data-sl-bed type="button">Ya me acosté</button>';
+    } else if (st.kind === "late") {
+      ico = "⏰"; title = "Ya pasó tu hora hace " + slHM(-st.diff);
+      sub = "Apaga pantallas y a la cama: mañana te levantas a las " + s.wake + ".";
+      actions = '<button class="btn btn-accent" data-sl-bed type="button">Ya me acosté</button><button class="btn btn-ghost" data-sl-routine type="button">Rutina nocturna</button>';
+    } else {
+      title = "Dormir a las " + target;
+      sub = "Faltan " + slHM(st.diff) + (gradual ? " · meta final " + s.bed : " · despertar " + s.wake);
+    }
+    box.dataset.kind = st.kind;
+    box.innerHTML =
+      '<div class="sl-row" data-sl-open role="button" tabindex="0" aria-label="Abrir sueño"><div class="sl-ico">' + ico + '</div><div class="sl-main"><b>' + escapeHtml(title) + "</b><span>" + escapeHtml(sub) + '</span></div><div class="sl-go" aria-hidden="true">›</div></div>' +
+      extra + (actions ? '<div class="sl-actions">' + actions + "</div>" : "");
+    // posición: en la noche va primero
+    const dash = document.getElementById("dashboard-view");
+    const r100 = document.getElementById("r100-card");
+    if (dash && r100) {
+      const wantFirst = st.kind === "night" || st.kind === "late" || st.kind === "wake";
+      if (wantFirst && dash.firstChild !== box) dash.insertBefore(box, dash.firstChild);
+      else if (!wantFirst && r100.nextSibling !== box) r100.after(box);
+    }
+    let off = false;
+    try { off = localStorage.getItem("cc_night_off") === st.sd; } catch (e) { /* sin almacenamiento */ }
+    document.body.classList.toggle("cc-night", !!(s.night && (st.kind === "night" || st.kind === "late") && !off));
+    if (st.kind === "night" || st.kind === "late") {
+      if (!box.querySelector("[data-sl-nightoff]") && s.night && !off) {
+        const a = box.querySelector(".sl-actions");
+        if (a) a.insertAdjacentHTML("beforeend", '<button class="sl-link" data-sl-nightoff type="button">Salir del modo noche</button>');
+      }
+    }
+  }
+  function slSave() { saveState(); sleepRender(); }
+  function slLogBed(when) {
+    const s = sleepCfg();
+    const now = when || new Date();
+    const sd = slDayISO(now);
+    const hhmm = slPad(now.getHours()) + ":" + slPad(now.getMinutes());
+    const late = slLate(sd, hhmm);
+    s.log[sd] = Object.assign(s.log[sd] || {}, { bed: hhmm, late, askReason: late > 20 });
+    if (s.autoHabit) {
+      const h = state.habits.find((x) => x.id === s.autoHabit);
+      if (h) { setDoneOn(h, sd, late <= 20); renderHabits(); updateProgress(); }
+    }
+    slPrune();
+    slSave();
+    try { document.body.classList.remove("cc-night"); } catch (e) { /* sin DOM */ }
+    if (late <= 20) {
+      const n = slStreak(sd);
+      ccCelebrate("goal", "¡A tu hora! 🌙", n > 1 ? n + " noches seguidas a tiempo" : "Primera noche a tiempo. Así se empieza.");
+    } else {
+      try { Haptics.buzz("success"); } catch (e) { /* sin háptico */ }
+    }
+  }
+  function slLogWake(when) {
+    const s = sleepCfg();
+    const now = when || new Date();
+    const key = shiftISO(localISO(now), -1);
+    const hhmm = slPad(now.getHours()) + ":" + slPad(now.getMinutes());
+    s.log[key] = Object.assign(s.log[key] || {}, { wake: hhmm });
+    slSave();
+    try { Haptics.buzz("success"); } catch (e) { /* sin háptico */ }
+  }
+  function slPrune() {
+    const s = sleepCfg();
+    const keys = Object.keys(s.log).sort();
+    while (keys.length > 120) delete s.log[keys.shift()];
+  }
+  function slStartRoutine() {
+    const s = sleepCfg();
+    let r = state.routines.find((x) => x.id === s.nightRoutineId) || state.routines.find((x) => /nocturna/i.test(x.name || ""));
+    if (!r) {
+      r = { id: uid(), name: "Rutina nocturna", steps: SL_ROUTINE.map((p) => ({ id: uid(), name: p[0], minutes: p[1] })) };
+      state.routines.push(r);
+    }
+    s.nightRoutineId = r.id;
+    state.activeRoutineId = r.id;
+    saveState();
+    renderRoutines();
+    closeSleepSheet();
+    startRoutinePlayer();
+  }
+
+  // ---------- hoja de Sueño ----------
+  function slChart() {
+    const s = sleepCfg();
+    const today = slDayISO(new Date());
+    const days = [];
+    for (let i = 6; i >= 0; i--) days.push(shiftISO(today, -i));
+    const W = 330, H = 120, bw = 28, gap = (W - bw * 7) / 6;
+    const goalH = ((slMin(s.wake) - slMin(s.bed) + 1440) % 1440) / 60;
+    const maxH = Math.max(10, Math.ceil(goalH) + 1);
+    const y = (h) => H - 22 - (h / maxH) * (H - 34);
+    let g = "";
+    days.forEach((d, i) => {
+      const l = s.log[d] || {};
+      const x = i * (bw + gap);
+      const dur = slDur(l);
+      const col = l.bed ? (slOnTime(l) ? "var(--sl-ok)" : "var(--sl-late)") : "var(--border)";
+      if (dur !== null) g += '<rect x="' + x + '" y="' + y(dur / 60) + '" width="' + bw + '" height="' + (H - 22 - y(dur / 60)) + '" rx="7" fill="' + col + '"/>';
+      else if (l.bed) g += '<rect x="' + x + '" y="' + (H - 22 - 10) + '" width="' + bw + '" height="10" rx="5" fill="' + col + '" opacity=".7"/>';
+      else g += '<rect x="' + x + '" y="' + (H - 22 - 4) + '" width="' + bw + '" height="4" rx="2" fill="var(--border)"/>';
+      g += '<text x="' + (x + bw / 2) + '" y="' + (H - 9) + '" text-anchor="middle" font-size="10" fill="var(--text-tertiary)">' + slDow[dateFromISO(d).getDay()] + "</text>";
+      if (l.bed) g += '<text x="' + (x + bw / 2) + '" y="' + (H + 3) + '" text-anchor="middle" font-size="9" fill="var(--text-secondary)">' + l.bed + "</text>";
+    });
+    g += '<line x1="0" x2="' + W + '" y1="' + y(goalH) + '" y2="' + y(goalH) + '" stroke="var(--text-tertiary)" stroke-dasharray="3 4" stroke-width="1"/><text x="' + W + '" y="' + (y(goalH) - 4) + '" text-anchor="end" font-size="9" fill="var(--text-tertiary)">meta ' + Math.round(goalH * 10) / 10 + " h</text>";
+    return '<svg viewBox="0 0 ' + W + " " + (H + 8) + '" class="sl-chart" role="img" aria-label="Horas en cama de las últimas 7 noches">' + g + "</svg>";
+  }
+  function slCompare() {
+    const s = sleepCfg();
+    const a = [], b = [];
+    Object.keys(s.log).forEach((d) => {
+      const l = s.log[d];
+      if (!l || !l.bed || typeof l.late !== "number") return;
+      const e = state.history.find((h) => h.iso === shiftISO(d, 1));
+      if (!e) return;
+      (l.late <= 20 ? a : b).push(Number(e.percent) || 0);
+    });
+    const avg = (x) => Math.round(x.reduce((p, c) => p + c, 0) / x.length);
+    if (a.length < 2 || b.length < 2) return '<p class="sl-hint">Cuando tengas unas noches registradas, aquí verás cuánto rinde tu día después de dormir a tiempo contra dormir tarde.</p>';
+    return '<div class="sl-cmp"><div><b>' + avg(a) + '%</b><span>día siguiente · dormiste a tiempo</span></div><div><b>' + avg(b) + '%</b><span>día siguiente · dormiste tarde</span></div></div>';
+  }
+  function slReasons() {
+    const s = sleepCfg();
+    const c = {};
+    Object.keys(s.log).sort().slice(-14).forEach((d) => { const r = s.log[d] && s.log[d].reason; if (r) c[r] = (c[r] || 0) + 1; });
+    const e = Object.keys(c).sort((x, y) => c[y] - c[x]);
+    if (!e.length) return "";
+    return '<span class="cc-lbl">Lo que más te roba la hora</span><div class="sl-chips">' + e.map((r) => '<span class="sl-chip static">' + escapeHtml(r) + " · " + c[r] + "</span>").join("") + "</div>";
+  }
+  function slSheetHTML() {
+    const s = sleepCfg();
+    const now = new Date();
+    const sd = slDayISO(now);
+    const lastKey = shiftISO(localISO(now), -1);
+    const lastLog = s.log[lastKey] || {};
+    const inBed = ((slMin(s.wake) - slMin(s.bed) + 1440) % 1440) / 60;
+    const target = slFmt(slTargetMin(sd));
+    const eta = slEtaText();
+    const vals = Object.keys(s.log).sort().slice(-7).map((d) => s.log[d]).filter((l) => l && typeof l.late === "number");
+    const avgLate = vals.length ? Math.round(vals.reduce((p, l) => p + l.late, 0) / vals.length) : null;
+    const tom = (s.tomorrow && s.tomorrow.for === (now.getHours() < 5 ? localISO(now) : shiftISO(localISO(now), 1)) ? s.tomorrow.items : []) || [];
+    const opt = (list, cur, suf) => list.map((v) => '<option value="' + v + '"' + (Number(cur) === v ? " selected" : "") + ">" + v + suf + "</option>").join("");
+    const perm = "Notification" in window ? Notification.permission : "denied";
+    return (
+      '<div class="cc-grab"></div><div class="cc-sh-head"><h3>Sueño</h3><button type="button" class="cc-x" data-sl-close aria-label="Cerrar">×</button></div>' +
+      '<div class="sl-sum"><div><b>' + target + "</b><span>te toca hoy</span></div><div><b>" + slStreak(s.log[sd] && s.log[sd].bed ? sd : shiftISO(sd, -1)) + "</b><span>noches a tiempo</span></div><div><b>" + (avgLate === null ? "–" : (avgLate > 0 ? "+" : "") + avgLate) + "</b><span>min vs meta (7 noches)</span></div></div>" +
+      '<span class="cc-lbl">Tu horario</span><div class="sl-grid2"><label>Dormir a las<input class="cc-in" type="time" data-sl-f="bed" value="' + s.bed + '"></label><label>Despertar a las<input class="cc-in" type="time" data-sl-f="wake" value="' + s.wake + '"></label></div>' +
+      '<p class="sl-hint">Eso son ' + (Math.round(inBed * 10) / 10) + " h en cama.</p>" +
+      '<label class="sl-sw"><input type="checkbox" data-sl-f="step.on"' + (s.step.on ? " checked" : "") + "><span><b>Ajuste gradual</b><small>Adelantar tu hora poco a poco es más fácil que cambiarla de golpe.</small></span></label>" +
+      (s.step.on ? '<div class="sl-from"><label>Mi hora actual de dormir (de aquí empiezo)<input class="cc-in" type="time" data-sl-f="step.from" value="' + s.step.from + '"></label></div><div class="sl-grid2" style="margin-top:10px"><label>Adelantar<select class="cc-in" data-sl-f="step.by">' + opt([10, 15, 20, 30], s.step.by, " min") + '</select></label><label>Cada<select class="cc-in" data-sl-f="step.every">' + opt([2, 3, 4, 7], s.step.every, " días") + "</select></label></div>" + (eta ? '<p class="sl-hint">' + eta + "</p>" : "") + '<button class="btn btn-ghost sl-small" data-sl-restart type="button">Reiniciar el ajuste desde hoy</button>' : "") +
+      '<span class="cc-lbl">Últimas 7 noches</span>' + slChart() +
+      '<div class="sl-legend"><i style="background:var(--sl-ok)"></i>a tiempo<i style="background:var(--sl-late)"></i>tarde<i style="background:var(--border)"></i>sin registro</div>' +
+      slCompare() + slReasons() +
+      '<span class="cc-lbl">Anoche</span><div class="sl-grid2"><label>Me acosté<input class="cc-in" type="time" data-sl-last="bed" value="' + (lastLog.bed || "") + '"></label><label>Desperté<input class="cc-in" type="time" data-sl-last="wake" value="' + (lastLog.wake || "") + '"></label></div>' +
+      '<span class="cc-lbl">Planear mañana (3 prioridades)</span>' + [0, 1, 2].map((i) => '<input class="cc-in sl-tom" type="text" data-sl-tom="' + i + '" placeholder="Prioridad ' + (i + 1) + '" value="' + escapeHtml(tom[i] || "") + '" enterkeyhint="done" autocomplete="off">').join("") +
+      '<p class="sl-hint">Dejarlas escritas ayuda a que la cabeza deje de darles vueltas. Mañana te las muestro al despertar.</p>' +
+      '<span class="cc-lbl">Rutina nocturna</span><div class="sl-grid2"><label>Empieza antes de dormir<select class="cc-in" data-sl-f="nightMin">' + opt([30, 45, 60], s.nightMin, " min") + '</select></label><div class="sl-btnwrap"><button class="btn btn-accent" data-sl-routine type="button">Empezar ahora</button></div></div>' +
+      '<p class="sl-hint">Si no existe, se crea "Rutina nocturna". Puedes editar sus pasos en la sección Rutinas.</p>' +
+      '<span class="cc-lbl">Avisos y modo noche</span>' +
+      '<label class="sl-sw"><input type="checkbox" data-sl-f="remind"' + (s.remind ? " checked" : "") + "><span><b>Avisarme 1 h, 30 min y a la hora</b><small>Funcionan con la app abierta o instalada y usada hace poco.</small></span></label>" +
+      (s.remind && perm !== "granted" && perm !== "denied" ? '<button class="btn btn-ghost sl-small" data-sl-perm type="button">Permitir notificaciones</button>' : "") +
+      '<label class="sl-sw"><input type="checkbox" data-sl-f="night"' + (s.night ? " checked" : "") + "><span><b>Modo noche</b><small>Una hora antes: tono cálido y solo lo esencial en Inicio.</small></span></label>" +
+      '<label class="sl-sw"><input type="checkbox" data-sl-auto' + (s.autoHabit && state.habits.some((h) => h.id === s.autoHabit) ? " checked" : "") + "><span><b>Hábito \"Dormir a tiempo\"</b><small>Se marca solo cuando registras que te acostaste a tu hora (±20 min).</small></span></label>" +
+      '<div class="cc-actions"><button type="button" class="btn btn-accent" data-sl-close>Listo</button></div>'
+    );
+  }
+  function ensureSleepSheet() {
+    if (document.getElementById("sl-sheet")) return;
+    const bd = document.createElement("div");
+    bd.className = "cc-backdrop"; bd.id = "sl-backdrop"; bd.hidden = true;
+    const sh = document.createElement("section");
+    sh.className = "cc-sheet"; sh.id = "sl-sheet"; sh.hidden = true;
+    sh.setAttribute("role", "dialog"); sh.setAttribute("aria-modal", "true"); sh.setAttribute("aria-label", "Sueño");
+    document.body.appendChild(bd); document.body.appendChild(sh);
+    bd.addEventListener("click", closeSleepSheet);
+    sh.addEventListener("click", (e) => {
+      if (e.target.closest("[data-sl-close]")) return closeSleepSheet();
+      if (e.target.closest("[data-sl-routine]")) return slStartRoutine();
+      if (e.target.closest("[data-sl-restart]")) { const s = sleepCfg(); s.step.start = todayISO(); slSave(); return repaintSleepSheet(); }
+      if (e.target.closest("[data-sl-perm]")) {
+        try { Notification.requestPermission().then(repaintSleepSheet); } catch (x) { /* sin permiso */ }
+        return;
+      }
+    });
+    const onChange = (e) => {
+      const t = e.target;
+      const s = sleepCfg();
+      if (t.dataset.slF) {
+        const path = t.dataset.slF.split(".");
+        let v = t.type === "checkbox" ? t.checked : t.value;
+        if (t.tagName === "SELECT") v = Number(v);
+        if (t.type === "time" && !/^\d{2}:\d{2}$/.test(v)) return;
+        const o = path.length === 2 ? s[path[0]] : s;
+        o[path[path.length - 1]] = v;
+        if (path.join(".") === "step.from") s.step.start = todayISO();
+        slSave(); return repaintSleepSheet();
+      }
+      if (t.dataset.slLast) {
+        const key = shiftISO(localISO(new Date()), -1);
+        const l = (s.log[key] = s.log[key] || {});
+        if (/^\d{2}:\d{2}$/.test(t.value)) l[t.dataset.slLast] = t.value; else delete l[t.dataset.slLast];
+        if (l.bed) l.late = slLate(key, l.bed);
+        slSave(); return repaintSleepSheet();
+      }
+      if (t.dataset.slTom !== undefined) {
+        const n = new Date();
+        const forDay = n.getHours() < 5 ? localISO(n) : shiftISO(localISO(n), 1);
+        const items = [0, 1, 2].map((i) => (sh.querySelector('[data-sl-tom="' + i + '"]').value || "").trim());
+        s.tomorrow = { for: forDay, items };
+        slSave(); return;
+      }
+      if (t.hasAttribute("data-sl-auto")) {
+        if (t.checked) {
+          let h = state.habits.find((x) => x.id === s.autoHabit) || state.habits.find((x) => /dormir a tiempo/i.test(x.name || ""));
+          if (!h) { h = { id: uid(), name: "Dormir a tiempo", goal: "Acostarte a tu hora", doneLog: {}, days: ALL_DAYS.slice() }; state.habits.push(h); }
+          s.autoHabit = h.id;
+        } else {
+          const h = state.habits.find((x) => x.id === s.autoHabit);
+          s.autoHabit = null;
+          if (h && !Object.keys(h.doneLog || {}).length) state.habits = state.habits.filter((x) => x.id !== h.id);
+        }
+        saveState(); renderHabits(); updateProgress(); sleepRender(); repaintSleepSheet();
+      }
+      if (t.dataset.slF === "remind" && t.checked && "Notification" in window && Notification.permission === "default") repaintSleepSheet();
+    };
+    sh.addEventListener("change", onChange);
+  }
+  function repaintSleepSheet() {
+    const sh = document.getElementById("sl-sheet");
+    if (!sh || sh.hidden) return;
+    const top = sh.scrollTop;
+    sh.innerHTML = slSheetHTML();
+    sh.scrollTop = top;
+  }
+  function openSleepSheet() {
+    ensureSleepSheet();
+    const bd = document.getElementById("sl-backdrop"), sh = document.getElementById("sl-sheet");
+    sh.innerHTML = slSheetHTML();
+    bd.hidden = false; sh.hidden = false;
+    void sh.offsetWidth;
+    bd.classList.add("open"); sh.classList.add("open");
+  }
+  function closeSleepSheet() {
+    const bd = document.getElementById("sl-backdrop"), sh = document.getElementById("sl-sheet");
+    if (!sh) return;
+    bd.classList.remove("open"); sh.classList.remove("open");
+    setTimeout(() => { bd.hidden = true; sh.hidden = true; }, 260);
+    sleepRender();
+  }
+
+  // ---------- avisos escalonados ----------
+  function sleepTick(now) {
+    try {
+      if (!state || !state.settings) return [];
+      const s = sleepCfg();
+      if (!s.remind) return [];
+      const n = now || new Date();
+      const st = slState(n);
+      if (st.tonight.bed) return [];
+      let fired = {};
+      try { fired = JSON.parse(localStorage.getItem("cc_sl_fired") || "{}"); } catch (e) { fired = {}; }
+      const sent = [];
+      const target = slFmt(st.tMin);
+      [[60, "🌙 En 1 hora toca dormir", "Empieza a cerrar: celular lejos y rutina nocturna."], [30, "🌙 Faltan 30 min para dormir", "Termina lo pendiente y deja lista tu ropa de mañana."], [0, "😴 Ya es hora de dormir (" + target + ")", "A la cama: mañana te levantas a las " + s.wake + "."]].forEach((r) => {
+        const key = st.sd + "_" + r[0];
+        if (st.diff <= r[0] && st.diff > r[0] - 20 && !fired[key]) {
+          fired[key] = 1; sent.push(r[0]);
+          remNotify(r[1], r[2], "cc-sleep-" + r[0]);
+        }
+      });
+      if (sent.length) {
+        Object.keys(fired).sort().slice(0, -12).forEach((k) => delete fired[k]);
+        try { localStorage.setItem("cc_sl_fired", JSON.stringify(fired)); } catch (e) { /* sin almacenamiento */ }
+      }
+      return sent;
+    } catch (e) { console.error("sleepTick", e); return []; }
+  }
+  window.__ccSleepTick = sleepTick;
+
+  function sleepInit() {
+    if (slCard()) { sleepRender(); return; }
+    const dash = document.getElementById("dashboard-view");
+    if (!dash) return;
+    const card = document.createElement("div");
+    card.className = "card sl-card";
+    card.id = "sleep-card";
+    const r100 = document.getElementById("r100-card");
+    if (r100) r100.after(card); else dash.insertBefore(card, dash.firstChild);
+    card.addEventListener("click", (e) => {
+      if (e.target.closest("[data-sl-bed]")) return slLogBed();
+      if (e.target.closest("[data-sl-wake]")) return slLogWake();
+      if (e.target.closest("[data-sl-routine]")) return slStartRoutine();
+      if (e.target.closest("[data-sl-nightoff]")) {
+        try { localStorage.setItem("cc_night_off", slState(new Date()).sd); } catch (x) { /* sin almacenamiento */ }
+        return sleepRender();
+      }
+      const why = e.target.closest("[data-sl-why]");
+      if (why) {
+        const s = sleepCfg(); const sd = slDayISO(new Date());
+        const l = s.log[sd] || (s.log[sd] = {});
+        if (why.dataset.slWhy) l.reason = why.dataset.slWhy;
+        l.askReason = false; return slSave();
+      }
+      if (e.target.closest("[data-sl-open]")) return openSleepSheet();
+    });
+    card.addEventListener("keydown", (e) => {
+      if ((e.key === "Enter" || e.key === " ") && e.target.matches(".sl-row")) { e.preventDefault(); openSleepSheet(); }
+    });
+    sleepRender();
+    if (!slTimer) {
+      slTimer = setInterval(() => { sleepRender(); sleepTick(); }, 30000);
+      document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") { sleepRender(); sleepTick(); } });
+    }
+    sleepTick();
+  }
+
   function initApp(loadedState) {
     state = loadedState;
     applyTheme(state.settings.theme);
@@ -13382,6 +13878,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulati
     resetGoalCarouselTimer();
     checkMissedDay();
     maybeShowWeeklySummaryPopup();
+    sleepInit();
     ccDeepLink();
   }
 
