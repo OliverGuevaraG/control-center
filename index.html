@@ -2335,6 +2335,58 @@ body.cc-night::after{content:"";position:fixed;inset:0;z-index:300;pointer-event
 #sleep-screen .sl-settings .details-body{padding-top:4px}
 
 </style>
+<style id="v15-css">
+/* ===== V15: Pausa ===== */
+.qc-pause{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;padding:14px 16px;border-radius:18px;border:1px solid var(--border);background:var(--bg-elevated-2);color:var(--text);text-align:left;cursor:pointer;min-height:56px;font:inherit}
+.qc-pause .ico{font-size:24px}
+.qc-pause b{display:block;font-size:15px}
+.qc-pause small{display:block;color:var(--text-secondary);font-size:12px;margin-top:2px}
+.sl-pausebtn{width:100%;margin-top:0;min-height:46px}
+.pz-overlay{position:fixed;inset:0;z-index:350;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch;padding:calc(14px + env(safe-area-inset-top)) 18px calc(28px + env(safe-area-inset-bottom))}
+.pz-overlay[hidden]{display:none}
+body.pz-open{overflow:hidden}
+.pz-body{max-width:460px;margin:0 auto}
+.pz-head{display:flex;align-items:center;justify-content:space-between}
+.pz-head h2{margin:0;font-size:22px}
+.pz-lead{text-align:center;color:var(--text-secondary);font-size:15px;line-height:1.5;margin:18px auto 6px;max-width:30ch}
+.pz-orb-wrap{position:relative;width:min(70vw,260px);aspect-ratio:1;margin:14px auto}
+.pz-orb{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--accent) 70%,#fff),var(--accent));opacity:.28;transform:scale(.7)}
+.pz-orb.go{animation:pzBreath 10s ease-in-out infinite}
+@keyframes pzBreath{0%{transform:scale(.62)}40%{transform:scale(1)}100%{transform:scale(.62)}}
+.pz-count{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.pz-count b{font-size:46px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.pz-count span{font-size:14px;color:var(--text-secondary);margin-top:2px}
+.pz-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:6px 0 4px}
+.pz-actions .btn{flex:1 1 150px;min-height:48px;font-weight:700}
+.pz-ideas{margin-top:22px}
+.pz-ihead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.pz-ihead b{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-tertiary)}
+.pz-link{border:0;background:none;color:var(--accent-light,var(--accent));font-size:13px;cursor:pointer;padding:6px 2px}
+.pz-link.center{display:block;margin:10px auto 0;color:var(--text-tertiary)}
+.pz-idea{display:flex;align-items:center;gap:12px;width:100%;padding:14px;margin-bottom:8px;border-radius:16px;border:1px solid var(--border);background:var(--bg-elevated-2);color:var(--text);text-align:left;font:inherit;font-size:15px;cursor:pointer;min-height:54px}
+.pz-idea.on{border-color:var(--sl-ok);background:color-mix(in srgb,var(--sl-ok) 12%,var(--bg-elevated-2))}
+.pz-dot{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--border-strong,var(--border));display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:var(--sl-ok)}
+.pz-idea.on .pz-dot{border-color:var(--sl-ok)}
+.pz-edit-row{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;background:var(--bg-elevated-2);margin-bottom:6px;font-size:14px}
+.pz-edit-row span{flex:1;min-width:0}
+.pz-edit-row button{border:0;background:none;color:var(--text-tertiary);font-size:22px;cursor:pointer;padding:0 6px}
+.pz-add{display:flex;gap:8px;margin-top:10px}
+.pz-add .cc-in{flex:1;min-width:0}
+.pz-win{text-align:center;padding:40px 8px 10px}
+.pz-win-ico{font-size:64px}
+.pz-win h3{font-size:26px;margin:10px 0 6px}
+.pz-win p{color:var(--text-secondary);margin:6px 0;font-size:15px}
+.pz-win .btn{display:block;width:100%;min-height:50px;margin-top:12px}
+@media (prefers-reduced-motion:reduce){.pz-orb.go{animation:none;transform:scale(.85)}}
+/* Áreas táctiles ≥44px (iOS) */
+.pz-head .qc-x{min-width:44px;min-height:44px}
+.pz-link{min-height:44px;padding:0 10px;display:inline-flex;align-items:center}
+.pz-link.center{display:flex;justify-content:center;width:100%}
+.pz-edit-row{padding:2px 4px 2px 12px}
+.pz-edit-row button{min-width:44px;min-height:44px}
+.pz-overlay{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+
+</style>
 </head>
 <body>
 
@@ -3021,6 +3073,7 @@ body.cc-night::after{content:"";position:fixed;inset:0;z-index:300;pointer-event
       <button class="qc-tile" type="button" data-qc-go="comida"><span class="qc-tile-ico">🍽️</span><b>Comida</b><small id="qc-stat-comida"></small></button>
       <button class="qc-tile" type="button" data-qc-go="peso"><span class="qc-tile-ico">⚖️</span><b>Peso</b><small id="qc-stat-peso"></small></button>
     </div>
+    <button class="qc-pause" type="button" data-open-pause><span class="ico">🌿</span><span><b>Pausa</b><small>Cuando algo te jala y quieres elegir tú</small></span></button>
   </div>
 
   <div class="qc-view" data-view="gasto" hidden>
@@ -13435,6 +13488,8 @@ body.cc-night::after{content:"";position:fixed;inset:0;z-index:300;pointer-event
         ccFocusSet(false);
         const i = document.getElementById("quick-expense-input");
         if (i) { ccReveal(i); setTimeout(() => i.scrollIntoView({ block: "center" }), 80); }
+      } else if (g === "pausa") {
+        openPause();
       } else if (["dashboard", "analytics", "content", "goals", "finance", "gym", "sleep"].indexOf(g) > -1) {
         switchWorkspace(g);
       }
@@ -13729,7 +13784,7 @@ body.cc-night::after{content:"";position:fixed;inset:0;z-index:300;pointer-event
       '<div class="card sl-screen">' +
       '<div class="workspace-head"><div><div class="focus-kicker">Sueño</div><h2 style="margin:4px 0 0;">Dormir a tu hora</h2></div></div>' +
       '<div class="sl-hero" data-kind="' + st.kind + '"><div class="sl-kick">' + escapeHtml(m.kicker) + '</div><div class="sl-big">' + escapeHtml(m.big) + '</div><div class="sl-subtxt">' + escapeHtml(m.sub) + "</div>" + m.extra + (m.actions ? '<div class="sl-actions">' + m.actions + "</div>" : "") + "</div>" +
-      '<div class="sl-sum"><div><b>' + streak + "</b><span>noches a tiempo</span></div><div><b>" + (avgLate === null ? "–" : (avgLate > 0 ? "+" : "") + avgLate) + "</b><span>min vs meta</span></div><div><b>" + s.wake + "</b><span>despertar</span></div></div>" +
+      '<button class="btn btn-ghost sl-pausebtn" data-open-pause type="button">🌿 Necesito una pausa</button><div class="sl-sum" style="margin-top:12px"><div><b>' + streak + "</b><span>noches a tiempo</span></div><div><b>" + (avgLate === null ? "–" : (avgLate > 0 ? "+" : "") + avgLate) + "</b><span>min vs meta</span></div><div><b>" + s.wake + "</b><span>despertar</span></div></div>" +
       '<span class="cc-lbl">Últimas 7 noches</span>' + slChart() +
       '<div class="sl-legend"><i style="background:var(--sl-ok)"></i>a tiempo<i style="background:var(--sl-late)"></i>tarde<i style="background:var(--border)"></i>sin registro</div>' +
       (insights.indexOf("sl-hint") === -1 ? insights : slReasons()) +
@@ -13886,6 +13941,167 @@ body.cc-night::after{content:"";position:fixed;inset:0;z-index:300;pointer-event
     sleepTick();
   }
 
+  // =====================================================================
+  // V15 · Pausa: botón para cuando algo te jala (TikTok, ganas, etc.)
+  // Temporizador, respiración, ideas editables y registro de pausas ganadas
+  // =====================================================================
+  const PAUSE_IDEAS = [
+    "Sal de tu cuarto y camina 10 minutos",
+    "Haz 20 sentadillas o 15 flexiones",
+    "Date un regaderazo con agua tibia",
+    "Toma un vaso de agua o prepárate un té",
+    "Escribe en una nota qué sientes ahora",
+    "Manda mensaje o llama a alguien",
+    "Lee 10 páginas",
+    "Estira 5 minutos: cuello, espalda y piernas",
+    "Ordena una zona de tu cuarto",
+    "Pon una canción y baila",
+    "Deja el celular en otra habitación 15 minutos",
+  ];
+  const pz = { mode: "start", end: 0, tick: null, picked: -1, shown: [], edit: false, won: false };
+  function pauseCfg() {
+    if (!state.pause || typeof state.pause !== "object") state.pause = {};
+    const p = state.pause;
+    if (!Array.isArray(p.ideas) || !p.ideas.length) p.ideas = PAUSE_IDEAS.slice();
+    if (!Array.isArray(p.log)) p.log = [];
+    return p;
+  }
+  function pauseWins(days) {
+    const p = pauseCfg();
+    const from = shiftISO(todayISO(), -(days - 1));
+    return p.log.filter((l) => l.r === "win" && l.d >= from).length;
+  }
+  function pausePick() {
+    const ideas = pauseCfg().ideas;
+    const idx = ideas.map((_, i) => i);
+    for (let i = idx.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+    pz.shown = idx.slice(0, 3);
+    pz.picked = -1;
+  }
+  function pauseEl() { return document.getElementById("pause-overlay"); }
+  function pauseLeft() { return Math.max(0, Math.ceil((pz.end - Date.now()) / 1000)); }
+  function pauseClock(sec) { return slPad(Math.floor(sec / 60)) + ":" + slPad(sec % 60); }
+  function pauseHTML() {
+    const p = pauseCfg();
+    const left = pauseLeft();
+    const night = new Date().getHours() >= 21 || new Date().getHours() < 5;
+    let top = "";
+    if (pz.won) {
+      top = '<div class="pz-win"><div class="pz-win-ico">💪</div><h3>Pausa ganada</h3><p>Elegiste tú. Eso se entrena con cada vez.</p><p class="pz-note">Esta semana: <b>' + pauseWins(7) + "</b></p>" +
+        (night ? '<button class="btn btn-accent" data-pz-routine type="button">Ir a mi rutina nocturna</button>' : "") +
+        '<button class="btn btn-ghost" data-pz-close type="button">Listo</button></div>';
+    } else {
+      const running = pz.mode === "run" || pz.mode === "done";
+      top =
+        '<p class="pz-lead">' + (running ? "Quédate aquí. Las ganas suben, llegan a un pico y bajan." : "Las ganas suben, llegan a un pico y bajan solas. Dale 10 minutos sin hacerles caso.") + "</p>" +
+        '<div class="pz-orb-wrap"><div class="pz-orb' + (pz.mode === "run" ? " go" : "") + '" aria-hidden="true"></div><div class="pz-count"><b id="pz-clock">' + (running ? pauseClock(left) : "10:00") + '</b><span id="pz-phase">' + (pz.mode === "run" ? "Inhala" : pz.mode === "done" ? "¿Cómo vas?" : "Respira lento") + "</span></div></div>" +
+        '<div class="pz-actions">' +
+        (pz.mode === "start" ? '<button class="btn btn-accent" data-pz-start type="button">Empezar 10 minutos</button>' : "") +
+        (pz.mode === "run" ? '<button class="btn btn-ghost" data-pz-won type="button">Ya pasó 💪</button>' : "") +
+        (pz.mode === "done" ? '<button class="btn btn-accent" data-pz-won type="button">Ya pasó 💪</button><button class="btn btn-ghost" data-pz-more type="button">5 minutos más</button>' : "") +
+        "</div>";
+    }
+    let ideas = "";
+    if (!pz.won) {
+      if (pz.edit) {
+        ideas = '<div class="pz-ideas"><div class="pz-ihead"><b>Mis ideas</b><button class="pz-link" data-pz-edit type="button">Listo</button></div>' +
+          p.ideas.map((t, i) => '<div class="pz-edit-row"><span>' + escapeHtml(t) + '</span><button type="button" data-pz-del="' + i + '" aria-label="Quitar">×</button></div>').join("") +
+          '<div class="pz-add"><input class="cc-in" id="pz-new" type="text" placeholder="Agregar una idea" enterkeyhint="done" autocomplete="off"><button class="btn btn-ghost" data-pz-add type="button">Agregar</button></div></div>';
+      } else {
+        ideas = '<div class="pz-ideas"><div class="pz-ihead"><b>Mientras tanto, haz una</b><button class="pz-link" data-pz-shuffle type="button">Otras ideas ↻</button></div>' +
+          pz.shown.map((i) => '<button type="button" class="pz-idea' + (pz.picked === i ? " on" : "") + '" data-pz-idea="' + i + '"><span class="pz-dot">' + (pz.picked === i ? "✓" : "") + "</span>" + escapeHtml(p.ideas[i] || "") + "</button>").join("") +
+          '<button class="pz-link center" data-pz-edit type="button">Editar mis ideas</button></div>';
+      }
+    }
+    return '<div class="pz-head"><h2>Pausa</h2><button class="qc-x" type="button" data-pz-close aria-label="Cerrar">×</button></div>' + top + ideas;
+  }
+  function pauseRender() { const o = pauseEl(); if (o) o.querySelector(".pz-body").innerHTML = pauseHTML(); }
+  function pauseStopTick() { if (pz.tick) { clearInterval(pz.tick); pz.tick = null; } }
+  function pauseTickFn() {
+    const left = pauseLeft();
+    const c = document.getElementById("pz-clock");
+    if (c) c.textContent = pauseClock(left);
+    const ph = document.getElementById("pz-phase");
+    if (ph && pz.mode === "run") ph.textContent = ((10 * 60 - left) % 10) < 4 ? "Inhala" : "Exhala";
+    if (left <= 0 && pz.mode === "run") {
+      pz.mode = "done"; pauseStopTick(); pauseRender();
+      try { Haptics.buzz("success"); } catch (e) { /* sin háptico */ }
+    }
+  }
+  function pauseLog(res) {
+    const p = pauseCfg();
+    p.log.push({ d: todayISO(), t: Date.now(), a: pz.picked >= 0 ? (p.ideas[pz.picked] || "") : "", r: res });
+    while (p.log.length > 200) p.log.shift();
+    saveState();
+  }
+  function openPause() {
+    const q = document.querySelector("#qc-sheet [data-qc-close]");
+    if (q && !document.getElementById("qc-sheet").hidden) q.click();
+    let o = pauseEl();
+    if (!o) {
+      o = document.createElement("section");
+      o.id = "pause-overlay"; o.className = "pz-overlay"; o.hidden = true;
+      o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-label", "Pausa");
+      o.innerHTML = '<div class="pz-body"></div>';
+      document.body.appendChild(o);
+      o.addEventListener("click", pauseClick);
+      o.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.id === "pz-new") pauseClick({ target: o.querySelector("[data-pz-add]") }); });
+    }
+    pauseStopTick();
+    Object.assign(pz, { mode: "start", end: 0, won: false, edit: false });
+    pausePick();
+    pauseRender();
+    o.hidden = false;
+    document.body.classList.add("pz-open");
+    try { Haptics.buzz("success"); } catch (e) { /* sin háptico */ }
+  }
+  function closePause() {
+    pauseStopTick();
+    const o = pauseEl();
+    if (o) o.hidden = true;
+    document.body.classList.remove("pz-open");
+  }
+  function pauseClick(e) {
+    const t = e.target.closest ? e.target : null;
+    if (!t) return;
+    const p = pauseCfg();
+    if (t.closest("[data-pz-close]")) { if (pz.mode === "run" && !pz.won) pauseLog("left"); return closePause(); }
+    if (t.closest("[data-pz-start]")) {
+      pz.mode = "run"; pz.end = Date.now() + 10 * 60 * 1000; pauseRender();
+      pauseStopTick(); pz.tick = setInterval(pauseTickFn, 1000); return;
+    }
+    if (t.closest("[data-pz-more]")) {
+      pz.mode = "run"; pz.end = Date.now() + 5 * 60 * 1000; pauseRender();
+      pauseStopTick(); pz.tick = setInterval(pauseTickFn, 1000); return;
+    }
+    if (t.closest("[data-pz-won]")) {
+      pauseStopTick(); pauseLog("win"); pz.won = true; pauseRender();
+      ccCelebrate("goal", "¡Pausa ganada! 💪", "Elegiste tu tiempo. Eso se entrena.");
+      return;
+    }
+    if (t.closest("[data-pz-routine]")) { closePause(); return slStartRoutine(); }
+    if (t.closest("[data-pz-shuffle]")) { pausePick(); return pauseRender(); }
+    const idea = t.closest("[data-pz-idea]");
+    if (idea) { pz.picked = Number(idea.dataset.pzIdea); try { Haptics.buzz("success"); } catch (x) { /* sin háptico */ } return pauseRender(); }
+    if (t.closest("[data-pz-edit]")) { pz.edit = !pz.edit; if (!pz.edit) pausePick(); return pauseRender(); }
+    const del = t.closest("[data-pz-del]");
+    if (del) { if (p.ideas.length > 1) p.ideas.splice(Number(del.dataset.pzDel), 1); saveState(); return pauseRender(); }
+    if (t.closest("[data-pz-add]")) {
+      const i = document.getElementById("pz-new");
+      const v = i ? i.value.trim().slice(0, 80) : "";
+      if (v && p.ideas.indexOf(v) === -1) { p.ideas.push(v); saveState(); }
+      return pauseRender();
+    }
+  }
+  function pauseInit() {
+    if (document.body.dataset.pauseWired) return;
+    document.body.dataset.pauseWired = "1";
+    document.addEventListener("click", (e) => {
+      if (e.target.closest && e.target.closest("[data-open-pause]")) openPause();
+    });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !document.getElementById("pause-overlay")?.hidden) closePause(); });
+  }
+
   function initApp(loadedState) {
     state = loadedState;
     applyTheme(state.settings.theme);
@@ -13900,6 +14116,7 @@ body.cc-night::after{content:"";position:fixed;inset:0;z-index:300;pointer-event
     checkMissedDay();
     maybeShowWeeklySummaryPopup();
     sleepInit();
+    pauseInit();
     ccDeepLink();
   }
 
