@@ -2387,6 +2387,43 @@ body.pz-open{overflow:hidden}
 .pz-overlay{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
 
 </style>
+<style id="v16-css">
+/* ===== V16: Dictar gastos ===== */
+.vz-open{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 12px;padding:14px 16px;border-radius:18px;border:1px solid var(--border);background:var(--bg-elevated-2);color:var(--text);text-align:left;cursor:pointer;min-height:56px;font:inherit}
+.vz-open .ico{font-size:24px}
+.vz-open b{display:block;font-size:15px}
+.vz-open small{display:block;color:var(--text-secondary);font-size:12px;margin-top:2px}
+.vz-sheet{max-height:92vh;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+.vz-net{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:5px 10px;border-radius:99px;background:var(--bg-elevated-2);color:var(--text-secondary);margin:2px 0 10px}
+.vz-net i{width:8px;height:8px;border-radius:50%;background:var(--sl-ok,#34c759);display:inline-block}
+.vz-net.off i{background:#ff9f0a}
+.vz-mic-row{display:flex;gap:10px;align-items:stretch;margin-bottom:10px}
+.vz-mic{flex:none;width:64px;min-height:64px;border-radius:50%;border:0;background:var(--accent);color:#fff;font-size:26px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.vz-mic.rec{background:#ff453a;animation:vzPulse 1.2s ease-in-out infinite}
+@keyframes vzPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,69,58,.5)}50%{box-shadow:0 0 0 12px rgba(255,69,58,0)}}
+.vz-text{flex:1;min-width:0;min-height:64px;resize:vertical;font-size:16px}
+.vz-hint{font-size:12.5px;color:var(--text-secondary);line-height:1.45;margin:6px 0 10px}
+.vz-hint.warn{color:#ff9f0a}
+.vz-list{margin:8px 0}
+.vz-row{display:grid;grid-template-columns:minmax(0,1fr) 92px 44px;gap:6px;align-items:center;padding:10px;border-radius:14px;background:var(--bg-elevated-2);margin-bottom:8px}
+.vz-row .cc-in{min-width:0;font-size:16px;padding:8px 10px}
+.vz-row select.cc-in{grid-column:1 / 3}
+.vz-row .vz-meta{grid-column:1 / 3;font-size:12px;color:var(--text-tertiary)}
+.vz-row button.vz-del{border:0;background:none;color:var(--text-tertiary);font-size:24px;min-width:44px;min-height:44px;cursor:pointer;grid-row:1;grid-column:3}
+.vz-total{display:flex;justify-content:space-between;font-size:14px;margin:4px 2px 10px}
+.vz-save{width:100%;min-height:50px;font-weight:700}
+.vz-more{margin-top:14px;font-size:13px;color:var(--text-secondary)}
+.vz-more summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--text)}
+.vz-more ol{padding-left:20px;line-height:1.6}
+.vz-more code{display:block;word-break:break-all;background:var(--bg-elevated-2);padding:8px 10px;border-radius:10px;font-size:12px;margin:6px 0}
+.vz-more .btn{min-height:44px}
+.vz-banner{position:fixed;left:12px;right:12px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:400;background:var(--bg-elevated-2);border:1px solid var(--border);border-radius:16px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.45);display:flex;gap:10px;align-items:center;font-size:14px}
+.vz-banner[hidden]{display:none}
+.vz-banner span{flex:1;min-width:0}
+#vz-foot{position:sticky;bottom:-1px;background:var(--bg-elevated);padding:6px 0 2px;margin-top:4px}
+.vz-banner button{border:0;background:none;color:var(--accent-light,var(--accent));font-weight:700;min-height:44px;padding:0 10px;font-size:14px;cursor:pointer}
+
+</style>
 </head>
 <body>
 
@@ -2826,6 +2863,7 @@ body.pz-open{overflow:hidden}
   <div id="finance-view" class="workspace-view" style="display:none;">
     <div class="card fin-screen">
       <div class="workspace-head"><div><div class="focus-kicker">Finanzas</div><h2 style="margin:4px 0 0;">Tu dinero, claro</h2><p class="subtitle">Lo importante primero. Toca una categoría para ver sus gastos.</p></div></div>
+      <button class="vz-open" type="button" data-open-vz><span class="ico">🎙️</span><span><b>Dictar gastos</b><small>Di varios gastos juntos. Funciona sin internet</small></span></button>
       <div class="fin-tabs" id="fin-tabs" role="tablist">
         <button type="button" data-fin-tab="resumen" class="active">Resumen</button>
         <button type="button" data-fin-tab="movs">Actividad</button>
@@ -3073,6 +3111,7 @@ body.pz-open{overflow:hidden}
       <button class="qc-tile" type="button" data-qc-go="comida"><span class="qc-tile-ico">🍽️</span><b>Comida</b><small id="qc-stat-comida"></small></button>
       <button class="qc-tile" type="button" data-qc-go="peso"><span class="qc-tile-ico">⚖️</span><b>Peso</b><small id="qc-stat-peso"></small></button>
     </div>
+    <button class="qc-pause" type="button" data-open-vz style="margin-top:12px"><span class="ico">🎙️</span><span><b>Dictar gastos</b><small>Varios gastos con tu voz</small></span></button>
     <button class="qc-pause" type="button" data-open-pause><span class="ico">🌿</span><span><b>Pausa</b><small>Cuando algo te jala y quieres elegir tú</small></span></button>
   </div>
 
@@ -9215,29 +9254,7 @@ body.pz-open{overflow:hidden}
     if (!("serviceWorker" in navigator) || !isSecure) return; // file:// no soporta Service Workers
 
     try {
-      const swSource = [
-        `const CACHE_NAME = 'centro-mando-${APP_VERSION}';`,
-        "self.addEventListener('install', (e) => { self.skipWaiting(); });",
-        "self.addEventListener('activate', (e) => { e.waitUntil(self.clients.claim()); });",
-        "self.addEventListener('fetch', (e) => {",
-        "  if (e.request.method !== 'GET') return;",
-        "  if (new URL(e.request.url).origin !== self.location.origin) return;", // let Firebase/Google network calls pass through
-        "  e.respondWith(",
-        "    caches.open(CACHE_NAME).then((cache) => {",
-        "      return cache.match(e.request).then((cached) => {",
-        "        const fetchPromise = fetch(e.request).then((networkResponse) => {",
-        "          cache.put(e.request, networkResponse.clone());",
-        "          return networkResponse;",
-        "        }).catch(() => cached);",
-        "        return cached || fetchPromise;",
-        "      });",
-        "    })",
-        "  );",
-        "});",
-      ].join("\n");
-      const swBlob = new Blob([swSource], { type: "application/javascript" });
-      const swUrl = URL.createObjectURL(swBlob);
-      navigator.serviceWorker.register(swUrl).catch((err) => {
+      navigator.serviceWorker.register("./sw.js").catch((err) => {
         console.warn("No se pudo registrar el Service Worker.", err);
       });
     } catch (e) {
@@ -13490,6 +13507,8 @@ body.pz-open{overflow:hidden}
         if (i) { ccReveal(i); setTimeout(() => i.scrollIntoView({ block: "center" }), 80); }
       } else if (g === "pausa") {
         openPause();
+      } else if (g === "dictar") {
+        vzOpen("");
       } else if (["dashboard", "analytics", "content", "goals", "finance", "gym", "sleep"].indexOf(g) > -1) {
         switchWorkspace(g);
       }
@@ -14102,6 +14121,331 @@ body.pz-open{overflow:hidden}
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !document.getElementById("pause-overlay")?.hidden) closePause(); });
   }
 
+  // =====================================================================
+  // V16 · Dictar gastos: voz o texto -> varios gastos, sin internet,
+  // y enlace ?gasto=... para el Atajo / widget del iPhone
+  // =====================================================================
+  const VZ_BOX = "cc_outbox";
+  const VZ_UNITS = { cero: 0, un: 1, uno: 1, una: 1, dos: 2, tres: 3, cuatro: 4, cinco: 5, seis: 6, siete: 7, ocho: 8, nueve: 9, diez: 10, once: 11, doce: 12, trece: 13, catorce: 14, quince: 15, dieciseis: 16, diecisiete: 17, dieciocho: 18, diecinueve: 19, veinte: 20, veintiun: 21, veintiuno: 21, veintiuna: 21, veintidos: 22, veintitres: 23, veinticuatro: 24, veinticinco: 25, veintiseis: 26, veintisiete: 27, veintiocho: 28, veintinueve: 29 };
+  const VZ_TENS = { treinta: 30, cuarenta: 40, cincuenta: 50, sesenta: 60, setenta: 70, ochenta: 80, noventa: 90 };
+  const VZ_HUND = { cien: 100, ciento: 100, doscientos: 200, doscientas: 200, trescientos: 300, trescientas: 300, cuatrocientos: 400, cuatrocientas: 400, quinientos: 500, quinientas: 500, seiscientos: 600, seiscientas: 600, setecientos: 700, setecientas: 700, ochocientos: 800, ochocientas: 800, novecientos: 900, novecientas: 900 };
+  const vzIsNum = (w) => w in VZ_UNITS || w in VZ_TENS || w in VZ_HUND || w === "mil";
+
+  // "dos mil quinientos" -> "2500" (solo secuencias claras; "un/una" solos no cuentan)
+  function vzWordsToDigits(text) {
+    const parts = String(text).split(/(\s+)/);
+    const out = [];
+    let i = 0;
+    while (i < parts.length) {
+      const w = normText(parts[i]).replace(/[^a-z]/g, "");
+      if (parts[i].trim() && vzIsNum(w)) {
+        let j = i, total = 0, cur = 0, words = 0, onlyUn = true;
+        let lastIdx = i;
+        while (j < parts.length) {
+          const t = parts[j];
+          if (!t.trim()) { j++; continue; }
+          const x = normText(t).replace(/[^a-z]/g, "");
+          if (x === "y" && words) {
+            // "treinta y cinco": solo si viene de decena y sigue unidad
+            let k = j + 1; while (k < parts.length && !parts[k].trim()) k++;
+            const nx = k < parts.length ? normText(parts[k]).replace(/[^a-z]/g, "") : "";
+            if (cur % 100 >= 30 && cur % 10 === 0 && x === "y" && nx in VZ_UNITS && VZ_UNITS[nx] < 10) { j = k; continue; }
+            break;
+          }
+          if (!vzIsNum(x)) break;
+          words++;
+          if (x === "mil") { total += (cur || 1) * 1000; cur = 0; onlyUn = false; }
+          else if (x in VZ_HUND) { cur += VZ_HUND[x]; onlyUn = false; }
+          else if (x in VZ_TENS) { cur += VZ_TENS[x]; onlyUn = false; }
+          else { cur += VZ_UNITS[x]; if (!(x === "un" || x === "uno" || x === "una")) onlyUn = false; }
+          lastIdx = j; j++;
+        }
+        if (onlyUn) { out.push(parts[i]); i++; continue; }
+        out.push(String(total + cur));
+        i = lastIdx + 1;
+        continue;
+      }
+      out.push(parts[i]); i++;
+    }
+    return out.join("");
+  }
+
+  const VZ_AMT = /(\$\s*)?(\d{1,3}(?:,\d{3})+(?:\.\d{1,2})?|\d+(?:\.\d{1,2})?)(\s*(?:pesos|pesitos|varos|mxn|mx|\$))?/gi;
+  const VZ_LEAD = /^(?:(?:agrega(?:r|me)?|a[nñ]ade|anota(?:r|me)?|registra(?:r|me)?|guarda(?:r|me)?|apunta(?:r|me)?)\s+)?(?:(?:un|otro)\s+)?(?:gastos?\s+)?(?:(?:me\s+)?(?:gast[eé]|gastaron|pagu[eé]|compr[eé]|cost[oó]|cuesta|sac[eé]|cobraron|fue|fueron|son|es|ayer|hoy|antier|anteayer)\s+)*/i;
+  const VZ_PREP = /^(?:(?:en|de|del|por|para|con|al|a|el|la|los|las|un|una|unos|unas|que|y)\s+)+/i;
+
+  function vzDayShift(seg) {
+    const n = normText(seg);
+    if (/\b(anteayer|antier|antes de ayer)\b/.test(n)) return -2;
+    if (/\bayer\b/.test(n)) return -1;
+    return 0;
+  }
+  function vzClean(note) {
+    let n = String(note || "").replace(/\b(anteayer|antier|antes de ayer|ayer|hoy|pesos|pesitos|varos|mxn)\b/gi, " ");
+    n = n.replace(/\u0001/g, ",").replace(/\u0002/g, ".").replace(/\s+/g, " ").trim();
+    let prev = "";
+    while (prev !== n) { prev = n; n = n.replace(VZ_LEAD, "").replace(VZ_PREP, "").trim(); }
+    n = n.replace(/\s+(?:en|de|por|para|con|y|a)$/i, "").replace(/^[\s,.:;-]+|[\s,.:;-]+$/g, "").trim();
+    return n ? n.charAt(0).toUpperCase() + n.slice(1) : "";
+  }
+  // "gasté 150 en tacos y 300 de uber ayer" -> [{amount:150,note:"Tacos"},{amount:300,note:"Uber",iso:ayer}]
+  function vzParse(raw, baseISO) {
+    let t = vzWordsToDigits(String(raw || "").replace(/\r/g, "\n"));
+    t = t.replace(/(\d)([.,])(\d)/g, (m, a, s, b) => a + (s === "," ? "\u0001" : "\u0002") + b);
+    const rough = t.split(/\s*(?:[;,.\n]+|\s\by\b\s|\bademas\b|\btambien\b|\by luego\b|\bluego\b|\bdespues\b)\s*/i).map((s) => s.trim()).filter(Boolean);
+    const hasNum = (s) => /\d/.test(s);
+    const segs = [];
+    let carry = "";
+    rough.forEach((s) => {
+      if (!hasNum(s)) { carry = (carry ? carry + " y " : "") + s; return; }
+      segs.push(carry ? carry + " y " + s : s); carry = "";
+    });
+    if (carry && segs.length) segs[segs.length - 1] += " y " + carry;
+    const base = baseISO || todayISO();
+    const items = [];
+    segs.forEach((seg) => {
+      const s = seg.replace(/\u0001/g, ",").replace(/\u0002/g, ".");
+      const cands = [];
+      let m;
+      VZ_AMT.lastIndex = 0;
+      while ((m = VZ_AMT.exec(s)) !== null) {
+        const val = Number(m[2].replace(/,/g, ""));
+        if (val > 0) cands.push({ val, idx: m.index, len: m[0].length, cur: !!(m[1] || m[3]) });
+      }
+      if (!cands.length) return;
+      const withCur = cands.filter((c) => c.cur);
+      const pick = withCur.length ? withCur[withCur.length - 1] : cands.reduce((a, b) => (b.val >= a.val ? b : a));
+      const rest = s.slice(0, pick.idx) + " " + s.slice(pick.idx + pick.len);
+      const note = vzClean(rest);
+      const shift = vzDayShift(seg);
+      items.push({ amount: pick.val, note: note || "Gasto", category: guessExpenseCategory(note), iso: shift ? shiftISO(base, shift) : base });
+    });
+    return items;
+  }
+
+  // ---- cola de respaldo (sobrevive sin internet y antes de iniciar sesión) ----
+  function vzBoxGet() { try { const a = JSON.parse(localStorage.getItem(VZ_BOX) || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+  function vzBoxSet(a) { try { localStorage.setItem(VZ_BOX, JSON.stringify(a.slice(-100))); } catch (e) { /* sin espacio */ } }
+  function vzBoxPush(text) { const a = vzBoxGet(); a.push({ id: uid(), text: String(text).slice(0, 600), iso: todayISO(), ts: Date.now() }); vzBoxSet(a); }
+
+  function vzCommit(items) {
+    const ids = [];
+    items.forEach((it) => {
+      const e = addExpenseEntry(it.iso, { amount: it.amount, category: it.category, note: it.note });
+      e.src = "voz";
+      ids.push([it.iso, e.id]);
+    });
+    afterExpenseChange();
+    try { if (typeof renderFinance === "function") renderFinance(); } catch (e) { /* sin pantalla */ }
+    return ids;
+  }
+  function vzUndo(ids) {
+    ids.forEach(([iso, id]) => {
+      const arr = state.expensesLog[iso];
+      if (arr) { const k = arr.findIndex((e) => e.id === id); if (k > -1) arr.splice(k, 1); if (!arr.length) delete state.expensesLog[iso]; }
+    });
+    afterExpenseChange();
+    try { renderFinance(); } catch (e) { /* sin pantalla */ }
+  }
+  const vzMoney = (n) => "$" + Number(n).toLocaleString("es-MX", { maximumFractionDigits: 2 });
+  let vzBannerT = null;
+  function vzBanner(msg, undo) {
+    let b = document.getElementById("vz-banner");
+    if (!b) { b = document.createElement("div"); b.id = "vz-banner"; b.className = "vz-banner"; b.setAttribute("role", "status"); document.body.appendChild(b); }
+    b.innerHTML = "<span></span>";
+    b.firstChild.textContent = msg;
+    if (undo) {
+      const u = document.createElement("button"); u.type = "button"; u.textContent = "Deshacer";
+      u.addEventListener("click", () => { undo(); b.firstChild.textContent = "Deshecho"; u.remove(); clearTimeout(vzBannerT); vzBannerT = setTimeout(() => { b.hidden = true; }, 1800); });
+      b.appendChild(u);
+    }
+    const x = document.createElement("button"); x.type = "button"; x.textContent = "OK"; x.addEventListener("click", () => { b.hidden = true; });
+    b.appendChild(x);
+    b.hidden = false;
+    clearTimeout(vzBannerT);
+    vzBannerT = setTimeout(() => { b.hidden = true; }, 9000);
+  }
+  function vzFlush() {
+    const box = vzBoxGet();
+    if (!box.length) return;
+    vzBoxSet([]);
+    let all = [], ids = [], miss = [];
+    box.forEach((r) => {
+      const its = vzParse(r.text, r.iso);
+      if (its.length) { all = all.concat(its); } else miss.push(r.text);
+    });
+    if (all.length) {
+      ids = vzCommit(all);
+      const total = all.reduce((s, x) => s + x.amount, 0);
+      vzBanner("Guardé " + all.length + (all.length === 1 ? " gasto: " : " gastos: ") + all.slice(0, 3).map((x) => x.note + " " + vzMoney(x.amount)).join(", ") + (all.length > 3 ? "…" : "") + " · " + vzMoney(total), () => vzUndo(ids));
+    }
+    if (miss.length) {
+      const sheetText = miss.join(". ");
+      vzBanner("No entendí el monto de: «" + sheetText.slice(0, 60) + "». Ábrelo en Dictar gastos para corregirlo.");
+      vzOpen(sheetText);
+    }
+  }
+
+  // ---- hoja para dictar ----
+  const vz = { items: [], rec: null, recOn: false, base: "" };
+  function vzNetHTML() {
+    const on = navigator.onLine !== false;
+    return '<span class="vz-net' + (on ? "" : " off") + '"><i></i>' + (on ? "Con internet" : "Sin internet: se guarda en tu teléfono y se sube solo") + "</span>";
+  }
+  function vzLink() { return location.origin + location.pathname + "?gasto="; }
+  function vzBuild() {
+    if (document.getElementById("vz-sheet")) return;
+    const bd = document.createElement("div"); bd.className = "cc-backdrop"; bd.id = "vz-backdrop"; bd.hidden = true;
+    const sh = document.createElement("section"); sh.className = "cc-sheet vz-sheet"; sh.id = "vz-sheet"; sh.hidden = true;
+    sh.setAttribute("role", "dialog"); sh.setAttribute("aria-modal", "true"); sh.setAttribute("aria-label", "Dictar gastos");
+    sh.innerHTML =
+      '<div class="cc-grab"></div><div class="cc-sh-head"><h3>Dictar gastos</h3><button class="cc-x qc-x" type="button" data-vz-close aria-label="Cerrar">×</button></div>' +
+      '<div id="vz-net"></div>' +
+      '<div class="vz-mic-row"><button class="vz-mic" id="vz-mic" type="button" aria-label="Dictar con micrófono">🎙️</button>' +
+      '<textarea class="cc-in vz-text" id="vz-text" rows="2" placeholder="Ej: gasté 150 en tacos y 300 de uber" enterkeyhint="done" autocomplete="off" autocapitalize="sentences"></textarea></div>' +
+      '<div class="vz-hint" id="vz-hint">Di o escribe varios gastos juntos. También puedes usar el micrófono del teclado del iPhone.</div>' +
+      '<div class="vz-list" id="vz-list"></div>' +
+      '<div id="vz-foot"></div>' +
+      '<details class="vz-more"><summary>🔗 Widget y Siri en tu iPhone (Atajo)</summary><div id="vz-setup"></div></details>';
+    document.body.appendChild(bd); document.body.appendChild(sh);
+    bd.addEventListener("click", vzClose);
+    sh.addEventListener("click", vzClick);
+    sh.addEventListener("change", vzChange);
+    document.getElementById("vz-text").addEventListener("input", () => { vzReparse(); });
+    window.addEventListener("online", vzNet); window.addEventListener("offline", vzNet);
+  }
+  function vzNet() { const n = document.getElementById("vz-net"); if (n) n.innerHTML = vzNetHTML(); }
+  function vzSetupHTML() {
+    const link = vzLink();
+    return '<p>Con un Atajo puedes decir tu gasto desde la pantalla de inicio, la pantalla bloqueada, el botón de acción o con Siri. Se guarda aquí.</p><ol>' +
+      "<li>Abre <b>Atajos</b> y toca <b>+</b>. Ponle de nombre <b>Gasto</b>.</li>" +
+      "<li>Agrega la acción <b>Dictar texto</b> (idioma: Español México).</li>" +
+      "<li>Agrega <b>Codificar URL</b> y elige <i>Texto dictado</i>.</li>" +
+      "<li>Agrega <b>Texto</b> y pega este enlace, y al final pon la variable <i>URL codificada</i>:<code id=\"vz-link\">" + escapeHtml(link) + "</code></li>" +
+      "<li>Agrega <b>Abrir URLs</b>.</li>" +
+      "<li>Pantalla de inicio: mantén presionado > <b>+</b> > <b>Atajos</b> > elige <i>Gasto</i>. Con Siri: «Oye Siri, Gasto».</li></ol>" +
+      '<button class="btn btn-ghost" type="button" data-vz-copy>Copiar enlace</button>' +
+      '<p class="vz-hint">Abre una vez este enlace en Safari con internet y entra a tu cuenta, para que también funcione sin internet.</p>';
+  }
+  function vzReparse() {
+    const t = document.getElementById("vz-text").value;
+    vz.items = vzParse(t, todayISO());
+    vzRender();
+  }
+  function vzRender() {
+    const list = document.getElementById("vz-list"), foot = document.getElementById("vz-foot");
+    if (!list) return;
+    const cats = EXPENSE_CATEGORIES;
+    list.innerHTML = vz.items.map((it, i) => {
+      const day = it.iso !== todayISO() ? '<div class="vz-meta">' + formatDateLabel(it.iso) + "</div>" : "";
+      return '<div class="vz-row"><input class="cc-in" data-vz-note="' + i + '" value="' + escapeHtml(it.note) + '" aria-label="Concepto"><input class="cc-in" data-vz-amt="' + i + '" type="text" inputmode="decimal" value="' + it.amount + '" aria-label="Monto">' +
+        '<button class="vz-del" type="button" data-vz-del="' + i + '" aria-label="Quitar">×</button>' +
+        '<select class="cc-in" data-vz-cat="' + i + '" aria-label="Categoría">' + cats.map((c) => '<option' + (c === it.category ? " selected" : "") + ">" + escapeHtml(c) + "</option>").join("") + "</select>" + day + "</div>";
+    }).join("");
+    const total = vz.items.reduce((s, x) => s + x.amount, 0);
+    foot.innerHTML = vz.items.length
+      ? '<div class="vz-total"><span>' + vz.items.length + (vz.items.length === 1 ? " gasto" : " gastos") + "</span><b>" + vzMoney(total) + '</b></div><button class="btn btn-accent vz-save" type="button" data-vz-save>Guardar ' + (vz.items.length === 1 ? "gasto" : vz.items.length + " gastos") + "</button>"
+      : "";
+  }
+  function vzChange(e) {
+    const t = e.target;
+    const g = (a) => t.getAttribute(a);
+    if (g("data-vz-note") != null) { const it = vz.items[g("data-vz-note")]; if (it) { it.note = t.value.trim().slice(0, 80) || "Gasto"; } }
+    else if (g("data-vz-amt") != null) { const it = vz.items[g("data-vz-amt")]; const v = Number(String(t.value).replace(/[^0-9.]/g, "")); if (it && v > 0) it.amount = v; vzRender(); }
+    else if (g("data-vz-cat") != null) { const it = vz.items[g("data-vz-cat")]; if (it) it.category = t.value; }
+  }
+  function vzClick(e) {
+    const t = e.target.closest ? e.target : null;
+    if (!t) return;
+    if (t.closest("[data-vz-close]")) return vzClose();
+    if (t.closest("#vz-mic")) return vzMic();
+    const del = t.closest("[data-vz-del]");
+    if (del) { vz.items.splice(Number(del.dataset.vzDel), 1); return vzRender(); }
+    if (t.closest("[data-vz-copy]")) {
+      const l = vzLink();
+      const done = () => { t.textContent = "Copiado ✓"; };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(l).then(done, done); else done();
+      return;
+    }
+    if (t.closest("[data-vz-save]")) {
+      if (!vz.items.length) return;
+      stopRec();
+      const items = vz.items.slice();
+      const ids = vzCommit(items);
+      document.getElementById("vz-text").value = ""; vz.items = []; vzRender();
+      vzClose();
+      try { Haptics.buzz("success"); } catch (x) { /* sin háptico */ }
+      const off = navigator.onLine === false;
+      vzBanner("Guardé " + items.length + (items.length === 1 ? " gasto" : " gastos") + " · " + vzMoney(items.reduce((s, x) => s + x.amount, 0)) + (off ? " (se sube al volver el internet)" : ""), () => vzUndo(ids));
+    }
+  }
+  function stopRec() { try { if (vz.rec) vz.rec.stop(); } catch (e) { /* ya parado */ } vz.recOn = false; const m = document.getElementById("vz-mic"); if (m) m.classList.remove("rec"); }
+  function vzHint(msg, warn) { const h = document.getElementById("vz-hint"); if (h) { h.textContent = msg; h.className = "vz-hint" + (warn ? " warn" : ""); } }
+  function vzMic() {
+    if (vz.recOn) return stopRec();
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const ta = document.getElementById("vz-text");
+    if (!SR) { ta.focus(); return vzHint("Este navegador no dicta solo. Toca el micrófono del teclado del iPhone (abajo a la derecha) y habla.", true); }
+    if (navigator.onLine === false) { ta.focus(); return vzHint("Sin internet el dictado del navegador no funciona. Usa el micrófono del teclado del iPhone: ese sí funciona sin internet.", true); }
+    try {
+      const r = new SR();
+      r.lang = "es-MX"; r.interimResults = true; r.continuous = true;
+      vz.base = ta.value ? ta.value.trim() + " " : "";
+      r.onresult = (ev) => {
+        let txt = "";
+        for (let i = 0; i < ev.results.length; i++) txt += ev.results[i][0].transcript + " ";
+        ta.value = (vz.base + txt).trim();
+        vzReparse();
+      };
+      r.onerror = (ev) => {
+        const code = ev && ev.error;
+        if (code === "not-allowed" || code === "service-not-allowed") vzHint("iPhone no dejó usar el micrófono aquí. Usa el micrófono del teclado (abajo a la derecha) o revisa Ajustes > Safari > Micrófono.", true);
+        else if (code === "network") vzHint("El dictado necesita internet. Usa el micrófono del teclado del iPhone.", true);
+        else if (code !== "aborted" && code !== "no-speech") vzHint("No pude escuchar. Intenta de nuevo o usa el micrófono del teclado.", true);
+        stopRec();
+      };
+      r.onend = () => { vz.recOn = false; const m = document.getElementById("vz-mic"); if (m) m.classList.remove("rec"); };
+      vz.rec = r; r.start(); vz.recOn = true;
+      document.getElementById("vz-mic").classList.add("rec");
+      vzHint("Te escucho… di todos tus gastos y toca el micrófono otra vez para terminar.");
+    } catch (err) { ta.focus(); vzHint("No pude iniciar el micrófono. Usa el del teclado.", true); }
+  }
+  function vzOpen(prefill) {
+    vzBuild();
+    const qcs = document.getElementById("qc-sheet");
+    if (qcs && !qcs.hidden) { const qx = qcs.querySelector("[data-qc-close]"); if (qx) qx.click(); }
+    const sh = document.getElementById("vz-sheet"), bd = document.getElementById("vz-backdrop");
+    document.getElementById("vz-net").innerHTML = vzNetHTML();
+    document.getElementById("vz-setup").innerHTML = vzSetupHTML();
+    const ta = document.getElementById("vz-text");
+    ta.value = prefill || "";
+    vzHint("Di o escribe varios gastos juntos. También puedes usar el micrófono del teclado del iPhone.");
+    vzReparse();
+    sh.hidden = false; bd.hidden = false;
+    void sh.offsetHeight;
+    sh.classList.add("open"); bd.classList.add("open");
+  }
+  function vzClose() {
+    stopRec();
+    const sh = document.getElementById("vz-sheet"), bd = document.getElementById("vz-backdrop");
+    if (!sh) return;
+    sh.classList.remove("open"); bd.classList.remove("open");
+    setTimeout(() => { if (!sh.classList.contains("open")) { sh.hidden = true; bd.hidden = true; } }, 260);
+  }
+  // Se captura ANTES de iniciar sesión: ?gasto=texto va a la cola y se guarda al entrar
+  (function vzCaptureUrl() {
+    try {
+      const q = new URLSearchParams(location.search).get("gasto");
+      if (q && q.trim()) { vzBoxPush(q.trim()); history.replaceState(null, "", location.pathname); }
+    } catch (e) { /* sin URL */ }
+  })();
+  function voiceInit() {
+    if (document.body.dataset.vzWired) { vzFlush(); return; }
+    document.body.dataset.vzWired = "1";
+    document.addEventListener("click", (e) => { if (e.target.closest && e.target.closest("[data-open-vz]")) vzOpen(""); });
+    vzFlush();
+  }
+
   function initApp(loadedState) {
     state = loadedState;
     applyTheme(state.settings.theme);
@@ -14117,6 +14461,7 @@ body.pz-open{overflow:hidden}
     maybeShowWeeklySummaryPopup();
     sleepInit();
     pauseInit();
+    voiceInit();
     ccDeepLink();
   }
 
