@@ -1,5 +1,5 @@
-// Centro de Mando · Service Worker (V16): abre la app sin internet
-const CACHE = "cm-shell-v16";
+// Centro de Mando · Service Worker (V19): abre la app sin internet
+const CACHE = "cm-shell-v19";
 const SHELL = ["./", "./index.html"];
 const SWR_HOSTS = ["www.gstatic.com", "fonts.googleapis.com", "fonts.gstatic.com"];
 

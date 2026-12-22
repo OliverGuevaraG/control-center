@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#1c1c1e">
+<meta name="theme-color" content="#0b0d11">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Centro de Mando">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -2424,6 +2424,281 @@ body.pz-open{overflow:hidden}
 .vz-banner button{border:0;background:none;color:var(--accent-light,var(--accent));font-weight:700;min-height:44px;padding:0 10px;font-size:14px;cursor:pointer}
 
 </style>
+<style id="v17-css">
+/* ===== V17: SOS ===== */
+.sos-fab{position:fixed;left:16px;bottom:22px;z-index:90;min-width:50px;height:50px;padding:0 12px;border-radius:99px;border:1px solid var(--border-strong);background:var(--bg-elevated-2);color:var(--text);display:flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.35);-webkit-tap-highlight-color:transparent}
+.sos-fab[hidden]{display:none}
+.sos-fab svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.sos-fab span:empty{display:none}
+.sos-fab.run{border-color:var(--accent);color:var(--accent-light,var(--accent))}
+.sos-fab:active{transform:scale(.94)}
+.routine-overlay.active ~ .sos-fab{display:none}
+body:has(#app-shell:not(.active)) .sos-fab,body:has(#routine-overlay.active) .sos-fab{display:none}
+@media (max-width:760px){.sos-fab{bottom:calc(88px + env(safe-area-inset-bottom))}}
+.pz-overlay{outline:none}
+.sos-back{padding-left:0}
+.sos-title{margin:2px 0 12px;font-size:26px}
+.sos-hello{text-align:center;margin:22px auto 18px;max-width:34ch}
+.sos-hello h3{font-size:25px;line-height:1.2;margin:0 0 8px;letter-spacing:-.02em;text-wrap:balance}
+.sos-hello p{margin:0;color:var(--text-secondary);font-size:15px;line-height:1.5}
+.sos-card{padding:16px;border-radius:20px;border:1px solid var(--border);background:var(--bg-elevated);margin-bottom:12px}
+.sos-q{display:block;font-size:16px}
+.sos-hint{display:block;color:var(--text-secondary);font-size:13px;line-height:1.45;margin-top:3px}
+.sos-scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin-top:14px}
+.sos-scale button{min-height:70px;padding:8px 2px;border-radius:16px;border:1px solid var(--border);background:color-mix(in srgb,var(--accent) calc(var(--k)*9%),var(--bg-elevated-2));color:var(--text);font:inherit;cursor:pointer}
+.sos-scale button:active{transform:scale(.95)}
+.sos-scale b{display:block;font-size:22px}
+.sos-scale span{display:block;font-size:11px;margin-top:2px;line-height:1.15}
+.sos-why{text-align:center;padding:14px 16px;margin-bottom:12px}
+.sos-why small{display:block;color:var(--text-secondary);font-size:12.5px;margin-bottom:4px}
+.sos-why b{font-family:var(--serif);font-style:italic;font-weight:500;font-size:20px;line-height:1.3}
+.sos-row{display:flex;align-items:center;justify-content:space-between;width:100%;padding:14px 16px;min-height:60px;border-radius:18px;border:1px solid var(--border);background:none;color:var(--text);font:inherit;text-align:left;cursor:pointer}
+.sos-row b{display:block;font-size:15px}.sos-row small{color:var(--text-secondary);font-size:13px}.sos-row i{font-style:normal;font-size:22px;color:var(--text-tertiary)}
+.sos-top{text-align:center;margin-top:4px}
+.sos-top b{display:block;font-size:44px;line-height:1.1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.sos-top span{color:var(--text-secondary);font-size:14px}
+.sos-wave{display:block;width:100%;height:auto;margin:4px 0 8px}
+.sos-steps{display:flex;gap:6px;margin-bottom:12px}
+.sos-steps i{flex:1;height:4px;border-radius:9px;background:var(--border-strong)}
+.sos-steps i.ok{background:var(--accent)}.sos-steps i.on{background:var(--text)}
+.sos-step{text-align:center;padding:20px 16px 16px}
+.sos-step h3{font-size:21px;line-height:1.25;margin:0 0 6px;letter-spacing:-.01em;text-wrap:balance}
+.sos-step p{color:var(--text-secondary);font-size:15px;line-height:1.5;margin:0 auto 14px;max-width:34ch}
+.sos-step .btn{width:100%;min-height:50px;font-size:15px}
+.sos-step .pz-orb-wrap{width:min(46vw,170px);margin:0 auto 12px}
+.sos-step .pz-count b{font-size:25px;letter-spacing:-.01em}.sos-step .pz-count span{font-size:12.5px}
+.sos-step .pz-ihead h3{margin:0;text-align:left}
+.sos-step .pz-idea small{display:block;color:var(--sl-ok);font-size:12.5px;margin-top:2px}
+.sos-step .sos-why{padding:0 0 14px}
+.sos-ico{font-size:38px;line-height:1;margin-bottom:10px}
+.sos-who{display:flex;gap:8px;margin-bottom:12px}
+.sos-who .btn{flex:1;min-height:46px;display:flex;align-items:center;justify-content:center;text-decoration:none;text-align:center;font-size:14px;padding:8px 10px}
+.sos-foot{display:flex;flex-direction:column;align-items:center;gap:4px}
+.sos-foot .btn{width:100%;min-height:48px}
+.sos-foot .pz-link,.pz-link.center{color:var(--text-secondary)}
+.sos-card .sl-chips{margin-top:12px}
+.sos-card .sl-chip{min-height:44px;font-size:14px}
+.sos-card .sl-chip.on{border-color:var(--accent);background:var(--accent-soft)}
+.sos-tip{margin:14px 0 0;padding:12px 14px;border-radius:14px;background:var(--accent-soft);font-size:14px;line-height:1.5}
+.sos-line{margin:10px 0 0;font-size:14px;color:var(--text-secondary);line-height:1.45}.sos-line b{color:var(--text)}
+.sos-wide{display:block;width:100%;min-height:50px;margin-top:8px}
+.sos-kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.sos-kpis div{padding:12px;border-radius:14px;background:var(--bg-elevated-2);text-align:center}
+.sos-kpis b{display:block;font-size:24px}.sos-kpis span{font-size:12.5px;color:var(--text-secondary)}
+.sos-bars{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;align-items:end;margin-top:16px;text-align:center}
+.sos-bars i{display:block;border-radius:7px 7px 3px 3px;background:var(--border-strong)}.sos-bars .top i{background:var(--accent)}
+.sos-bars em{display:block;font-style:normal;font-size:12.5px;font-weight:700;margin-bottom:3px}.sos-bars span{display:block;font-size:12px;color:var(--text-secondary);margin-top:5px}
+.sos-lab{display:block;font-size:13px;color:var(--text-secondary)}.sos-lab .cc-in{margin-top:6px;min-width:0}
+.sos-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 8px}
+.sos-card .sos-q + .pz-edit-row{margin-top:10px}
+.sos-sw{display:flex;gap:12px;align-items:flex-start;cursor:pointer}.sos-sw input{flex:none;margin-top:2px}.sos-sw b{display:block;font-size:15px}.sos-sw small{display:block;color:var(--text-secondary);font-size:13px;margin-top:2px}
+.sos-note{color:var(--text-secondary);font-size:13px;line-height:1.5;margin:4px 4px 0}
+[data-theme="light"] .pz-overlay .pz-link{color:var(--accent)}
+[data-theme="light"] .pz-overlay .sos-foot .pz-link,[data-theme="light"] .pz-overlay .pz-link.center{color:var(--text-secondary)}
+[data-theme="light"] .sos-step .pz-idea small{color:#1d7f37}
+/* los avisos no tapan los botones flotantes */
+@media (max-width:760px){.cc-toast{bottom:calc(154px + env(safe-area-inset-bottom))!important}}
+</style>
+<style id="v18-css">
+/* =====================================================================
+   V18 · Rediseño: superficies planas, títulos rectos, semana en anillos
+   Regla: el color de acento se reserva para avance y acciones.
+   ===================================================================== */
+:root{
+  --bg:#0b0d11; --bg-elevated:#14171d; --bg-elevated-2:#1d2128;
+  --border:rgba(226,232,244,.08); --border-strong:rgba(226,232,244,.15);
+  --text:#f2f4f7; --text-secondary:rgba(226,232,244,.66); --text-tertiary:rgba(226,232,244,.52);
+}
+[data-theme="light"]{
+  --bg:#f3f4f7; --bg-elevated:#ffffff; --bg-elevated-2:#eaecf1;
+  --border:rgba(20,26,38,.09); --border-strong:rgba(20,26,38,.17);
+  --text:#14181f; --text-secondary:rgba(20,26,38,.68); --text-tertiary:rgba(20,26,38,.58);
+}
+[data-theme="light"]{--accent-light:var(--accent)!important}
+body{background-image:none}
+header.v18 .quote-line{text-wrap:balance}
+.wrap{padding-top:14px}
+#progress-track{display:none}
+
+/* títulos: misma serif, recta */
+.card h2,.cc-t,.cc-sh-head h3,.hb-big,.gl-ring span,.cc-stat b,details.account-card > summary,.sos-title,.pz-head h2,#habits-card h2,.qc-head h2{font-family:var(--serif);font-style:normal;font-weight:500;letter-spacing:-.015em}
+.focus-kicker,.metric-label,.k-label,.cc-lbl,.gym-today-kicker,.sl-kick,.expense-chips-title,.weekly-stat .metric-label,.sl-tom span,.measurements-divider,.gc-title,.fc-title,.pz-ihead b{text-transform:none!important;letter-spacing:0!important;font-size:12.5px;font-weight:600;color:var(--text-secondary)}
+
+/* ---- encabezado ---- */
+header.v18{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:4px 12px;margin:0 0 14px}
+header.v18 h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+.v18-date{display:flex;align-items:center;gap:4px}
+.v18-pick{position:relative;display:inline-flex;align-items:center;gap:7px;min-height:44px;min-width:0}
+header.v18 .date-line{font-family:var(--serif);font-style:normal;font-weight:500;font-size:29px;line-height:1.1;letter-spacing:-.02em;color:var(--text);text-transform:none}
+.v18-pick svg{width:15px;height:15px;flex:none;fill:none;stroke:var(--text-tertiary);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.v18-pick #day-nav-picker{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;padding:0;margin:0;border:0;min-width:0}
+.v18-pick #day-nav-picker::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;cursor:pointer}
+.v18-pick:focus-within{outline:2px solid var(--accent);outline-offset:2px;border-radius:10px}
+header.v18 .day-nav-btn{display:none;width:44px;height:44px;border:0;background:none;color:var(--text-secondary);font-size:24px}
+header.v18 .day-nav-btn:disabled{opacity:.3}
+header.v18 .quote-line{grid-column:1/-1;color:var(--text-secondary);opacity:1;font-family:var(--serif);font-size:14px;line-height:1.4;margin:0;max-width:44ch}
+header.v18 .quote-line[data-font="mono"]{font-family:ui-monospace,Menlo,monospace;font-size:12.5px}
+header.v18 .quote-line[data-font="rounded"]{font-family:ui-rounded,Verdana,sans-serif;font-size:13px}
+header.v18 .header-right{width:auto;display:flex;align-items:center;gap:4px;min-height:44px}
+header.v18 .streak-pill{display:none}
+header.v18 .date-line{white-space:nowrap}
+header.v18 .date-line small{font-size:.6em;color:var(--text-secondary);letter-spacing:0;margin-left:2px}
+body:not([data-screen="dashboard"]) header.v18 .date-line small{font-size:.8em}
+body:not([data-screen="dashboard"]) .v18-pick svg{display:none}
+.r100-tx{flex:1}
+header.v18 .header-right .progress-pill{border:0;background:none;padding:6px 8px;font-size:13px;color:var(--text-secondary);gap:5px}
+header.v18 .progress-pill b{color:var(--text);font-size:15px}
+header.v18 .progress-pill{display:none;min-height:44px;align-items:center;cursor:pointer}
+header.v18 #personalize-btn{width:44px;height:44px;padding:0;border:0;background:none;color:var(--text-secondary);display:grid;place-items:center}
+#personalize-btn svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;pointer-events:none}
+/* fuera de Inicio: una sola línea */
+body:not([data-screen="dashboard"]) header.v18{align-items:center;margin-bottom:8px}
+body:not([data-screen="dashboard"]) header.v18 .day-nav-btn{display:inline-grid;place-items:center}
+body:not([data-screen="dashboard"]) header.v18 .day-nav-btn:first-child{margin-left:-14px}
+body:not([data-screen="dashboard"]) header.v18 .date-line{font-size:18px}
+body:not([data-screen="dashboard"]) :is(header.v18 .quote-line,header.v18 .streak-pill,header.v18 #personalize-btn,#week-strip){display:none!important}
+body:not([data-screen="dashboard"]) header.v18 .progress-pill{display:flex}
+
+/* ---- la semana ---- */
+.day-nav{display:block;margin:0}
+.day-nav:not(.past) #day-nav-today,.day-nav:not(.past) .day-nav-flag{display:none}
+.day-nav.past .v18-past{display:flex}
+.v18-past{display:none;align-items:center;gap:10px;padding:10px 10px 10px 14px;margin-bottom:12px;border-radius:14px;background:rgba(255,159,10,.12)}
+.v18-past .day-nav-flag{flex:1;width:auto;text-align:left;background:none;border:0;padding:0;color:var(--text);font-size:13px;line-height:1.4}
+.v18-past #day-nav-today{flex:none;min-height:40px}
+#week-strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin:0 -4px 16px;touch-action:pan-y}
+.ws-d{display:flex;flex-direction:column;align-items:center;gap:7px;padding:8px 0;border:0;background:none;color:var(--text-secondary);font:inherit;font-size:12.5px;cursor:pointer;border-radius:16px;-webkit-tap-highlight-color:transparent}
+.ws-d svg{width:42px;height:42px;display:block;overflow:visible}
+.ws-d circle{fill:none;stroke-width:3.4}
+.ws-d .t{stroke:var(--border-strong)}
+.ws-d .p{stroke:var(--accent);stroke-linecap:round;transform:rotate(-90deg);transform-origin:center;transition:stroke-dashoffset .6s cubic-bezier(.3,.8,.3,1)}
+.ws-d text{fill:var(--text);font-size:14px;font-weight:600;text-anchor:middle;dominant-baseline:central;font-variant-numeric:tabular-nums}
+.ws-d:disabled{cursor:default}.ws-d:disabled .t{stroke:var(--border)}.ws-d:disabled text{fill:var(--text-tertiary);font-weight:500}
+.ws-d.full .f{fill:var(--accent)}.ws-d.full text{fill:#fff}
+.ws-d.sel{background:var(--bg-elevated);color:var(--text);font-weight:700}
+.ws-d:focus-visible{outline:2px solid var(--accent)}
+
+/* ---- superficies ---- */
+.card,[data-theme="light"] .card{border:0;border-radius:22px;background:var(--bg-elevated);box-shadow:none}
+[data-theme="light"] .card{box-shadow:0 0 0 1px var(--border)}
+.cc-fold .card,[data-theme="light"] .cc-fold .card,[data-theme="light"] #habits-card.card{box-shadow:none}
+.gym-today-card,.gym-day-row{border:0;background:none;padding-left:0!important;padding-right:0!important}
+.sl-card[data-kind=night],.sl-card[data-kind=late]{border:0!important;box-shadow:0 0 0 1.5px rgba(255,159,10,.5)!important}
+
+/* ---- avance del día ---- */
+.r100-card{padding:18px 18px 8px!important}
+.r100-head{align-items:center;gap:14px}
+.r100-big,.r100-big.done{min-width:0;font-family:var(--serif);font-weight:500;font-size:46px;line-height:1;letter-spacing:-.035em;color:var(--text);border:0;background:none;padding:0;cursor:pointer}
+.r100-tx b{font-size:15px}.r100-tx span{font-size:13px}
+.r100-toggle{border:0;background:var(--bg-elevated-2);color:var(--text);min-height:36px;padding:6px 13px;font-size:13px}
+.r100-bar{display:none}
+.r100-list{gap:0;margin-top:14px}
+.r100-row,.r100-row:active{border:0;border-radius:0;background:none;border-top:1px solid var(--border);transform:none}
+.r100-main{padding:13px 0;gap:14px;min-height:60px}
+.v18-ico{display:inline-grid;place-items:center;flex:none;width:24px;height:24px;color:var(--text-secondary)}
+.v18-ico svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.r100-name b{font-size:15.5px!important;font-weight:600}.r100-name small{font-size:13px}
+.r100-pts{font-weight:600;color:var(--text-secondary)}
+.r100-ok{border-width:1.6px;border-color:var(--border-strong);color:var(--text-secondary);margin:0 0 0 6px}
+.r100-more{min-height:44px;font-size:13.5px;font-weight:600;border-top:1px solid var(--border);width:100%;text-align:left;margin-top:0;padding:6px 0}
+.r100-note{border:0;margin-bottom:10px}
+.sl-card{padding:14px 18px!important}
+.sl-ico{width:24px;font-size:0;color:var(--text-secondary)}
+.sl-card[data-kind=night] .sl-ico,.sl-card[data-kind=late] .sl-ico{color:var(--sl-late)}
+.sl-row{gap:14px}.sl-main b{font-size:15.5px;font-weight:600}.sl-main span{font-size:13px}
+
+/* ---- hábitos más compactos ---- */
+#habits-card h2{font-size:26px}
+#habits-card .subtitle{color:var(--text-secondary)}
+.hb-face{border:0;border-radius:22px;padding:14px 16px;background:var(--bg-elevated);display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:14px}
+[data-theme="light"] .hb-face{box-shadow:0 0 0 1px var(--border)}
+.hb-top,.hb-week{grid-column:1/-1}
+.hb-ico{width:24px;height:24px;border:0;background:none;color:var(--text-secondary);border-radius:0}
+.hb-name{font-size:16px;font-weight:600}
+.hb-week{margin-top:12px}
+.hb-d.miss b{border-style:solid}
+.hb-foot{grid-column:2;grid-row:3;margin-top:12px;min-height:0;align-items:center}
+.hb-tally{display:none}
+.hb-big{font-size:22px;line-height:1}.hb-big small{font-size:13px;margin-left:4px;font-family:var(--font,inherit)}
+.hb-prog{grid-column:1;grid-row:3;margin-top:12px}
+#habits-card .add-row-btn{font-family:inherit;font-style:normal;font-size:15px;font-weight:600;border:0;background:none;min-height:48px;padding:10px 2px}
+
+/* ---- secciones: una sola lista ---- */
+#cc-stack{background:var(--bg-elevated);border-radius:22px;overflow:hidden;margin-bottom:12px}
+[data-theme="light"] #cc-stack{box-shadow:0 0 0 1px var(--border)}
+#cc-stack > .card,#cc-stack > details.account-card{background:none;border-radius:0;box-shadow:none;margin:0;border-top:1px solid var(--border)}
+#cc-stack > .card:first-child{border-top:0}
+.cc-sum{padding:13px 18px;min-height:64px}
+.cc-ico{width:24px;height:24px;border:0;background:none;border-radius:0;color:var(--text-secondary)}
+.cc-ico svg{width:23px;height:23px;stroke-width:1.6}
+.cc-t{font-family:inherit;font-size:15.5px;font-weight:600;letter-spacing:-.005em}
+.cc-s{font-size:13px}
+.cc-ring{width:24px;height:24px}.cc-ring::after{width:17px;height:17px}
+.cc-ring.na{visibility:hidden}
+details.account-card > summary{font-family:inherit;font-size:15.5px;font-weight:600;padding:18px;color:var(--text)}
+
+/* ---- cerrar el día ---- */
+#finish-row{display:none;margin:4px 0 10px}
+body[data-screen="dashboard"] #finish-row,body.v18-past-day #finish-row{display:block}
+#finish-day-btn{width:100%;min-height:50px;font-size:15px;border-radius:16px;background:var(--bg-elevated-2);color:var(--text)}
+#finish-day-btn.ready{background:var(--accent);color:#fff}
+
+/* ---- barra inferior ---- */
+@media (max-width:760px){
+  .wrap{padding-bottom:150px}
+  .mobile-bottom-nav{left:10px!important;right:10px!important;bottom:calc(8px + env(safe-area-inset-bottom))!important;padding:5px 6px!important;border:1px solid var(--border-strong)!important;border-radius:26px!important;background:color-mix(in srgb,var(--bg-elevated) 84%,transparent)!important;box-shadow:0 10px 30px rgba(0,0,0,.28)}
+  .mobile-bottom-nav button{min-height:52px!important;padding:6px 0 5px!important;font-size:0!important;background:none!important;color:var(--text-tertiary)!important;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .mobile-bottom-nav .nav-ico{margin:0!important}
+  .mobile-bottom-nav .nav-ico svg{width:24px;height:24px}
+  .mobile-bottom-nav button.active{font-size:10.5px!important;font-weight:650;color:var(--accent-light,var(--accent))!important}
+  [data-theme="light"] .mobile-bottom-nav button.active{color:var(--accent)!important}
+  .mobile-bottom-nav button.active .nav-ico{margin-bottom:3px!important}
+  .qc-fab{bottom:calc(88px + env(safe-area-inset-bottom));width:54px;height:54px}
+  .sos-fab{bottom:calc(90px + env(safe-area-inset-bottom))}
+  .cc-toast{bottom:calc(156px + env(safe-area-inset-bottom))!important}
+}
+.qc-fab{box-shadow:0 8px 22px rgba(0,0,0,.3)}
+.main-nav-btn .emo{display:none}
+
+/* ---- captura rápida ---- */
+.qc-water,.qc-tile,.qc-pause,.vz-open,.qc-habit{border-color:transparent!important;background:var(--bg-elevated-2)!important}
+.qc-tile{gap:4px}.qc-tile .v18-ico{margin-bottom:4px}.qc-tile small,.qc-pause small,.vz-open small{font-size:12.5px;color:var(--text-secondary)}
+@media (prefers-reduced-motion:reduce){.ws-d .p{transition:none}}
+</style>
+<style id="v19-css">
+/* ===== V19: sincronización y Gym directo ===== */
+#sync-chip{font-size:12.5px;color:var(--text-secondary);padding:5px 10px;border-radius:99px;background:var(--bg-elevated-2);white-space:nowrap}
+#sync-chip[hidden]{display:none}
+.gym-now .gn-kick{font-size:14px;color:var(--text-secondary)}
+.gym-now h2.gn-name{font-size:34px;line-height:1.1;margin:2px 0 4px;letter-spacing:-.025em}
+.gym-now .gym-selected-summary{margin:0;min-height:0;font-size:14px;color:var(--text-secondary);line-height:1.45}
+.gn-plan{margin:14px 0 16px}
+.gp-row{display:flex;justify-content:space-between;gap:14px;align-items:baseline;padding:11px 0;border-top:1px solid var(--border);font-size:15px}
+.gp-row b{font-weight:600;color:var(--text-secondary);font-variant-numeric:tabular-nums;white-space:nowrap;font-size:14px}
+.gym-now #complete-gym-routine-btn{width:100%;min-height:52px;font-size:16px;font-weight:700}
+.gn-other{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px;font-size:13.5px;color:var(--text-secondary)}
+.gn-other[hidden]{display:none}
+.gn-other .gym-routine-grid{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+.gn-other .sl-chip{min-height:44px}
+.gym-now .gym-day-row{margin-top:14px;padding:10px 0 0!important;border-top:1px solid var(--border);border-radius:0;font-size:13.5px}
+.gym-now .gym-day-status{color:var(--text-secondary);font-size:13.5px}
+.gym-now .gym-secondary-actions button{min-height:44px}
+/* entrenamiento */
+.workout-exercise{border:0;border-top:1px solid var(--border);border-radius:0;background:none;padding:16px 0 10px}
+.workout-exercises{gap:0}
+.workout-exercise-name{font-size:16.5px}.workout-target{font-size:13px;color:var(--text-secondary)}
+.wk-head{font-size:12px;color:var(--text-secondary)}
+.wk-set input{min-height:46px;border-radius:12px}
+.wk-ok{min-height:46px;border-radius:12px}
+.wk-set[data-pre]:not(.done):not([data-touched]) input{color:var(--text-secondary)}
+.wk-add,.wk-fill,.wk-all{min-height:40px;font-size:13px;font-weight:600}
+.wk-all{border:1px solid var(--border-strong);background:none;color:var(--text);border-radius:999px;padding:7px 13px;cursor:pointer}
+.wk-stats{flex:1 1 100%;margin:2px 0 0;font-size:13px}
+.wk-stall{font-size:13px;color:var(--sl-late);margin-top:6px}
+.workout-last{font-size:13px;color:var(--text-secondary)}
+.wk-copy{border:0;border-radius:14px;min-height:48px;background:var(--accent-soft);font-weight:650}
+.workout-target.fresh{color:var(--text-secondary)}
+</style>
 </head>
 <body>
 
@@ -2463,29 +2738,30 @@ body.pz-open{overflow:hidden}
     </div>
   </div>
 
-  <header>
+  <header class="v18">
     <div class="title-block">
       <h1>Centro de Mando Personal</h1>
-      <div class="date-line" id="today-date"></div>
-      <div class="quote-line" id="quote-line"></div>
+      <div class="v18-date">
+        <button class="day-nav-btn" id="day-nav-prev" type="button" aria-label="Día anterior">‹</button>
+        <label class="v18-pick"><span class="date-line" id="today-date"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><input type="date" id="day-nav-picker" aria-label="Elegir otro día"></label>
+        <button class="day-nav-btn" id="day-nav-next" type="button" aria-label="Día siguiente">›</button>
+      </div>
     </div>
     <div class="header-right">
+      <span id="sync-chip" role="status" hidden></span>
       <div class="streak-pill">Racha <b id="streak-label">0</b></div>
       <div class="progress-pill" id="progress-pill" role="button" tabindex="0" title="Ver cómo se calcula tu día"><span id="progress-pill-label">Hoy</span> <b id="progress-label">0%</b></div>
       <label class="threshold-control">Meta racha
         <input type="number" id="streak-threshold" min="1" max="100" step="1" value="80">%
       </label>
-      <button class="btn btn-ghost" id="personalize-btn" type="button" title="Personalizar apariencia">🎨</button>
-      <button class="btn btn-accent" id="finish-day-btn">Terminar día</button>
+      <button class="btn" id="personalize-btn" type="button" aria-label="Personalizar apariencia" title="Personalizar apariencia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.500h9M17.500 7.500H20M4 16.500h2.500M11 16.500h9"/><circle cx="15.300" cy="7.500" r="2.200"/><circle cx="8.700" cy="16.500" r="2.200"/></svg></button>
     </div>
+    <div class="quote-line" id="quote-line"></div>
   </header>
 
   <div class="day-nav" id="day-nav">
-    <button class="day-nav-btn" id="day-nav-prev" type="button" title="Día anterior">‹</button>
-    <input type="date" id="day-nav-picker">
-    <button class="day-nav-btn" id="day-nav-next" type="button" title="Día siguiente">›</button>
-    <button class="btn btn-ghost day-nav-today" id="day-nav-today" type="button">Hoy</button>
-    <span class="day-nav-flag" id="day-nav-flag">Viendo un día pasado — lo que edites se guarda para esa fecha</span>
+    <div id="week-strip" role="group" aria-label="Tu semana"></div>
+    <div class="v18-past"><span class="day-nav-flag" id="day-nav-flag">Estás viendo otro día. Lo que edites se guarda en esa fecha.</span><button class="btn btn-ghost day-nav-today" id="day-nav-today" type="button">Volver a hoy</button></div>
   </div>
 
   <nav class="main-nav" id="main-nav" aria-label="Navegación principal">
@@ -2554,27 +2830,20 @@ body.pz-open{overflow:hidden}
     <!-- RIGHT COLUMN -->
     <div>
       <div class="card">
-        <div class="gym-simple-head">
-          <div>
-            <div class="focus-kicker">Entrenamiento de hoy</div>
-            <h2 style="margin:4px 0 0;"><span class="dot"></span>Gimnasio</h2>
-            <p class="subtitle">Elige una rutina, registra tus pesos y listo. La app se encarga del resto.</p>
-          </div>
-        </div>
-        <div class="gym-day-row">
-          <div id="gym-day-status" class="gym-day-status"></div>
-          <button class="gym-schedule-link" id="gym-schedule-action" type="button">Cambiar días</button>
-        </div>
-        <div id="gym-schedule-slot" class="gym-schedule-slot" aria-live="polite"></div>
-        <div class="gym-today-card">
-          <div id="gym-session-status" class="gym-session-status"></div>
-          <div class="gym-today-kicker">1 · Elige tu rutina</div>
-          <div class="gym-today-title">¿Qué vas a entrenar?</div>
-          <div class="gym-routine-grid" id="gym-routine-choices"></div>
+        <div class="gym-now">
+          <div id="gym-session-status" class="gn-kick"></div>
+          <h2 class="gn-name" id="gym-due-name">Gimnasio</h2>
           <div id="gym-selected-summary" class="gym-selected-summary"></div>
-          <div class="gym-primary-actions"><button class="btn btn-accent" id="complete-gym-routine-btn" type="button">▶ Empezar entrenamiento</button></div>
+          <div id="gym-plan" class="gn-plan"></div>
+          <button class="btn btn-accent" id="complete-gym-routine-btn" type="button">Empezar</button>
+          <div class="gn-other" id="gym-other" hidden><span>Mejor hago</span><div class="gym-routine-grid" id="gym-routine-choices"></div></div>
+          <div class="gym-day-row">
+            <div id="gym-day-status" class="gym-day-status"></div>
+            <button class="gym-schedule-link" id="gym-schedule-action" type="button">Cambiar días</button>
+          </div>
+          <div id="gym-schedule-slot" class="gym-schedule-slot" aria-live="polite"></div>
           <div class="gym-secondary-actions">
-            <button id="manage-gym-routines-btn" type="button">⚙ Administrar rutinas</button>
+            <button id="manage-gym-routines-btn" type="button">Administrar rutinas</button>
             <button id="save-current-gym-routine-btn" type="button">+ Crear rutina</button>
           </div>
         </div>
@@ -2811,6 +3080,8 @@ body.pz-open{overflow:hidden}
 
   
 </div>
+
+  <div id="finish-row"><button class="btn" id="finish-day-btn" type="button">Terminar día</button></div>
 
   <div id="analytics-view" class="workspace-view" style="display:none;">
     <div class="card">
@@ -3112,7 +3383,7 @@ body.pz-open{overflow:hidden}
       <button class="qc-tile" type="button" data-qc-go="peso"><span class="qc-tile-ico">⚖️</span><b>Peso</b><small id="qc-stat-peso"></small></button>
     </div>
     <button class="qc-pause" type="button" data-open-vz style="margin-top:12px"><span class="ico">🎙️</span><span><b>Dictar gastos</b><small>Varios gastos con tu voz</small></span></button>
-    <button class="qc-pause" type="button" data-open-pause><span class="ico">🌿</span><span><b>Pausa</b><small>Cuando algo te jala y quieres elegir tú</small></span></button>
+    <button class="qc-pause" type="button" data-open-pause><span class="ico">🛟</span><span><b>SOS</b><small>Cuando te gana el impulso</small></span></button>
   </div>
 
   <div class="qc-view" data-view="gasto" hidden>
@@ -3179,10 +3450,10 @@ body.pz-open{overflow:hidden}
   <div class="workout-panel">
     <div class="workout-head"><div><div class="focus-kicker">Entrenamiento de hoy</div><h2 id="workout-title">Rutina</h2><p class="subtitle" id="workout-subtitle"></p></div><button class="delete-btn" id="workout-close" type="button">×</button></div>
     <div class="workout-progress" id="workout-progress" aria-label="Progreso del entrenamiento"><span></span></div>
-    <button class="wk-copy" id="wk-copy-last" type="button">📋 Copiar último entreno</button>
+    <button class="wk-copy" id="wk-copy-last" type="button">Hice lo mismo que la última vez</button>
     <div id="workout-exercises" class="workout-exercises"></div>
     <div class="rest-bar" id="rest-bar"><div class="rest-fill" id="rest-fill"></div><div class="rest-in"><span class="rest-ico">⏱</span><div class="rest-idle"><span>Descanso entre series</span><select id="rest-default" aria-label="Descanso por defecto"><option value="45">45 s</option><option value="60">1:00</option><option value="90">1:30</option><option value="120">2:00</option><option value="150">2:30</option><option value="180">3:00</option><option value="240">4:00</option></select></div><div class="rest-run"><span class="rest-time" id="rest-time">0:00</span><button type="button" id="rest-minus">−15</button><button type="button" id="rest-plus">+15</button><button type="button" id="rest-skip">Saltar</button></div></div></div>
-    <div class="workout-footer"><button class="btn btn-ghost" id="workout-cancel" type="button">Cancelar</button><button class="btn btn-accent" id="workout-save" type="button">✓ Terminé entrenamiento</button></div>
+    <div class="workout-footer"><button class="btn btn-ghost" id="workout-cancel" type="button">Cancelar</button><button class="btn btn-accent" id="workout-save" type="button">Terminé</button></div>
   </div>
 </div>
 <div class="routine-manager-overlay" id="routine-manager-overlay" aria-hidden="true">
@@ -3644,7 +3915,7 @@ body.pz-open{overflow:hidden}
         delete parsed.finance.incomeLog[iso];
         return;
       }
-      parsed.finance.incomeLog[iso] = list.filter((e) => e && Number(e.amount) > 0).map((e) => ({ id: e.id || uid(), amount: Number(e.amount), source: String(e.source || "Otro"), note: String(e.note || ""), rid: e.rid, auto: !!e.auto }));
+      parsed.finance.incomeLog[iso] = list.filter((e) => e && Number(e.amount) > 0).map((e) => ({ id: e.id || uid(), amount: Number(e.amount), source: String(e.source || "Otro"), note: String(e.note || ""), auto: !!e.auto, ...(e.rid ? { rid: e.rid } : {}) }));
     });
     if (!Array.isArray(parsed.finance.savings)) parsed.finance.savings = [];
     parsed.finance.savings = parsed.finance.savings
@@ -3708,6 +3979,8 @@ body.pz-open{overflow:hidden}
     firebase.initializeApp(firebaseConfig);
     auth = firebase.auth();
     db = firebase.firestore();
+    // V17: un campo vacío (undefined) hacía que Firestore rechazara TODO el guardado
+    try { db.settings({ ignoreUndefinedProperties: true, merge: true }); } catch (e) { console.warn("Ajustes de Firestore", e); }
     db.enablePersistence().catch((err) => {
       console.warn("Persistencia offline no disponible (puede ser por pestañas múltiples).", err);
     });
@@ -3715,38 +3988,373 @@ body.pz-open{overflow:hidden}
 
   let state = normalizeState(defaultState());
 
-  function loadUserState(uid) {
-    const docRef = db.collection("users").doc(uid);
-    return docRef.get().then((doc) => {
-      if (doc.exists) {
-        return normalizeState(doc.data());
-      }
-      let legacy = null;
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) legacy = JSON.parse(raw);
-      } catch (e) {
-        /* sin datos viejos, sin problema */
-      }
-      const initial = legacy && legacy.habits ? normalizeState(legacy) : normalizeState(defaultState());
-      return docRef.set(initial).then(() => {
-        return initial;
+  // =====================================================================
+  // V19 · Sincronización segura entre dispositivos
+  // Antes: cada dispositivo escribía TODO encima. Ahora: se compara lo que había (base),
+  // lo que cambiaste aquí (local) y lo que hay en la nube (remoto), y se juntan los tres.
+  // Lo que falta por subir se guarda en este dispositivo hasta que la nube lo confirma.
+  // =====================================================================
+  const syIsObj = (x) => !!x && typeof x === "object" && !Array.isArray(x);
+  function syClone(x) { return x === undefined ? undefined : JSON.parse(JSON.stringify(x)); }
+  function syEq(a, b) {
+    if (a === b) return true;
+    if (Array.isArray(a) || Array.isArray(b)) {
+      if (!Array.isArray(a) || !Array.isArray(b) || a.length !== b.length) return false;
+      for (let i = 0; i < a.length; i++) if (!syEq(a[i], b[i])) return false;
+      return true;
+    }
+    if (!syIsObj(a) || !syIsObj(b)) return false;
+    const ka = Object.keys(a).filter((k) => a[k] !== undefined), kb = Object.keys(b).filter((k) => b[k] !== undefined);
+    if (ka.length !== kb.length) return false;
+    for (const k of ka) if (!Object.prototype.hasOwnProperty.call(b, k) || !syEq(a[k], b[k])) return false;
+    return true;
+  }
+  // ¿Cómo se identifica cada elemento de una lista? null = la lista se trata como un solo valor
+  const SY_KEYS = [
+    (x) => x.id, (x) => x.t,
+    (x) => (x.iso && x.routineId ? x.iso + "|" + x.routineId : undefined),
+    (x) => x.iso,
+  ];
+  function syKeyer(lists) {
+    const all = lists.filter((l) => l && l.length);
+    if (!all.length) return null;
+    if (all.every((l) => l.every((x) => typeof x === "string"))) {
+      return all.every((l) => new Set(l).size === l.length) ? (x) => x : null;
+    }
+    if (!all.every((l) => l.every(syIsObj))) return null;
+    return SY_KEYS.find((f) => all.every((l) => {
+      const ks = l.map(f);
+      return ks.every((k) => k !== undefined && k !== null && k !== "") && new Set(ks).size === ks.length;
+    })) || null;
+  }
+  // cantidades que se acumulan: si subieron en los dos lados, se suman
+  function syAdds(path) { return /^waterLog\/|^finance\/savings\/[^/]+\/saved$|^finance\/cards\/[^/]+\/balance$/.test(path); }
+  function syMax(path) { return path === "bestStreak" || path === "gamification/xp" || path === "gamification/level"; }
+  function syMerge(b, l, r, path) {
+    if (syAdds(path) && (typeof l === "number" || typeof r === "number")) {
+      const n = (x) => (typeof x === "number" ? x : 0);
+      const v = Math.max(0, Math.round((n(l) + n(r) - n(b)) * 100) / 100);
+      return v === 0 && (l === undefined || r === undefined) ? undefined : v;
+    }
+    if (b !== undefined && syEq(b, l)) return syClone(r);
+    if (b !== undefined && syEq(b, r)) return syClone(l);
+    // iguales en los dos lados; donde hay cantidades se revisa una por una
+    if (!/^(waterLog|finance(\/(savings|cards)(\/[^/]+)?)?)?$/.test(path) && syEq(l, r)) return syClone(l);
+    // cambió en los dos lados
+    if (l === undefined) return syClone(r);
+    if (r === undefined) return syClone(l);
+    if (syIsObj(l) && syIsObj(r)) {
+      const bo = syIsObj(b) ? b : {}, out = {};
+      new Set(Object.keys(r).concat(Object.keys(l))).forEach((k) => {
+        const v = syMerge(bo[k], l[k], r[k], path ? path + "/" + k : k);
+        if (v !== undefined) out[k] = v;
       });
+      return out;
+    }
+    if (Array.isArray(l) && Array.isArray(r)) {
+      const ba = Array.isArray(b) ? b : [];
+      if (/^finance\/(savings|cards)\/[^/]+\/log$/.test(path)) {
+        // abonos: lo de la nube más lo que agregaste aquí
+        const left = ba.map((x) => JSON.stringify(x));
+        const mine = l.filter((x) => { const i = left.indexOf(JSON.stringify(x)); if (i !== -1) { left.splice(i, 1); return false; } return true; });
+        return syClone(r.concat(mine));
+      }
+      const kf = syKeyer([ba, l, r]);
+      if (!kf) return syClone(l);
+      const mb = new Map(ba.map((x) => [kf(x), x])), ml = new Map(l.map((x) => [kf(x), x])), mr = new Map(r.map((x) => [kf(x), x]));
+      const kb = ba.map(kf), kl = l.map(kf), kr = r.map(kf);
+      const common = (ks) => ks.filter((k) => ml.has(k) && mr.has(k) && mb.has(k));
+      const localMoved = !syEq(common(kl), common(kb));
+      const main = localMoved ? kl : kr, other = localMoved ? kr : kl;
+      const order = main.slice();
+      other.forEach((k, i) => {
+        if (order.indexOf(k) !== -1) return;
+        let at = 0;
+        for (let j = i - 1; j >= 0; j--) { const p = order.indexOf(other[j]); if (p !== -1) { at = p + 1; break; } }
+        order.splice(at, 0, k);
+      });
+      const out = [];
+      order.forEach((k) => {
+        const v = syMerge(mb.get(k), ml.get(k), mr.get(k), path + "/" + k);
+        if (v !== undefined) out.push(v);
+      });
+      return out;
+    }
+    if (typeof l === "number" && typeof r === "number") {
+      if (syMax(path)) return Math.max(l, r);
+    }
+    if (typeof l === "string" && typeof r === "string" && /^notesLog\//.test(path)) {
+      if (l.indexOf(r) !== -1) return l;
+      if (r.indexOf(l) !== -1) return r;
+      return r + "\n\n" + l;
+    }
+    return syClone(l);
+  }
+  function syMergeState(b, l, r) {
+    const rr = Object.assign({}, r);
+    // una sección completa que falta en la nube es de una versión vieja de la app, no un borrado
+    Object.keys(l).forEach((k) => { if (rr[k] === undefined && b[k] !== undefined) rr[k] = b[k]; });
+    const out = syMerge(b, l, rr, "");
+    ["expensesLog"].forEach((k) => syDedupe(out[k]));
+    if (out.finance) syDedupe(out.finance.incomeLog);
+    if (Array.isArray(out.history)) out.history.sort((x, y) => (x.iso < y.iso ? 1 : x.iso > y.iso ? -1 : 0));
+    out.activeDate = l.activeDate;
+    delete out._ack;
+    out._rev = Math.max(Number(l._rev) || 0, Number(r._rev) || 0);
+    return out;
+  }
+  // un cobro fijo registrado por dos dispositivos el mismo día cuenta una sola vez
+  function syDedupe(log) {
+    if (!syIsObj(log)) return;
+    Object.keys(log).forEach((d) => {
+      if (!Array.isArray(log[d])) return;
+      const keep = {};
+      log[d].forEach((e) => { if (e && e.auto && e.rid && (!keep[e.rid] || String(e.id) < keep[e.rid])) keep[e.rid] = String(e.id); });
+      log[d] = log[d].filter((e) => !(e && e.auto && e.rid) || keep[e.rid] === String(e.id));
+    });
+  }
+  function sySame(a, b) {
+    const s = (x) => { const o = Object.assign({}, x); delete o.activeDate; delete o._rev; delete o._ack; return o; };
+    return syEq(s(a), s(b));
+  }
+  // cambia el estado sin reemplazar los objetos, para no romper lo que la pantalla ya tiene abierto
+  function syAssign(t, s) {
+    Object.keys(t).forEach((k) => { if (s[k] === undefined) delete t[k]; });
+    Object.keys(s).forEach((k) => {
+      const a = t[k], b = s[k];
+      if (syIsObj(a) && syIsObj(b)) syAssign(a, b);
+      else if (Array.isArray(a) && Array.isArray(b)) {
+        if (syEq(a, b)) return;
+        const kf = syKeyer([a, b]);
+        const old = kf ? new Map(a.map((x) => [kf(x), x])) : new Map();
+        const next = b.map((x) => { const o = kf ? old.get(kf(x)) : null; if (syIsObj(o) && syIsObj(x)) { syAssign(o, x); return o; } return syClone(x); });
+        a.length = 0;
+        next.forEach((x) => a.push(x));
+      } else if (!syEq(a, b)) t[k] = syClone(b);
     });
   }
 
-  function saveState() {
-    if (!currentUid || !db) return;
-    clearTimeout(saveTimer);
-    saveTimer = setTimeout(() => {
-      db.collection("users")
-        .doc(currentUid)
-        .set(state)
-        .catch((err) => {
-          console.error("No se pudo guardar en la nube.", err);
-        });
-    }, 400);
+  const sy = { n: "", sent: [], missed: null, base: null, baseRaw: null, rev: 0, dirty: false, seq: 0, pushing: false, retry: null, wait: 4000, unsub: null, render: false, told: 0, since: 0, tab: "" };
+  function syRef() { return db.collection("users").doc(currentUid); }
+  // completa los valores de fábrica de cada sección sobre cualquier copia de los datos
+  function syPrep(raw) {
+    const live = state;
+    let out;
+    try {
+      state = out = normalizeState(syClone(raw));
+      [sleepCfg, pauseCfg, remCfg].forEach((f) => { try { f(); } catch (e) { /* sección aún no lista */ } });
+      if (!syIsObj(out.waterLog)) out.waterLog = {};
+      if (!Array.isArray(out.mealFavorites)) out.mealFavorites = [];
+      if (!(out.settings.waterGoalMl > 0)) out.settings.waterGoalMl = 2000;
+      out.history.sort((x, y) => (x.iso < y.iso ? 1 : x.iso > y.iso ? -1 : 0));
+    } finally { state = live; }
+    return syClone(out);
   }
+
+  // ---- lo que falta por subir vive en este dispositivo ----
+  function syTab() { syBoxKey(); return sy.tab; }
+  function syBoxKey() {
+    if (!sy.tab) {
+      try { sy.tab = sessionStorage.getItem("cm_tab") || uid(); sessionStorage.setItem("cm_tab", sy.tab); } catch (e) { sy.tab = "x"; }
+    }
+    return "cm_pend:" + currentUid + ":" + sy.tab;
+  }
+  function syBoxPut() {
+    try { localStorage.setItem(syBoxKey(), JSON.stringify({ base: sy.base, local: state, ts: Date.now(), n: sy.n })); return true; } catch (e) { return false; }
+  }
+  function syBoxClear() { try { localStorage.removeItem(syBoxKey()); } catch (e) { /* sin almacenamiento */ } }
+  function syBoxTake() {
+    const out = [];
+    try {
+      const pre = "cm_pend:" + currentUid + ":";
+      Object.keys(localStorage).filter((k) => k.indexOf(pre) === 0).forEach((k) => {
+        try { const p = JSON.parse(localStorage.getItem(k)); if (p && p.base && p.local) out.push({ k, p }); } catch (e) { localStorage.removeItem(k); }
+      });
+    } catch (e) { /* sin almacenamiento */ }
+    return out.sort((a, b) => a.p.ts - b.p.ts);
+  }
+
+  // ---- guardar ----
+  function saveFailed(err) {
+    console.error("No se pudo guardar en la nube.", err);
+    if (Date.now() - sy.told < 60000) return;
+    sy.told = Date.now();
+    try { V7Toast.show("No se pudo guardar en la nube. Exporta un respaldo en Cuenta.", null, 7000); } catch (e) { /* aún no carga */ }
+  }
+  function saveState() {
+    if (!currentUid || !db || !sy.base) return;
+    sy.dirty = true; sy.seq++;
+    if (!sy.since) sy.since = Date.now();
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(saveNow, 400);
+  }
+  function saveNow() {
+    clearTimeout(saveTimer);
+    if (!sy.dirty || !currentUid || !db || !sy.base) return;
+    sy.n = uid();
+    const kept = syBoxPut();
+    if (!kept && navigator.onLine === false) { syRef().set(syClone(state)).catch(saveFailed); return; }
+    syPush();
+  }
+  function syLater(ms) { clearTimeout(sy.retry); sy.retry = setTimeout(() => { if (sy.dirty) saveNow(); }, ms); }
+  function syPush() {
+    if (sy.pushing || !sy.dirty || !currentUid || !sy.base) return;
+    if (navigator.onLine === false) { syChip(); return; }
+    const who = currentUid, ref = syRef(), seq = sy.seq, local = syClone(state), base = sy.base, baseRaw = sy.baseRaw, n = sy.n, tab = syTab();
+    let merged = null;
+    sy.pushing = true; syChip();
+    db.runTransaction((tx) => tx.get(ref).then((doc) => {
+      const raw = doc.exists ? doc.data() : null;
+      // si un envío anterior sí llegó aunque la red se cortó, no se vuelve a sumar
+      const ack = (raw && raw._ack) || {};
+      const seen = sy.sent.filter((x) => ack[x.tab] && ack[x.tab].n === x.n).pop();
+      const remote = !raw || (baseRaw && syEq(raw, baseRaw)) ? syClone(base) : syPrep(raw);
+      merged = syMergeState(seen ? seen.local : base, local, remote);
+      merged._rev = (raw ? Number(raw._rev) || 0 : 0) + 1;
+      if (raw && sySame(merged, raw)) { merged._rev = Number(raw._rev) || 0; if (raw._ack) merged._ack = raw._ack; return; }
+      const keep = Object.keys(ack).filter((k) => k !== tab).sort((a, z) => ack[z].at - ack[a].at).slice(0, 11);
+      merged._ack = { [tab]: { n, at: Date.now() } };
+      keep.forEach((k) => { merged._ack[k] = ack[k]; });
+      if (!sy.sent.some((x) => x.n === n)) sy.sent.push({ tab, n, local });
+      sy.sent = sy.sent.slice(-4);
+      tx.set(ref, merged);
+    })).then(() => {
+      sy.pushing = false;
+      if (who !== currentUid) return;
+      const now = syClone(state);
+      sy.sent = [];
+      sy.base = syClone(merged); sy.baseRaw = syClone(merged); sy.rev = merged._rev; sy.wait = 4000;
+      const next = syMergeState(local, now, merged);
+      const news = !sySame(next, now);
+      if (news) syAssign(state, next);
+      state._rev = merged._rev;
+      if (sy.seq === seq) { sy.dirty = false; sy.since = 0; syBoxClear(); } else { syBoxPut(); syLater(300); }
+      if (news) syShow();
+      const late = sy.missed; sy.missed = null;
+      if (late) syReceive(late);
+      syChip();
+    }).catch((err) => {
+      sy.pushing = false;
+      const code = String((err && err.code) || "");
+      if (/unavailable|deadline|aborted|cancelled|internal|unknown|failed-precondition/.test(code) || navigator.onLine === false) { /* sin conexión: se reintenta */ } else saveFailed(err);
+      syLater(sy.wait); sy.wait = Math.min(60000, sy.wait * 2);
+      syChip();
+    });
+  }
+
+  // ---- recibir ----
+  function syReceive(raw) {
+    if (!raw || !sy.base) return;
+    if (sy.baseRaw && syEq(raw, sy.baseRaw)) return;
+    if ((Number(raw._rev) || 0) < sy.rev && sy.rev - (Number(raw._rev) || 0) < 1000) {
+      // aviso atrasado o versión vieja de la app: se vuelve a preguntar a la nube
+      clearTimeout(sy.recheck);
+      sy.recheck = setTimeout(() => { if (currentUid) syRef().get({ source: "server" }).then((d) => { if (d.exists) { sy.rev = 0; syReceive(d.data()); } }).catch(() => {}); }, 3000);
+      return;
+    }
+    if (sy.dirty || sy.pushing) { sy.missed = raw; syLater(500); return; } // al subir se juntan solos
+    const remote = syPrep(raw), now = syClone(state);
+    const next = syMergeState(sy.base, now, remote);
+    sy.base = syClone(remote); sy.baseRaw = syClone(raw); sy.rev = Number(raw._rev) || 0;
+    if (!sySame(next, now)) { syAssign(state, next); syShow(); }
+    state._rev = sy.rev;
+  }
+  function syListen() {
+    if (sy.unsub) sy.unsub();
+    sy.unsub = syRef().onSnapshot((d) => {
+      if (!d.exists || (d.metadata && d.metadata.hasPendingWrites)) return;
+      try { syReceive(d.data()); } catch (e) { console.error("sync", e); }
+    }, (e) => console.warn("Sin avisos en vivo", e));
+  }
+  function syBusy() {
+    const a = document.activeElement;
+    if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && ["checkbox", "radio", "button", "range", "date"].indexOf(a.type) === -1) return true;
+    return !!document.querySelector(".workout-overlay.open,.routine-manager-overlay.open,.qc-sheet:not([hidden]),.cc-sheet:not([hidden]),.day-detail-overlay.active,.pz-overlay:not([hidden])");
+  }
+  function syShow() {
+    // si estás escribiendo la nota del día, lo que llegó se ve sin mover tu cursor
+    const j = document.getElementById("journal-notes");
+    if (j && document.activeElement === j && j.value !== getActiveNote()) {
+      const end = j.value.length - j.selectionEnd;
+      j.value = getActiveNote();
+      const p = Math.max(0, j.value.length - end);
+      try { j.setSelectionRange(p, p); } catch (e) { /* sin selección */ }
+    }
+    if (syBusy()) { sy.render = true; clearTimeout(sy.rt); sy.rt = setTimeout(syShow, 1500); return; }
+    sy.render = false;
+    try {
+      applyTheme(state.settings.theme); applyAccent(state.settings.accentColor); applyQuoteFont(state.settings.quoteFont);
+      renderAll(); renderQuote(); renderGoalCarousel(); ccRefresh();
+      const v = document.body.dataset.screen;
+      if (v === "analytics") { renderHabitAnalytics(); renderExpenseAnalytics(); }
+      if (v === "content") renderContent();
+      if (v === "goals") renderObjectives();
+      if (v === "finance") renderFinanceScreen();
+      if (v === "gym") renderGymConfig();
+      if (v === "sleep") renderSleepScreen();
+    } catch (e) { console.error("sync render", e); }
+  }
+  function syChip() {
+    const c = document.getElementById("sync-chip");
+    const off = navigator.onLine === false;
+    const late = sy.dirty && (off || (sy.since && Date.now() - sy.since > 5000));
+    if (c) { c.hidden = !late; c.textContent = off ? "Sin internet" : "Guardando"; c.title = "Tus cambios están guardados en este dispositivo y se suben solos"; }
+    if (sy.dirty) { clearTimeout(sy.ct); sy.ct = setTimeout(syChip, 5200); }
+  }
+
+  // ---- abrir ----
+  function loadUserState() {
+    const ref = syRef();
+    const open = (raw) => {
+      let base = syPrep(raw), cur = syClone(base), n = 0;
+      const box = syBoxTake();
+      box.forEach((x) => {
+        const tab = x.k.split(":").pop(), a = raw._ack && raw._ack[tab];
+        if (a && a.n === x.p.n) return; // ese envío ya estaba en la nube
+        cur = syMergeState(x.p.base, syPrep(x.p.local), cur); n++;
+        if (x.p.n) sy.sent.push({ tab, n: x.p.n, local: syClone(cur) });
+      });
+      if (box.length) {
+        try {
+          localStorage.setItem(syBoxKey(), JSON.stringify({ base, local: cur, ts: Date.now(), n: uid() }));
+          box.forEach((x) => { if (x.k !== syBoxKey()) localStorage.removeItem(x.k); });
+        } catch (e) { /* se conservan las copias que ya había */ }
+      }
+      sy.base = base; sy.baseRaw = syClone(raw); sy.rev = Number(raw._rev) || 0;
+      sy.pend = n > 0 || !sySame(base, raw);
+      return cur;
+    };
+    const fromServer = () => ref.get().then((doc) => {
+      if (doc.exists) return open(doc.data());
+      let legacy = null;
+      try { const t = localStorage.getItem(STORAGE_KEY); if (t) legacy = JSON.parse(t); } catch (e) { /* sin datos viejos */ }
+      const first = syPrep(legacy && legacy.habits ? legacy : defaultState());
+      return db.runTransaction((tx) => tx.get(ref).then((d) => { if (d.exists) return d.data(); tx.set(ref, first); return first; })).then(open);
+    });
+    // primero lo que ya está en el teléfono (abre al instante); lo nuevo de la nube llega enseguida
+    return ref.get({ source: "cache" }).then((d) => (d.exists ? open(d.data()) : fromServer()), fromServer).catch((err) => {
+      const box = syBoxTake().pop();
+      if (box) return open(box.p.base);
+      throw err;
+    });
+  }
+  function syStart() {
+    if (sy.pend) { sy.pend = false; saveState(); }
+    syListen();
+  }
+  function syStop() {
+    if (sy.unsub) sy.unsub();
+    clearTimeout(saveTimer); clearTimeout(sy.retry);
+    Object.assign(sy, { base: null, baseRaw: null, rev: 0, dirty: false, pushing: false, unsub: null, since: 0, missed: null, sent: [] });
+  }
+  window.addEventListener("pagehide", saveNow);
+  window.addEventListener("online", () => { sy.wait = 4000; saveNow(); syChip(); });
+  window.addEventListener("offline", syChip);
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") return saveNow();
+    if (!currentUid || !sy.base) return;
+    if (sy.dirty) { sy.wait = 4000; saveNow(); }
+  });
 
   function flashSaved() {
     const indEl = document.getElementById("save-indicator");
@@ -3924,6 +4532,8 @@ body.pz-open{overflow:hidden}
 
   function applyTheme(theme) {
     document.documentElement.setAttribute("data-theme", theme === "light" ? "light" : "dark");
+    const tc = document.querySelector('meta[name="theme-color"]');
+    if (tc) tc.content = theme === "light" ? "#f3f4f7" : "#0b0d11";
   }
 
   // ---------- Inspirational quotes ----------
@@ -4646,110 +5256,124 @@ body.pz-open{overflow:hidden}
   }
 
   // ---------- Gym ----------
+  // V19: qué rutina toca. La que lleva más tiempo sin hacerse; las que ya no usas no estorban.
+  function gymLastDates() {
+    const m = {};
+    const add = (iso, id) => { if (id && (!m[id] || iso > m[id])) m[id] = iso; };
+    (state.gym.routineCompletionLog || []).forEach((x) => add(x.iso, x.routineId));
+    Object.keys(state.gym.workoutLog || {}).forEach((d) => add(d, state.gym.workoutLog[d] && state.gym.workoutLog[d].routineId));
+    return m;
+  }
+  function gymDone(iso) { return (state.gym.routineCompletionLog || []).find((x) => x.iso === iso) || null; }
+  function gymDraft(iso) {
+    try { const d = JSON.parse(localStorage.getItem("cm_wk") || "null"); return d && d.iso === iso && (state.gym.gymRoutines || []).some((r) => r.id === d.routineId) ? d : null; } catch (e) { return null; }
+  }
+  function gymDue(iso) {
+    const rs = (state.gym.gymRoutines || []).filter((r) => (r.exercises || []).length);
+    if (!rs.length) return (state.gym.gymRoutines || [])[0] || null;
+    const by = (id) => rs.find((r) => r.id === id);
+    const done = gymDone(iso), draft = gymDraft(iso), pick = state.gym.pick;
+    if (draft && by(draft.routineId)) return by(draft.routineId);
+    if (done && by(done.routineId)) return by(done.routineId);
+    if (pick && pick.iso === iso && by(pick.id)) return by(pick.id);
+    const last = gymLastDates();
+    const before = {};
+    rs.forEach((r) => {
+      const ds = (state.gym.routineCompletionLog || []).filter((x) => x.routineId === r.id && x.iso < iso).map((x) => x.iso);
+      const ws = Object.keys(state.gym.workoutLog || {}).filter((d) => d < iso && state.gym.workoutLog[d] && state.gym.workoutLog[d].routineId === r.id);
+      before[r.id] = ds.concat(ws).sort().pop() || (last[r.id] && last[r.id] < iso ? last[r.id] : "");
+    });
+    const old = shiftISO(iso, -45);
+    const total = new Set(Object.keys(state.gym.workoutLog || {}).concat((state.gym.routineCompletionLog || []).map((x) => x.iso))).size;
+    // con historial suficiente, una rutina que nunca haces (o que dejaste) ya no se propone
+    let pool = total >= 6 ? rs.filter((r) => before[r.id] && before[r.id] >= old) : rs;
+    if (!pool.length) pool = rs;
+    return pool.slice().sort((a, b) => (before[a.id] < before[b.id] ? -1 : before[a.id] > before[b.id] ? 1 : rs.indexOf(a) - rs.indexOf(b)))[0];
+  }
+  function gymLastText(name, iso) {
+    const last = findLastWorkoutEntry(name, iso);
+    const top = last ? gymTop(gymSetsOf(last)) : null;
+    return top ? (top.w > 0 ? fmtW(top.w) + " kg × " + top.r : top.r + " reps") : "Primera vez";
+  }
   function renderGym() {
-    const gymSlot = document.getElementById("gym-schedule-slot");
-    if (gymSlot) gymSlot.innerHTML = "";
+    const slot = document.getElementById("gym-schedule-slot");
+    if (slot) slot.innerHTML = "";
+    const iso = activeISO(), today = iso === todayISO();
     const routines = state.gym.gymRoutines || [];
-    const iso = activeISO();
-    const isGymDay = isGymScheduledOn(iso);
-    const completed = (state.gym.routineCompletionLog || []).find(x => x.iso === iso);
-
-    // The schedule is now a secondary preference instead of a hard gate.
-    const scheduleBtn = document.getElementById("gym-schedule-action");
-    if (scheduleBtn) {
-      scheduleBtn.textContent = "Cambiar días";
-      scheduleBtn.onclick = (e) => {
-        e.stopPropagation();
-        const anchor = document.getElementById("gym-schedule-slot");
-        if (!anchor) return;
-        const btn = makeScheduleButton(state.gym, () => renderGym());
-        anchor.innerHTML = ""; anchor.appendChild(btn); btn.click();
-      };
-    }
-
-    const dayStatus = document.getElementById("gym-day-status");
-    if (dayStatus) {
-      dayStatus.innerHTML = isGymDay
-        ? '<strong>Hoy sí toca entrenamiento</strong>'
-        : '<strong>Hoy es día de descanso</strong> · Puedes entrenar de todos modos';
-    }
-
-    const sessionStatus = document.getElementById("gym-session-status");
-    if (sessionStatus) {
-      sessionStatus.className = "gym-session-status";
-      if (completed) {
-        sessionStatus.classList.add("done");
-        sessionStatus.innerHTML = `✓ <strong>${escapeHtml(completed.routineName || "Entrenamiento")}</strong> completado hoy`;
-      } else if (!isGymDay) {
-        sessionStatus.classList.add("rest");
-        sessionStatus.innerHTML = '😌 Hoy no estaba planeado entrenar. Si quieres hacerlo, solo elige una rutina.';
-      }
-    }
-
+    const done = gymDone(iso), draft = gymDraft(iso), due = gymDue(iso), isDay = isGymScheduledOn(iso);
     const select = document.getElementById("gym-routine-select");
     if (select) {
       select.innerHTML = "";
-      routines.forEach(r => { const opt=document.createElement("option"); opt.value=r.id; opt.textContent=r.name; select.appendChild(opt); });
-      if (state.gym.activeRoutineId && routines.some(r => r.id === state.gym.activeRoutineId)) select.value=state.gym.activeRoutineId;
-      else if (select.options.length) { state.gym.activeRoutineId=select.value; select.value=state.gym.activeRoutineId; }
+      routines.forEach((r) => { const o = document.createElement("option"); o.value = r.id; o.textContent = r.name; select.appendChild(o); });
+      if (due) select.value = due.id;
     }
-
-    const choices = document.getElementById("gym-routine-choices");
-    choices.innerHTML = "";
-    routines.forEach(r => {
-      const b=document.createElement("button"); b.type="button"; b.className="gym-routine-choice" + (r.id===state.gym.activeRoutineId ? " selected" : "");
-      b.innerHTML=`<strong>${escapeHtml(r.name)}</strong><span>${r.exercises.length} ${r.exercises.length===1?"ejercicio":"ejercicios"}</span>`;
-      b.addEventListener("click",()=>{
-        state.gym.activeRoutineId=r.id;
-        if(select) select.value=r.id;
-        choices.querySelectorAll(".gym-routine-choice").forEach(x=>x.classList.remove("selected")); b.classList.add("selected");
-        renderGymSelectionSummary(r);
-        saveState();
+    document.getElementById("gym-schedule-action").onclick = (e) => {
+      e.stopPropagation();
+      const btn = makeScheduleButton(state.gym, () => renderGym());
+      slot.innerHTML = ""; slot.appendChild(btn); btn.click();
+    };
+    document.getElementById("gym-day-status").textContent = "Entrenas " + scheduleLabel(state.gym.days).toLowerCase().replace(/^([a-z](-[a-z])+)$/, (x) => x.toUpperCase());
+    document.getElementById("gym-session-status").textContent = done ? "Entrenamiento hecho" : draft ? "Lo dejaste a medias" : isDay ? (today ? "Hoy te toca" : "Ese día tocaba") : today ? "Hoy descansas. Sigue" : "Era día de descanso. Seguía";
+    document.getElementById("gym-due-name").textContent = due ? due.name : "Crea tu primera rutina";
+    const go = document.getElementById("complete-gym-routine-btn");
+    go.disabled = !due;
+    go.textContent = !due ? "Empezar" : done ? "Ver o corregir" : draft ? "Continuar " + due.name : isDay ? "Empezar " + due.name : "Entrenar de todos modos";
+    go.className = "btn " + (done || (!isDay && !draft) ? "btn-ghost" : "btn-accent");
+    renderGymSelectionSummary(due);
+    const plan = document.getElementById("gym-plan");
+    const log = done && state.gym.workoutLog ? state.gym.workoutLog[iso] : null;
+    plan.innerHTML = due ? due.exercises.map((x) => {
+      const e = log && (log.exercises || []).find((q) => q.name.toLowerCase() === x.name.toLowerCase());
+      const top = e ? gymTop(gymSetsOf(e)) : null;
+      return '<div class="gp-row"><span>' + escapeHtml(x.name) + "</span><b>" + escapeHtml(log ? (top ? (top.w > 0 ? fmtW(top.w) + " kg × " + top.r : top.r + " reps") : "Sin registro") : gymLastText(x.name, iso)) + "</b></div>";
+    }).join("") : "";
+    const others = routines.filter((r) => !due || r.id !== due.id);
+    const box = document.getElementById("gym-routine-choices");
+    box.innerHTML = "";
+    document.getElementById("gym-other").hidden = !others.length || !!done || !!draft;
+    others.forEach((r) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "sl-chip"; b.textContent = r.name;
+      b.addEventListener("click", () => {
+        state.gym.pick = { iso, id: r.id };
+        Haptics.buzz("tick"); saveState(); renderGym(); renderRemaining(); ccRefresh();
       });
-      choices.appendChild(b);
+      box.appendChild(b);
     });
-    if (!routines.length) {
-      choices.innerHTML='<div class="empty-hint">Todavía no tienes rutinas. Crea una para empezar.</div>';
-      document.getElementById("complete-gym-routine-btn").disabled=true;
-    } else {
-      document.getElementById("complete-gym-routine-btn").disabled=false;
-    }
-    renderGymSelectionSummary(routines.find(r=>r.id===state.gym.activeRoutineId) || routines[0]);
-    renderGymLastSession();
     renderGymExtras();
   }
-
   function renderGymSelectionSummary(routine) {
-    const el=document.getElementById("gym-selected-summary"); if(!el) return;
-    if(!routine){el.textContent="";return;}
-    const names=(routine.exercises||[]).slice(0,3).map(x=>x.name).filter(Boolean).join(" · ");
-    const extra=(routine.exercises||[]).length>3 ? ` +${routine.exercises.length-3}` : "";
-    el.innerHTML=`Rutina seleccionada: <strong>${escapeHtml(routine.name)}</strong>${names?` · ${escapeHtml(names)}${extra}`:""}`;
+    const el = document.getElementById("gym-selected-summary");
+    if (!el) return;
+    if (!routine) { el.textContent = ""; return; }
+    const iso = activeISO(), d = gymLastDates()[routine.id];
+    el.textContent = gymDone(iso) ? "" : d && d < iso ? "La última vez fue " + formatGymRelativeDate(d).toLowerCase() + "." : "Todavía no la registras. Pon tus pesos y la próxima vez ya aparecen.";
   }
-
-  function renderGymLastSession() {
-    const el=document.getElementById("gym-last-session"); if(!el) return;
-    const logs=state.gym.workoutLog||{}; const dates=Object.keys(logs).sort().reverse();
-    const latest=dates.find(d=>logs[d]&&logs[d].routineName);
-    if(!latest){el.innerHTML="";return;}
-    const log=logs[latest];
-    const count=(log.exercises||[]).filter(x=>Number(x.weight)>0||Number(x.reps)>0).length;
-    const d=new Date(`${latest}T00:00:00`); const dateLabel=d.toLocaleDateString("es-MX",{day:"numeric",month:"short"});
-    el.innerHTML=`<div class="gym-last-card"><div><div class="gym-last-label">Último entrenamiento</div><div class="gym-last-title">${escapeHtml(log.routineName||"Rutina")}</div><div class="gym-last-meta">${dateLabel} · ${count} ejercicios registrados</div></div><div class="gym-last-icon">↗</div></div>`;
-  }
-
   function getSelectedGymRoutine() {
     const id = document.getElementById("gym-routine-select")?.value;
-    return (state.gym.gymRoutines || []).find(r => r.id === id) || null;
+    return (state.gym.gymRoutines || []).find((r) => r.id === id) || gymDue(activeISO());
   }
-
   function completeGymRoutine(routine) {
-    if (!routine) { alert("Primero selecciona una rutina."); return; }
-    if (!isGymScheduledOn(activeISO())) {
-      const ok = confirm("Hoy está marcado como día de descanso. ¿Quieres entrenar de todos modos?");
-      if (!ok) return;
-    }
-    openWorkoutSession(routine);
+    if (routine) openWorkoutSession(routine);
+  }
+  // el entrenamiento a medias se guarda en el teléfono: si se cierra la app, no lo pierdes
+  function wkDraftSave() {
+    const o = document.getElementById("workout-overlay");
+    if (!wkRoutineNow || !o.classList.contains("open")) return;
+    const rows = [...document.querySelectorAll("#workout-exercises .workout-exercise")].map((c) => ({
+      name: c.dataset.exerciseName,
+      sets: [...c.querySelectorAll(".wk-set")].map((r) => { const s = wkReadRow(r); return { w: s.w, r: s.r, d: s.done ? 1 : 0, p: r.dataset.pre ? 1 : 0, k: r.dataset.touched ? 1 : 0 }; }),
+    }));
+    if (!rows.some((x) => x.sets.some((s) => s.d || s.k))) return;
+    try { localStorage.setItem("cm_wk", JSON.stringify({ iso: activeISO(), routineId: wkRoutineNow.id, rows })); } catch (e) { /* sin almacenamiento */ }
+  }
+  function wkDraftClear() { try { localStorage.removeItem("cm_wk"); } catch (e) { /* sin almacenamiento */ } }
+  function wkMarkRow(row) {
+    const s = wkReadRow(row);
+    if (!(s.w > 0 || s.r > 0)) return false;
+    row.classList.add("done");
+    row.querySelector(".wk-ok").setAttribute("aria-pressed", "true");
+    return true;
   }
 
   function formatGymRelativeDate(iso) {
@@ -4852,7 +5476,8 @@ body.pz-open{overflow:hidden}
   }
 
   function saveWorkoutSession() {
-    const routine=getSelectedGymRoutine(); if(!routine) return;
+    const routine=wkRoutineNow || getSelectedGymRoutine(); if(!routine) return;
+    if(!document.querySelector("#workout-exercises .wk-set.done") && !confirm("No marcaste ninguna serie. ¿Guardar el entrenamiento sin pesos?")) return;
     const iso=activeISO(); const rows=[...document.querySelectorAll("#workout-exercises .workout-exercise")];
     const exercises=gymCollectExercises();
     if(!state.gym.workoutLog || typeof state.gym.workoutLog !== "object") state.gym.workoutLog={};
@@ -4878,6 +5503,7 @@ body.pz-open{overflow:hidden}
     state.gym.routineCompletionLog.push({iso,routineId:routine.id,routineName:routine.name});
     saveState(); renderGym(); updateProgress(); refreshObjectives();
     const overlay=document.getElementById("workout-overlay"); overlay.classList.remove("open"); overlay.setAttribute("aria-hidden","true");
+    wkDraftClear(); renderGym();
     if(prEvents.length){
       const names=prEvents.map(x=>`${escapeHtml(x.name)} — ${x.weight} kg${x.reps ? ` × ${x.reps}` : ""}`).join(" · ");
       const toast=document.getElementById("workout-pr-toast");
@@ -8783,6 +9409,7 @@ body.pz-open{overflow:hidden}
   function switchWorkspace(view) {
     const views = ["dashboard", "analytics", "content", "goals", "finance", "gym", "sleep"];
     const actualView = views.indexOf(view) !== -1 ? view : "dashboard";
+    document.body.dataset.screen = actualView;
     views.forEach((v) => {
       const node = document.getElementById(v === "dashboard" ? "dashboard-view" : `${v  }-view`);
       if (node) node.style.display = actualView === v ? "" : "none";
@@ -8860,7 +9487,11 @@ body.pz-open{overflow:hidden}
       day: "numeric",
       month: "long",
     });
-    document.getElementById("today-date").textContent = formatted.charAt(0).toUpperCase() + formatted.slice(1);
+    const wd = d.toLocaleDateString("es-MX", { weekday: "long" });
+    const mo = d.toLocaleDateString("es-MX", { month: "long" });
+    const box = document.getElementById("today-date");
+    box.setAttribute("aria-label", formatted);
+    box.innerHTML = wd.charAt(0).toUpperCase() + wd.slice(1) + " " + d.getDate() + " <small>de " + mo + "</small>";
   }
 
   // ---------- Day navigator ----------
@@ -8967,7 +9598,14 @@ body.pz-open{overflow:hidden}
   document.getElementById("gym-progress-close-bottom").addEventListener("click", closeGymExerciseProgress);
   function openRoutineManager(){ const o=document.getElementById("routine-manager-overlay"); o.classList.add("open"); o.setAttribute("aria-hidden","false"); renderRoutineManager(); }
   function closeRoutineManager(){ const o=document.getElementById("routine-manager-overlay"); o.classList.remove("open"); o.setAttribute("aria-hidden","true"); renderGym(); }
-  function closeWorkoutSession(){ const o=document.getElementById("workout-overlay"); o.classList.remove("open"); o.setAttribute("aria-hidden","true"); }
+  function closeWorkoutSession(e){
+    const o=document.getElementById("workout-overlay");
+    if (e && e.currentTarget && e.currentTarget.id === "workout-cancel") {
+      if (gymDraft(activeISO()) && !confirm("¿Descartar lo que llevas de este entrenamiento?")) return;
+      wkDraftClear();
+    } else wkDraftSave();
+    o.classList.remove("open"); o.setAttribute("aria-hidden","true"); renderGym();
+  }
   document.getElementById("add-gym-btn").addEventListener("click", () => {
     state.gym.exercises.push({
       id: uid(),
@@ -9045,7 +9683,7 @@ body.pz-open{overflow:hidden}
     });
     state.history.push(entry);
     state.history.sort((a, b) => {
-      return b.iso < a.iso ? 1 : b.iso > a.iso ? -1 : 0;
+      return a.iso < b.iso ? 1 : a.iso > b.iso ? -1 : 0;
     });
     state.history = state.history.slice(0, 420);
 
@@ -9093,7 +9731,7 @@ body.pz-open{overflow:hidden}
         }
         if (!confirm("Esto reemplazará todos tus datos actuales con los del respaldo. ¿Continuar?"))
           return;
-        state = normalizeState(parsed);
+        state = syPrep(parsed);
         applyTheme(state.settings.theme);
         applyAccent(state.settings.accentColor);
         applyQuoteFont(state.settings.quoteFont);
@@ -9120,7 +9758,7 @@ body.pz-open{overflow:hidden}
       )
     )
       return;
-    state = normalizeState(defaultState());
+    state = syPrep(defaultState());
     applyTheme(state.settings.theme);
     applyAccent(state.settings.accentColor);
     applyQuoteFont(state.settings.quoteFont);
@@ -10002,8 +10640,8 @@ body.pz-open{overflow:hidden}
       key: "gym", title: "Gimnasio", icon: "dumbbell", find: "#gym-routine-choices", link: "gym",
       sum() {
         const r = ratio(getCategorizedCheckable().gimnasio);
-        if (!r.total) return isGymScheduledOn(activeISO()) ? { t: `Entrenamiento pendiente · ${gymWeekTag()}`, p: 0 } : { t: `Día de descanso · ${gymWeekTag()}`, p: null };
-        if (r.total === 1) return { t: `${r.done ? "Entrenamiento hecho" : "Entrenamiento pendiente"} · ${gymWeekTag()}`, p: r.done ? 100 : 0 };
+        if (!r.total) return isGymScheduledOn(activeISO()) ? { t: `Toca ${(gymDue(activeISO()) || {}).name || "entrenar"} · ${gymWeekTag()}`, p: 0 } : { t: `Día de descanso · ${gymWeekTag()}`, p: null };
+        if (r.total === 1) return { t: `${r.done ? "Entrenamiento hecho" : `Toca ${(gymDue(activeISO()) || {}).name || "entrenar"}`} · ${gymWeekTag()}`, p: r.done ? 100 : 0 };
         return { t: `${r.done} de ${r.total} ejercicios`, p: frac(r.done, r.total) };
       },
     },
@@ -11126,6 +11764,7 @@ body.pz-open{overflow:hidden}
   }
   function gymCollectExercises() {
     const skipped = [...document.querySelectorAll("#workout-exercises .wk-set:not(.done)")].filter((row) => {
+      if (row.dataset.pre && !row.dataset.touched) return false; // venía de la vez pasada y no la hiciste
       const s = wkReadRow(row);
       return s.w > 0 || s.r > 0;
     }).length;
@@ -11149,6 +11788,7 @@ body.pz-open{overflow:hidden}
     const box = document.getElementById("workout-exercises");
     box.innerHTML = "";
     const previous = state.gym.workoutLog && state.gym.workoutLog[iso] ? state.gym.workoutLog[iso] : null;
+    const draft = (() => { const d = gymDraft(iso); return d && d.routineId === routine.id ? d : null; })();
     const progressWrap = document.getElementById("workout-progress");
     if (progressWrap) progressWrap.innerHTML = "<span></span>";
     routine.exercises.forEach((re, idx) => {
@@ -11158,14 +11798,19 @@ body.pz-open{overflow:hidden}
       const pm = parseMeta(re.meta);
       const prevSets = prev ? gymSetsOf(prev) : [];
       const lastSets = last ? gymSetsOf(last) : [];
-      const n = prevSets.length || pm.sets;
+      const dr = draft && draft.rows.find((x) => x.name.toLowerCase() === re.name.toLowerCase());
+      const n = dr ? dr.sets.length : prevSets.length || Math.max(pm.sets, lastSets.length);
       let rows = "";
       for (let i = 0; i < Math.max(n, 1); i++) {
         const done = i < prevSets.length;
         const src = lastSets[i] || lastSets[lastSets.length - 1] || null;
         const phW = src && src.w > 0 ? fmtW(src.w) : "";
         const phR = src && src.r > 0 ? String(src.r) : pm.lo ? String(pm.lo) : "";
-        rows += wkRowHtml(i, done ? prevSets[i].w : 0, done ? prevSets[i].r : 0, done, phW, phR);
+        if (dr) {
+          const q = dr.sets[i];
+          rows += wkRowHtml(i, q.w, q.r, !!q.d, phW, phR).replace('class="wk-set', (q.p ? 'data-pre="1" ' : "") + (q.k ? 'data-touched="1" ' : "") + 'class="wk-set');
+        } else if (done || prevSets.length || !src) rows += wkRowHtml(i, done ? prevSets[i].w : 0, done ? prevSets[i].r : 0, done, phW, phR);
+        else rows += wkRowHtml(i, src.w, src.r || pm.lo, false, phW, phR).replace('class="wk-set', 'data-pre="1" class="wk-set');
       }
       const lastTxt = last
         ? `Último (${formatGymRelativeDate(last.iso)}): <strong>${lastSets.map((s) => `${s.w > 0 ? fmtW(s.w) : "—"}×${s.r}`).join(" · ") || "—"}</strong>`
@@ -11175,14 +11820,15 @@ body.pz-open{overflow:hidden}
       ex.dataset.exerciseName = re.name;
       ex.innerHTML =
         `<div class="workout-exercise-top"><div><div class="workout-exercise-name">${idx + 1}. ${escapeHtml(re.name)}</div><div class="workout-target">Meta: ${escapeHtml(re.meta || "sin objetivo definido")}</div></div></div>` +
-        gymSuggestHtml(sg) +
         `<div class="wk-head"><span></span><span>kg</span><span></span><span>reps</span><span></span><span></span></div><div class="wk-sets">${rows}</div>` +
-        `<div class="wk-actions"><button type="button" class="wk-add">+ Serie</button>${sg ? '<button type="button" class="wk-fill">Usar sugerencia</button>' : ""}<span class="wk-stats"></span></div>` +
+        `<div class="wk-actions"><button type="button" class="wk-add">+ Serie</button><button type="button" class="wk-all">Todas ✓</button>${sg ? `<button type="button" class="wk-fill">${sg.mode === "weight" ? `Subir a ${fmtW(sg.nextW)} kg` : `Buscar ${sg.nextR} reps`}</button>` : ""}<span class="wk-stats"></span></div>` +
+        (sg && sg.stalled ? '<div class="wk-stall">Llevas 3 sesiones iguales. Hoy intenta subir algo.</div>' : "") +
         `<div class="workout-last">${lastTxt}</div><button type="button" class="gym-progress-link">📈 Ver progreso de ${escapeHtml(re.name)}</button>`;
       ex._sg = sg;
       ex.querySelector(".gym-progress-link").addEventListener("click", () => openGymExerciseProgress(re.name));
       box.appendChild(ex);
     });
+    document.getElementById("wk-copy-last").hidden = !box.querySelector(".wk-set[data-pre]:not(.done)");
     wkRefresh();
     const rs = document.getElementById("rest-default");
     if (rs) rs.value = String(gymRestDefault());
@@ -11199,14 +11845,41 @@ body.pz-open{overflow:hidden}
       const row = e.target.closest(".wk-set");
       if (!row) return;
       const s = wkReadRow(row);
+      if (row.dataset.pre) { row.dataset.touched = "1"; wkRefresh(); wkDraftSave(); return; } // se marca al terminar de escribir
       if ((s.w > 0 || s.r > 0) && s.r > 0) row.classList.add("done");
       else if (!(s.w > 0 || s.r > 0)) row.classList.remove("done");
       row.querySelector(".wk-ok").setAttribute("aria-pressed", row.classList.contains("done") ? "true" : "false");
       wkRefresh();
     });
+    box.addEventListener("focusin", (e) => { if (e.target.matches(".wk-w")) e.target.dataset.was = e.target.value; });
+    box.addEventListener("change", (e) => {
+      const row = e.target.closest(".wk-set");
+      if (!row || !row.dataset.pre) return;
+      row.dataset.touched = "1";
+      if (Number(row.querySelector(".wk-r").value) > 0) wkMarkRow(row);
+      // cambiaste el peso: las series que faltan con el mismo peso se actualizan solas
+      if (e.target.matches(".wk-w") && Number(e.target.value) > 0) {
+        for (let n = row.nextElementSibling; n; n = n.nextElementSibling) {
+          const w = n.querySelector(".wk-w");
+          if (n.dataset.pre && !n.dataset.touched && !n.classList.contains("done") && w.value === (e.target.dataset.was || "")) w.value = e.target.value;
+        }
+        e.target.dataset.was = e.target.value;
+      }
+      wkRefresh(); wkDraftSave();
+    });
     box.addEventListener("click", (e) => {
       const card = e.target.closest(".workout-exercise");
       if (!card) return;
+      setTimeout(wkDraftSave, 0);
+      if (e.target.closest(".wk-all")) {
+        let n = 0;
+        card.querySelectorAll(".wk-set").forEach((r) => { if (!r.classList.contains("done") && wkMarkRow(r)) n++; });
+        if (!n) return V7Toast.show("Escribe el peso o las repeticiones primero.", null, 2200);
+        Haptics.buzz("success"); wkRefresh();
+        const nx = card.nextElementSibling;
+        if (nx) nx.scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+      }
       const add = e.target.closest(".wk-add");
       const fill = e.target.closest(".wk-fill");
       const ok = e.target.closest(".wk-ok");
@@ -11249,6 +11922,8 @@ body.pz-open{overflow:hidden}
             row.dataset.timed = "1";
             Haptics.buzz("success");
             Rest.start(gymRestDefault());
+            const nx = card.nextElementSibling;
+            if (nx && !card.querySelector(".wk-set:not(.done)")) setTimeout(() => nx.scrollIntoView({ behavior: "smooth", block: "start" }), 250);
           }
         }
         ok.setAttribute("aria-pressed", row.classList.contains("done") ? "true" : "false");
@@ -12446,7 +13121,7 @@ body.pz-open{overflow:hidden}
   const R100_META = {
     habitos: { ico: "✅", go: "#habits-card" },
     dieta: { ico: "🥗", go: "#diet-list" },
-    gimnasio: { ico: "🏋️", go: "#gym-routine-choices" },
+    gimnasio: { ico: "🏋️", go: "gym:now" },
     pendientes: { ico: "📝", go: "#todos-list" },
     notas: { ico: "📔", go: "#journal-notes" },
     gastos: { ico: "💸", go: "#expense-summary" },
@@ -12460,7 +13135,7 @@ body.pz-open{overflow:hidden}
     if (key === "dieta") return state.diet.filter((d) => sched(d) && !dietDone(d, iso)).map((d) => d.name);
     if (key === "pendientes") return state.todos.filter((t) => !t.done).map((t) => t.text);
     if (key === "gimnasio") {
-      const g = (state.gym.gymRoutines || []).find((r) => r.id === state.gym.activeRoutineId) || (state.gym.gymRoutines || [])[0];
+      const g = gymDue(iso);
       return [g ? `Entrenar · ${g.name}` : "Entrenar hoy"];
     }
     if (key === "notas") return ["Escribe tu nota del día"];
@@ -12521,14 +13196,16 @@ body.pz-open{overflow:hidden}
     const left = Math.max(0, 100 - pct);
     const isToday = iso === todayISO();
     const focus = document.body.classList.contains("cc-focus");
+    const streakN = calculateStreak();
+    const streakTx = streakN > 0 ? `, racha de ${streakN} ${streakN === 1 ? "día" : "días"}` : "";
     const toggle = `<button type="button" class="r100-toggle" data-r100-focus>${focus ? "Ver todo" : "Solo prioridades"}</button>`;
     let html = "";
     if (pct >= 100 || !rows.length) {
-      html = `<div class="r100-head"><div class="r100-big done">100%</div><div class="r100-tx"><b>${isToday ? "¡Día completo!" : "Ese día quedó completo"}</b><span>No te falta nada. 🎉</span></div>${toggle}</div><div class="r100-bar"><span style="width:100%"></span></div>`;
+      html = `<div class="r100-head"><button type="button" class="r100-big done" data-r100-why aria-label="Ver cómo se calcula tu día">100%</button><div class="r100-tx"><b>${isToday ? "¡Día completo!" : "Ese día quedó completo"}</b><span>No te falta nada${streakTx}</span></div>${toggle}</div><div class="r100-bar"><span style="width:100%"></span></div>`;
     } else {
       const expanded = box.dataset.open === "1";
       const shown = expanded ? rows : rows.slice(0, 3);
-      html += `<div class="r100-head"><div class="r100-big">${pct}%</div><div class="r100-tx"><b>${isToday ? "Hoy" : "Ese día"} · ${expanded ? `${rows.length} pendientes` : `${shown.length} ${shown.length === 1 ? "prioridad" : "prioridades"}`}</b><span>Te faltan ${left}% para el 100%</span></div>${toggle}</div><div class="r100-bar"><span style="width:${pct}%"></span></div>`;
+      html += `<div class="r100-head"><button type="button" class="r100-big" data-r100-why aria-label="${pct}%, ver cómo se calcula tu día">${pct}%</button><div class="r100-tx"><b>${expanded ? `${rows.length} pendientes` : `${shown.length} ${shown.length === 1 ? "prioridad" : "prioridades"}`}</b><span>Te falta ${left}%${streakTx}</span></div>${toggle}</div><div class="r100-bar"><span style="width:${pct}%"></span></div>`;
       html += '<div class="r100-list">';
       shown.forEach((r) => {
         let names = r100Names(r.key, iso);
@@ -12543,7 +13220,7 @@ body.pz-open{overflow:hidden}
           }
         } else if (names.length > 1) sub = `${CATEGORY_LABELS[r.key]} · +${names.length - 1} más`;
         const title = names[0] ? escapeHtml(names[0]) : CATEGORY_LABELS[r.key];
-        html += `<div class="r100-row"><button type="button" class="r100-main" data-r100="${r.key}"><span class="r100-ico">${R100_META[r.key].ico}</span><span class="r100-name"><b>${title}</b><small>${sub}</small></span><span class="r100-pts">+${Math.max(1, Math.round(r.missing))}%</span></button>${mark}</div>`;
+        html += `<div class="r100-row"><button type="button" class="r100-main" data-r100="${r.key}"><span class="r100-ico">${v18Ico(R100_META[r.key].ico)}</span><span class="r100-name"><b>${title}</b><small>${sub}</small></span><span class="r100-pts">+${Math.max(1, Math.round(r.missing))}%</span></button>${mark}</div>`;
       });
       html += "</div>";
       if (rows.length > 3) html += `<button type="button" class="r100-more" data-r100-more>${expanded ? "Ver menos" : `Ver ${rows.length - 3} más`}</button>`;
@@ -12555,6 +13232,7 @@ body.pz-open{overflow:hidden}
       });
     }
     box.innerHTML = html;
+    renderWeekStrip();
   }
   (function setupRemaining() {
     const dash = document.getElementById("dashboard-view");
@@ -12570,6 +13248,7 @@ body.pz-open{overflow:hidden}
         renderRemaining();
         return;
       }
+      if (e.target.closest("[data-r100-why]")) return document.getElementById("progress-pill").click();
       if (e.target.closest("[data-r100-focus]")) {
         ccFocusSet(!document.body.classList.contains("cc-focus"));
         return;
@@ -12588,9 +13267,14 @@ body.pz-open{overflow:hidden}
       }
       const row = e.target.closest("[data-r100]");
       if (!row) return;
-      ccFocusSet(false);
       const meta = R100_META[row.dataset.r100];
       if (!meta) return;
+      if (meta.go === "gym:now") {
+        Haptics.buzz("tick");
+        switchWorkspace("gym");
+        return completeGymRoutine(gymDue(activeISO()));
+      }
+      ccFocusSet(false);
       Haptics.buzz("tick");
       if (meta.go.indexOf("view:") === 0) {
         switchWorkspace(meta.go.slice(5));
@@ -13149,36 +13833,11 @@ body.pz-open{overflow:hidden}
     return dates.length ? { iso: dates[dates.length - 1], log: logs[dates[dates.length - 1]] } : null;
   }
   function wkCopyLast() {
-    const routine = wkRoutineNow;
-    if (!routine) return;
-    const iso = activeISO();
-    const sess = wkLastSessionFor(routine, iso);
-    let copied = 0;
-    document.querySelectorAll("#workout-exercises .workout-exercise").forEach((card) => {
-      const name = card.dataset.exerciseName;
-      let entry = sess && sess.log.exercises ? sess.log.exercises.find((x) => String(x.name).toLowerCase() === String(name).toLowerCase()) : null;
-      if (!entry || !gymSetsOf(entry).length) entry = findLastWorkoutEntry(name, iso);
-      const sets = entry ? gymSetsOf(entry) : [];
-      if (!sets.length) return;
-      const wrap = card.querySelector(".wk-sets");
-      let rows = wrap.querySelectorAll(".wk-set");
-      while (rows.length < sets.length) {
-        const holder = document.createElement("div");
-        holder.innerHTML = wkRowHtml(rows.length, 0, 0, false, "", "");
-        wrap.appendChild(holder.firstChild);
-        rows = wrap.querySelectorAll(".wk-set");
-      }
-      sets.forEach((s, i) => {
-        const row = rows[i];
-        if (!row || row.classList.contains("done")) return;
-        row.querySelector(".wk-w").value = s.w > 0 ? fmtW(s.w) : "";
-        row.querySelector(".wk-r").value = s.r > 0 ? s.r : "";
-        copied++;
-      });
-    });
-    wkRefresh();
-    Haptics.buzz("tick");
-    V7Toast.show(copied ? `Copiado${sess ? ` del ${formatDateLabel(sess.iso)}` : ""}. Marca ✓ cada serie al terminarla.` : "No hay entrenos anteriores para copiar.", null, 3500);
+    let n = 0;
+    document.querySelectorAll("#workout-exercises .wk-set:not(.done)").forEach((r) => { if (wkMarkRow(r)) n++; });
+    wkRefresh(); wkDraftSave();
+    Haptics.buzz(n ? "success" : "tick");
+    V7Toast.show(n ? "Todo marcado. Corrige lo que haya cambiado y toca Terminé." : "Todavía no hay pesos de otra vez para repetir.", null, 3500);
   }
   (function wireWorkoutFast() {
     const box = document.getElementById("workout-exercises");
@@ -13505,7 +14164,7 @@ body.pz-open{overflow:hidden}
         ccFocusSet(false);
         const i = document.getElementById("quick-expense-input");
         if (i) { ccReveal(i); setTimeout(() => i.scrollIntoView({ block: "center" }), 80); }
-      } else if (g === "pausa") {
+      } else if (g === "sos" || g === "pausa") {
         openPause();
       } else if (g === "dictar") {
         vzOpen("");
@@ -13661,7 +14320,7 @@ body.pz-open{overflow:hidden}
     const homeActions = st.kind === "day" || st.kind === "soon" ? "" : m.actions;
     box.dataset.kind = st.kind;
     box.innerHTML =
-      '<div class="sl-row" data-sl-open role="button" tabindex="0" aria-label="Abrir sueño"><div class="sl-ico">' + m.ico + '</div><div class="sl-main"><b>' + escapeHtml(m.title) + "</b><span>" + escapeHtml(m.sub) + '</span></div><div class="sl-go" aria-hidden="true">›</div></div>' +
+      '<div class="sl-row" data-sl-open role="button" tabindex="0" aria-label="Abrir sueño"><div class="sl-ico">' + v18Ico(m.ico) + '</div><div class="sl-main"><b>' + escapeHtml(m.title) + "</b><span>" + escapeHtml(m.sub) + '</span></div><div class="sl-go" aria-hidden="true">›</div></div>' +
       m.extra + (homeActions ? '<div class="sl-actions">' + homeActions + "</div>" : "");
     const dash = document.getElementById("dashboard-view");
     const r100 = document.getElementById("r100-card");
@@ -13803,7 +14462,7 @@ body.pz-open{overflow:hidden}
       '<div class="card sl-screen">' +
       '<div class="workspace-head"><div><div class="focus-kicker">Sueño</div><h2 style="margin:4px 0 0;">Dormir a tu hora</h2></div></div>' +
       '<div class="sl-hero" data-kind="' + st.kind + '"><div class="sl-kick">' + escapeHtml(m.kicker) + '</div><div class="sl-big">' + escapeHtml(m.big) + '</div><div class="sl-subtxt">' + escapeHtml(m.sub) + "</div>" + m.extra + (m.actions ? '<div class="sl-actions">' + m.actions + "</div>" : "") + "</div>" +
-      '<button class="btn btn-ghost sl-pausebtn" data-open-pause type="button">🌿 Necesito una pausa</button><div class="sl-sum" style="margin-top:12px"><div><b>' + streak + "</b><span>noches a tiempo</span></div><div><b>" + (avgLate === null ? "–" : (avgLate > 0 ? "+" : "") + avgLate) + "</b><span>min vs meta</span></div><div><b>" + s.wake + "</b><span>despertar</span></div></div>" +
+      '<button class="btn btn-ghost sl-pausebtn" data-open-pause type="button">SOS: necesito una pausa</button><div class="sl-sum" style="margin-top:12px"><div><b>' + streak + "</b><span>noches a tiempo</span></div><div><b>" + (avgLate === null ? "–" : (avgLate > 0 ? "+" : "") + avgLate) + "</b><span>min vs meta</span></div><div><b>" + s.wake + "</b><span>despertar</span></div></div>" +
       '<span class="cc-lbl">Últimas 7 noches</span>' + slChart() +
       '<div class="sl-legend"><i style="background:var(--sl-ok)"></i>a tiempo<i style="background:var(--sl-late)"></i>tarde<i style="background:var(--border)"></i>sin registro</div>' +
       (insights.indexOf("sl-hint") === -1 ? insights : slReasons()) +
@@ -13961,164 +14620,495 @@ body.pz-open{overflow:hidden}
   }
 
   // =====================================================================
-  // V15 · Pausa: botón para cuando algo te jala (TikTok, ganas, etc.)
-  // Temporizador, respiración, ideas editables y registro de pausas ganadas
+  // V18 · Semana en anillos, íconos de línea y encabezado corto
   // =====================================================================
-  const PAUSE_IDEAS = [
-    "Sal de tu cuarto y camina 10 minutos",
-    "Haz 20 sentadillas o 15 flexiones",
-    "Date un regaderazo con agua tibia",
-    "Toma un vaso de agua o prepárate un té",
-    "Escribe en una nota qué sientes ahora",
-    "Manda mensaje o llama a alguien",
-    "Lee 10 páginas",
-    "Estira 5 minutos: cuello, espalda y piernas",
-    "Ordena una zona de tu cuarto",
-    "Pon una canción y baila",
-    "Deja el celular en otra habitación 15 minutos",
+  const V18_EMOJI = { "✅": "check", "🥗": "apple", "🏋️": "dumbbell", "📝": "list", "📔": "pencil", "💸": "wallet", "☀️": "sun", "🎬": "film", "🌙": "moon", "😴": "moon", "⏰": "clock", "🍽️": "apple", "⚖️": "scale", "🎙️": "mic", "🛟": "buoy" };
+  Object.assign(V7_ICONS, {
+    film: "M4 6.5A1.5 1.5 0 0 1 5.5 5h13A1.5 1.5 0 0 1 20 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5zM10.3 9.3l4.4 2.7-4.4 2.7z",
+    clock: "M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM12 7.5V12l3 2",
+    scale: "M5 4.5h14A1.5 1.5 0 0 1 20.500 6v12a1.500 1.500 0 0 1-1.500 1.500H5A1.500 1.500 0 0 1 3.500 18V6A1.500 1.500 0 0 1 5 4.500zM8 11a4 4 0 0 1 8 0zM12 11l1.300-2",
+    mic: "M12 3.500a2.700 2.700 0 0 1 2.700 2.700v5a2.700 2.700 0 0 1-5.400 0v-5A2.700 2.700 0 0 1 12 3.500zM6 11a6 6 0 0 0 12 0M12 17v3.500",
+    buoy: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 8.200a3.800 3.800 0 1 0 0 7.600 3.800 3.800 0 0 0 0-7.600zM5.700 5.700l3.600 3.600M14.700 14.700l3.600 3.600M18.300 5.700l-3.600 3.600M9.300 14.700l-3.600 3.600",
+  });
+  function v18Ico(emoji) {
+    const k = V18_EMOJI[emoji];
+    return k ? '<span class="v18-ico">' + v7Icon(k) + "</span>" : emoji;
+  }
+  function v18Days(iso) {
+    const mon = shiftISO(iso, -((dateFromISO(iso).getDay() + 6) % 7));
+    return [0, 1, 2, 3, 4, 5, 6].map((i) => shiftISO(mon, i));
+  }
+  function renderWeekStrip() {
+    const box = document.getElementById("week-strip");
+    if (!box || !state || !state.settings) return;
+    const cur = activeISO(), today = todayISO(), days = v18Days(cur), C = 2 * Math.PI * 18.5;
+    if (box.dataset.week !== days[0]) {
+      box.dataset.week = days[0];
+      box.innerHTML = days.map((d, i) => '<button type="button" class="ws-d" data-ws="' + d + '"><span>' + WEEK_LETTERS[i] + '</span><svg viewBox="0 0 42 42" aria-hidden="true"><circle class="t f" cx="21" cy="21" r="18.5"/><circle class="p" cx="21" cy="21" r="18.5" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + C.toFixed(1) + '"/><text x="21" y="21.500">' + Number(d.slice(8)) + "</text></svg></button>").join("");
+      void box.offsetWidth;
+    }
+    days.forEach((d) => {
+      const b = box.querySelector('[data-ws="' + d + '"]');
+      const fut = d > today, pct = fut ? 0 : Math.max(0, Math.min(100, taPercentFor(d)));
+      b.disabled = fut;
+      b.classList.toggle("sel", d === cur);
+      b.classList.toggle("full", pct >= 100);
+      const p = b.querySelector(".p");
+      p.style.strokeDashoffset = (C * (1 - pct / 100)).toFixed(1);
+      p.style.opacity = pct > 0 ? "1" : "0";
+      b.setAttribute("aria-label", DAY_FULL[dateFromISO(d).getDay()] + " " + Number(d.slice(8)) + (fut ? "" : ", " + pct + "%"));
+      if (d === cur) b.setAttribute("aria-current", "date"); else b.removeAttribute("aria-current");
+    });
+    const f = document.getElementById("finish-day-btn");
+    const past = cur !== today;
+    document.body.classList.toggle("v18-past-day", past);
+    f.classList.toggle("ready", past || new Date().getHours() >= 19 || taPercentFor(cur) >= (Number(state.settings.streakThreshold) || 80));
+  }
+  (function v18Setup() {
+    document.body.dataset.screen = "dashboard";
+    // el botón de cierre va siempre al final de la pantalla
+    document.querySelector("#app-shell .wrap").appendChild(document.getElementById("finish-row"));
+    const box = document.getElementById("week-strip");
+    let x0 = null, y0 = 0, moved = false;
+    box.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-ws]");
+      if (moved) { moved = false; return; }
+      if (!b || b.disabled || b.dataset.ws === activeISO()) return;
+      Haptics.buzz("tick");
+      goToDay(b.dataset.ws);
+    });
+    box.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; moved = false; }, { passive: true });
+    box.addEventListener("touchend", (e) => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+      x0 = null;
+      if (Math.abs(dx) < 50 || Math.abs(dy) > 40) return;
+      moved = true; setTimeout(() => { moved = false; }, 350);
+      const t = shiftISO(activeISO(), dx > 0 ? -7 : 7);
+      const to = t > todayISO() ? todayISO() : t;
+      if (to !== activeISO()) { Haptics.buzz("tick"); goToDay(to); }
+    });
+    const pick = document.getElementById("day-nav-picker");
+    pick.addEventListener("click", () => { try { if (pick.showPicker) pick.showPicker(); } catch (e) { /* el navegador lo abre solo */ } });
+    document.querySelectorAll(".qc-tile-ico,.qc-pause .ico,.vz-open .ico").forEach((n) => {
+      const k = V18_EMOJI[n.textContent.trim()];
+      if (k) n.outerHTML = v18Ico(n.textContent.trim());
+    });
+    document.querySelectorAll("[data-mobile-view]").forEach((b) => b.setAttribute("aria-label", b.textContent.trim()));
+  })();
+
+  // =====================================================================
+  // V17 · SOS: un toque cuando te gana el impulso (antes "Pausa", V15)
+  // Mide qué tan fuerte es -> te guía paso a paso mientras baja -> aprende qué te funciona
+  // Los registros viven en state.pause (mismo lugar que V15, compatible).
+  // =====================================================================
+  const PAUSE_IDEAS_V15 = [
+    "Sal de tu cuarto y camina 10 minutos", "Haz 20 sentadillas o 15 flexiones", "Date un regaderazo con agua tibia",
+    "Toma un vaso de agua o prepárate un té", "Escribe en una nota qué sientes ahora", "Manda mensaje o llama a alguien",
+    "Lee 10 páginas", "Estira 5 minutos: cuello, espalda y piernas", "Ordena una zona de tu cuarto",
+    "Pon una canción y baila", "Deja el celular en otra habitación 15 minutos",
   ];
-  const pz = { mode: "start", end: 0, tick: null, picked: -1, shown: [], edit: false, won: false };
+  const PAUSE_IDEAS = [
+    "Vete a un lugar de la casa donde haya gente",
+    "Camina 10 minutos, aunque sea dentro de la casa",
+    "Haz 20 sentadillas o 15 flexiones",
+    "Ve a la cocina y toma un vaso de agua",
+    "Deja el celular cargando en otro cuarto",
+    "Manda mensaje o llama a alguien",
+    "Escribe en papel qué sientes ahora",
+    "Lee 10 páginas de un libro",
+    "Ordena una zona de tu cuarto",
+    "Estira 5 minutos: cuello, espalda y piernas",
+    "Pon una canción y baila",
+  ];
+  const SOS_LEVELS = ["Leve", "Algo", "Media", "Fuerte", "Muy fuerte"];
+  const SOS_TRIGGERS = {
+    "Aburrimiento": "Ten a la mano una sola cosa fácil para esos ratos: un libro, una caminata o un pendiente corto.",
+    "Estrés": "Tu cuerpo busca soltar tensión. Moverte 5 minutos antes de sentarte a descansar suele ayudar.",
+    "No podía dormir": "Si llevas 20 minutos despierto, levántate y lee con luz baja. Vuelve a la cama cuando te dé sueño.",
+    "Algo en el celular": "Deja el celular lejos de la cama y silencia o deja de seguir lo que te lo provocó.",
+    "Soledad": "Escríbele a alguien, aunque sea de otra cosa. No tienes que contarle esto.",
+    "Costumbre": "Cambia una pieza de la rutina: otro lugar, la puerta abierta o la luz prendida.",
+  };
+  const SOS_MS = 10 * 60 * 1000;
+  const pz = { view: "start", s: null, tick: null, shown: [], breath: 0, last: null };
+
   function pauseCfg() {
     if (!state.pause || typeof state.pause !== "object") state.pause = {};
     const p = state.pause;
-    if (!Array.isArray(p.ideas) || !p.ideas.length) p.ideas = PAUSE_IDEAS.slice();
+    if (!Array.isArray(p.ideas) || !p.ideas.length || p.ideas.join("|") === PAUSE_IDEAS_V15.join("|")) p.ideas = PAUSE_IDEAS.slice();
     if (!Array.isArray(p.log)) p.log = [];
+    if (typeof p.why !== "string") p.why = "";
+    if (!p.who || typeof p.who !== "object") p.who = { name: "", phone: "" };
+    if (typeof p.btn !== "boolean") p.btn = true;
     return p;
   }
   function pauseWins(days) {
-    const p = pauseCfg();
     const from = shiftISO(todayISO(), -(days - 1));
-    return p.log.filter((l) => l.r === "win" && l.d >= from).length;
+    return pauseCfg().log.filter((l) => l.r === "win" && l.d >= from).length;
+  }
+  function sosNight() { const h = new Date().getHours(); return h >= 21 || h < 6; }
+
+  // ---- sesión en curso: sobrevive si cierras la hoja, bloqueas el teléfono o se recarga la app ----
+  function sosKeep() {
+    try { if (pz.s) localStorage.setItem("cc_sos", JSON.stringify(pz.s)); else localStorage.removeItem("cc_sos"); } catch (e) { /* sin almacenamiento */ }
+  }
+  function sosRestore() {
+    if (pz.s) return;
+    try {
+      const s = JSON.parse(localStorage.getItem("cc_sos") || "null");
+      if (s && s.start && s.end) pz.s = s;
+    } catch (e) { /* sin almacenamiento */ }
+  }
+  function sosExpire() {
+    // nadie contestó en 30 min: se guarda sin juzgar y se cierra
+    if (pz.s && Date.now() > pz.s.end + 30 * 60 * 1000) { sosLog("left"); pz.s = null; sosKeep(); pz.view = "start"; }
+  }
+  function sosLeft() { return pz.s ? Math.max(0, Math.ceil((pz.s.end - Date.now()) / 1000)) : 0; }
+  function sosClock(sec) { return slPad(Math.floor(sec / 60)) + ":" + slPad(sec % 60); }
+  function sosLog(res, after) {
+    const p = pauseCfg(), s = pz.s || {};
+    const e = { d: localISO(new Date(s.start || Date.now())), t: s.start || Date.now(), a: s.idea || s.did || "", r: res };
+    if (s.lvl) e.i = s.lvl;
+    if (after) e.f = after;
+    p.log.push(e);
+    while (p.log.length > 300) p.log.shift();
+    pz.last = e;
+    saveState();
+    return e;
+  }
+
+  // ---- qué te ha funcionado ----
+  function sosScore() {
+    const m = {};
+    pauseCfg().log.forEach((l) => {
+      if (!l.a || (l.r !== "win" && l.r !== "slip")) return;
+      const o = (m[l.a] = m[l.a] || { n: 0, w: 0 });
+      o.n++; if (l.r === "win") o.w++;
+    });
+    return m;
+  }
+  function sosBest() {
+    const m = sosScore(), ideas = pauseCfg().ideas;
+    const k = Object.keys(m).filter((a) => m[a].w >= 2 && m[a].w / m[a].n >= 0.6 && ideas.indexOf(a) !== -1);
+    return k.sort((a, b) => m[b].w - m[a].w)[0] || "";
   }
   function pausePick() {
-    const ideas = pauseCfg().ideas;
-    const idx = ideas.map((_, i) => i);
-    for (let i = idx.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]]; }
-    pz.shown = idx.slice(0, 3);
-    pz.picked = -1;
+    const best = sosBest(), night = sosNight();
+    let list = pauseCfg().ideas.filter((x) => x !== best);
+    // de noche van al final las que hacen ruido o implican salir
+    for (let i = list.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [list[i], list[j]] = [list[j], list[i]]; }
+    if (night) list = list.filter((x) => !/baila|llama|camina/i.test(x)).concat(list.filter((x) => /baila|llama|camina/i.test(x)));
+    const prev = pz.shown.join("|");
+    pz.shown = (best ? [best] : []).concat(list).slice(0, 3);
+    if (pz.shown.join("|") === prev && list.length > 3) pz.shown = (best ? [best] : []).concat(list.reverse()).slice(0, 3);
+  }
+
+  // ---- la ola ----
+  function sosCurve(t) { const k = t / 0.28; return k * Math.exp(1 - k); }
+  function sosXY(t) { return [8 + t * 304, 92 - sosCurve(t) * 72]; }
+  function sosWave() {
+    let d = "";
+    for (let i = 0; i <= 60; i++) { const q = sosXY(i / 60); d += (i ? "L" : "M") + q[0].toFixed(1) + " " + q[1].toFixed(1); }
+    const area = d + "L312 100L8 100Z";
+    return '<svg class="sos-wave" viewBox="0 0 320 104" role="img" aria-label="El impulso sube, llega a un pico y baja">' +
+      '<defs><clipPath id="sos-clip"><rect id="sos-cut" x="0" y="0" width="8" height="104"/></clipPath></defs>' +
+      '<path d="' + area + '" fill="var(--accent)" opacity=".1"/><path d="' + d + '" fill="none" stroke="var(--border-strong)" stroke-width="2.5" stroke-linecap="round"/>' +
+      '<g clip-path="url(#sos-clip)"><path d="' + area + '" fill="var(--accent)" opacity=".28"/><path d="' + d + '" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/></g>' +
+      '<circle id="sos-dot" r="7" fill="var(--text)" stroke="var(--accent)" stroke-width="3"/></svg>';
+  }
+  function sosPaint() {
+    const left = sosLeft();
+    const fb = document.getElementById("sos-fab");
+    if (fb) {
+      const run = !!pz.s;
+      fb.classList.toggle("run", run);
+      fb.querySelector("span").textContent = run ? (left > 0 ? sosClock(left) : "¿Cómo vas?") : "";
+    }
+    if (!pz.s) return;
+    const c = document.getElementById("pz-clock");
+    if (c) c.textContent = left > 0 ? sosClock(left) : "00:00";
+    const dot = document.getElementById("sos-dot"), cut = document.getElementById("sos-cut");
+    if (dot && cut) {
+      const t = Math.min(1, Math.max(0, (Date.now() - pz.s.start) / (pz.s.end - pz.s.start)));
+      const q = sosXY(t);
+      dot.setAttribute("cx", q[0]); dot.setAttribute("cy", q[1]); cut.setAttribute("width", q[0]);
+    }
+    const ph = document.getElementById("pz-phase");
+    if (ph) {
+      const el2 = Math.floor((Date.now() - pz.breath) / 1000);
+      if (el2 >= 60) { sosStep(3); return; }
+      ph.textContent = el2 % 10 < 4 ? "Inhala" : "Exhala";
+      const r = document.getElementById("pz-breaths");
+      if (r) r.textContent = "Respiración " + (Math.floor(el2 / 10) + 1) + " de 6";
+    }
+  }
+  function sosTick() {
+    if (!pz.s) { sosStop(); sosPaint(); return; }
+    if (sosLeft() <= 0 && !pz.s.rang) {
+      pz.s.rang = true; sosKeep();
+      try { Haptics.buzz("success"); } catch (e) { /* sin háptico */ }
+      if (pz.view === "run") { pz.view = "check"; pauseRender(); }
+    }
+    sosPaint();
+  }
+  function sosRunTick() { if (!pz.tick) pz.tick = setInterval(sosTick, 1000); }
+  function sosStop() { if (pz.tick) { clearInterval(pz.tick); pz.tick = null; } }
+  function sosStep(n) {
+    if (!pz.s) return;
+    pz.s.step = n; sosKeep();
+    if (n === 2) pz.breath = Date.now();
+    if (n === 3 && !pz.s.idea) pausePick();
+    pauseRender();
+  }
+
+  // ---- vistas ----
+  function sosHead(title, back) {
+    return '<div class="pz-head">' + (back ? '<button class="pz-link sos-back" type="button" data-sos-back>‹ Atrás</button>' : "<h2>" + title + "</h2>") +
+      '<button class="qc-x" type="button" data-pz-close aria-label="' + (pz.s ? "Minimizar" : "Cerrar") + '">' + (pz.s ? "⌄" : "×") + "</button></div>";
+  }
+  function sosScale(attr) {
+    return '<div class="sos-scale">' + SOS_LEVELS.map((l, i) => '<button type="button" ' + attr + '="' + (i + 1) + '" style="--k:' + (i + 1) + '"><b>' + (i + 1) + "</b><span>" + l + "</span></button>").join("") + "</div>";
+  }
+  function sosWhy() {
+    const txt = pauseCfg().why.trim();
+    return txt ? '<div class="sos-why"><small>Por qué lo haces</small><b>' + escapeHtml(txt) + "</b></div>" : "";
+  }
+  function sosPhone() {
+    let d = String(pauseCfg().who.phone || "").replace(/\D/g, "");
+    if (d.length === 10) d = "52" + d;
+    return d.length >= 11 ? d : "";
+  }
+  function sosWho() {
+    const w = pauseCfg().who, d = sosPhone();
+    if (!d) return "";
+    const n = escapeHtml(w.name || "tu persona");
+    return '<div class="sos-who"><a class="btn btn-ghost" target="_blank" rel="noopener" href="https://wa.me/' + d + "?text=" + encodeURIComponent("Hola, ¿tienes 5 minutos para platicar?") + '">💬 Escribirle a ' + n + '</a><a class="btn btn-ghost" href="tel:+' + d + '">📞 Llamar</a></div>';
+  }
+  function sosStartHTML() {
+    const w = pauseWins(7);
+    return sosHead("SOS") +
+      '<div class="sos-hello"><h3>Ya hiciste lo más difícil</h3><p>Las ganas suben, llegan a un pico y bajan. No tienes que pelear con ellas, solo dejar pasar unos minutos.</p></div>' +
+      '<div class="sos-card"><b class="sos-q">¿Qué tan fuerte es ahora?</b><small class="sos-hint">Toca un número y empezamos</small>' + sosScale("data-sos-lvl") + "</div>" +
+      sosWhy() +
+      '<button class="sos-row" type="button" data-sos-plan><span><b>Mi plan y mis patrones</b><small>' + (w ? w + (w === 1 ? " vez superada" : " veces superadas") + " esta semana" : "Prepáralo en un momento tranquilo") + '</small></span><i aria-hidden="true">›</i></button>';
+  }
+  function sosRunHTML() {
+    const s = pz.s, night = sosNight(), best = sosBest();
+    let card = "";
+    if (s.step === 1) {
+      card = '<div class="sos-ico">🚶</div><h3>' + (night ? "Levántate y prende la luz" : "Cambia de lugar") + "</h3><p>" + (night ? "Sal de la cama y, si puedes, del cuarto. Moverte ayuda más que aguantarte ahí." : "Ponte de pie y sal de donde estás. Moverte ayuda más que aguantarte ahí.") + '</p><button class="btn btn-accent" type="button" data-sos-step="2">Ya me moví</button>';
+    } else if (s.step === 2) {
+      card = '<div class="pz-orb-wrap"><div class="pz-orb go" aria-hidden="true"></div><div class="pz-count"><b id="pz-phase">Inhala</b></div></div><p><span id="pz-breaths">Respiración 1 de 6</span><br>Inhala por la nariz, exhala más largo por la boca.</p><button class="btn btn-ghost" type="button" data-sos-step="3">Siguiente paso</button>';
+    } else if (s.step === 3 && !s.idea) {
+      card = '<div class="pz-ihead"><h3>Haz una de estas</h3><button class="pz-link" data-pz-shuffle type="button">Otras ↻</button></div>' +
+        pz.shown.map((t) => '<button type="button" class="pz-idea" data-sos-idea="' + escapeHtml(t) + '"><span class="pz-dot"></span><span>' + escapeHtml(t) + (t === best ? "<small>Te ha funcionado</small>" : "") + "</span></button>").join("");
+    } else if (s.step === 3) {
+      card = '<div class="sos-ico">👊</div><h3>' + escapeHtml(s.idea) + '</h3><p>Hazlo ahora y deja el celular aquí. El tiempo sigue corriendo; al volver te pregunto cómo vas.</p><button class="btn btn-accent" type="button" data-sos-step="4">Ya lo hice</button><button class="pz-link center" type="button" data-sos-reidea>Elegir otra</button>';
+    } else {
+      card = '<div class="sos-ico">🌊</div><h3>Ahora deja que baje</h3><p>Hiciste tu parte. Quédate lejos de donde empezó hasta que se acabe el tiempo.</p>' + (sosWhy() || "") + '<button class="btn btn-ghost" type="button" data-sos-reidea>Hacer otra cosa</button>';
+    }
+    return sosHead("SOS") +
+      '<div class="sos-top"><b id="pz-clock">' + sosClock(sosLeft()) + "</b><span>Deja que pase la ola</span></div>" + sosWave() +
+      '<div class="sos-steps" aria-hidden="true">' + [1, 2, 3, 4].map((n) => '<i class="' + (n < s.step ? "ok" : n === s.step ? "on" : "") + '"></i>').join("") + "</div>" +
+      '<div class="sos-card sos-step">' + card + "</div>" + sosWho() +
+      '<div class="sos-foot"><button class="btn btn-ghost" type="button" data-sos-check>Ya pasó</button><button class="pz-link" type="button" data-sos-slip>Esta vez no pude</button></div>';
+  }
+  function sosCheckHTML() {
+    return sosHead("SOS") + '<div class="sos-hello"><div class="sos-ico">🌊</div><h3>¿Y ahora, qué tan fuerte es?</h3><p>Empezaste en ' + pz.s.lvl + " de 5.</p></div>" +
+      '<div class="sos-card">' + sosScale("data-sos-after") + "</div>" + (sosLeft() > 0 ? '<button class="pz-link center" type="button" data-sos-resume>Todavía no, seguir</button>' : '<button class="pz-link center" type="button" data-sos-more>Necesito 5 minutos más</button>') +
+      '<button class="pz-link center" type="button" data-sos-slip>Esta vez no pude</button>';
+  }
+  function sosChips() {
+    const e = pz.last || {};
+    return '<div class="sos-card"><b class="sos-q">¿Qué lo provocó?</b><small class="sos-hint">Opcional. Sirve para ver tus patrones</small><div class="sl-chips">' +
+      Object.keys(SOS_TRIGGERS).map((t) => '<button type="button" class="sl-chip' + (e.c === t ? " on" : "") + '" data-sos-trig="' + escapeHtml(t) + '" aria-pressed="' + (e.c === t) + '">' + escapeHtml(t) + "</button>").join("") + "</div>" +
+      (e.c && SOS_TRIGGERS[e.c] ? '<p class="sos-tip">' + escapeHtml(SOS_TRIGGERS[e.c]) + "</p>" : "") + "</div>";
+  }
+  function sosEndHTML() {
+    const e = pz.last || {}, win = e.r === "win", w = pauseWins(7);
+    const top = win
+      ? '<div class="sos-hello"><div class="pz-win-ico">💪</div><h3>' + (e.i && e.f && e.f < e.i ? "Bajó de " + e.i + " a " + e.f : "Lo dejaste pasar") + "</h3><p>" + (w > 1 ? "Van " + w + " veces esta semana." : "Primera de esta semana. Así se empieza.") + "</p></div>"
+      : '<div class="sos-hello"><h3>No borra lo que llevas</h3><p>Una vez no deshace las anteriores ni dice nada malo de ti. Lo útil es ver qué pasó y ajustar una cosa.</p></div>';
+    return sosHead("SOS") + top + sosChips() +
+      (sosNight() ? '<button class="btn btn-accent sos-wide" data-pz-routine type="button">Ir a mi rutina nocturna</button>' : "") +
+      '<button class="btn ' + (sosNight() ? "btn-ghost" : "btn-accent") + ' sos-wide" data-pz-close type="button">Listo</button>';
+  }
+  function sosPatterns() {
+    const from = shiftISO(todayISO(), -29);
+    const log = pauseCfg().log.filter((l) => l.d >= from && l.r !== "left");
+    if (log.length < 3) return '<div class="sos-card"><b class="sos-q">Mis patrones</b><small class="sos-hint">Con 3 registros verás a qué hora llega, qué lo provoca y qué te funciona. Llevas ' + log.length + ".</small></div>";
+    const wins = log.filter((l) => l.r === "win");
+    const bands = [["Madrugada", 0], ["Mañana", 0], ["Tarde", 0], ["Noche", 0]];
+    const trig = {};
+    log.forEach((l) => { bands[Math.floor(new Date(l.t).getHours() / 6)][1]++; if (l.c) trig[l.c] = (trig[l.c] || 0) + 1; });
+    const max = Math.max.apply(null, bands.map((b) => b[1]));
+    const peak = bands.find((b) => b[1] === max);
+    const tk = Object.keys(trig).sort((a, b) => trig[b] - trig[a])[0];
+    const dr = wins.filter((l) => l.i && l.f);
+    const drop = dr.length ? Math.round((dr.reduce((s, l) => s + (l.i - l.f), 0) / dr.length) * 10) / 10 : null;
+    const best = sosBest();
+    const late = peak[0] === "Noche" || peak[0] === "Madrugada";
+    return '<div class="sos-card"><b class="sos-q">Mis patrones</b><small class="sos-hint">Últimos 30 días</small>' +
+      '<div class="sos-kpis"><div><b>' + wins.length + "/" + log.length + "</b><span>superadas</span></div><div><b>" + (drop === null ? "–" : "−" + drop) + "</b><span>baja promedio</span></div></div>" +
+      '<div class="sos-bars">' + bands.map((b) => '<div class="' + (b[1] === max ? "top" : "") + '"><em>' + (b[1] || "") + '</em><i style="height:' + (max ? Math.max(4, Math.round((b[1] / max) * 56)) : 4) + 'px"></i><span>' + b[0] + "</span></div>").join("") + "</div>" +
+      (tk ? '<p class="sos-line">Lo que más lo provoca: <b>' + escapeHtml(tk) + "</b></p>" : "") + (best ? '<p class="sos-line">Lo que más te funciona: <b>' + escapeHtml(best) + "</b></p>" : "") +
+      '<p class="sos-tip">' + (late ? "Casi siempre llega de noche. Deja el celular cargando fuera del cuarto cuando empiece tu rutina nocturna." : tk ? escapeHtml(SOS_TRIGGERS[tk] || "") : "Suele llegar en la " + peak[0].toLowerCase() + ". Ten lista una actividad para esas horas.") + "</p></div>";
+  }
+  function sosPlanHTML() {
+    const p = pauseCfg();
+    return sosHead("Mi plan", true) + '<h2 class="sos-title">Mi plan</h2>' + sosPatterns() +
+      '<div class="sos-card"><label class="sos-lab">Por qué quiero lograrlo<input class="cc-in" type="text" maxlength="140" data-sos-f="why" value="' + escapeHtml(p.why) + '" placeholder="Ej. Dormir mejor y tener más energía" enterkeyhint="done" autocomplete="off"></label>' +
+      '<div class="sos-two"><label class="sos-lab">Alguien de confianza<input class="cc-in" type="text" maxlength="40" data-sos-f="name" value="' + escapeHtml(p.who.name || "") + '" placeholder="Nombre" enterkeyhint="done" autocomplete="off"></label><label class="sos-lab">Su teléfono<input class="cc-in" type="tel" maxlength="20" data-sos-f="phone" value="' + escapeHtml(p.who.phone || "") + '" placeholder="10 dígitos" enterkeyhint="done" autocomplete="off"></label></div>' +
+      '<small class="sos-hint">Te aparece un botón para escribirle o llamarle. El mensaje solo pregunta si tiene 5 minutos.</small></div>' +
+      '<div class="sos-card"><b class="sos-q">Mis ideas</b>' + p.ideas.map((t, i) => '<div class="pz-edit-row"><span>' + escapeHtml(t) + '</span><button type="button" data-pz-del="' + i + '" aria-label="Quitar ' + escapeHtml(t) + '">×</button></div>').join("") +
+      '<div class="pz-add"><input class="cc-in" id="pz-new" type="text" maxlength="80" placeholder="Agregar una idea" enterkeyhint="done" autocomplete="off"><button class="btn btn-ghost" data-pz-add type="button">Agregar</button></div></div>' +
+      '<div class="sos-card"><label class="sl-sw sos-sw"><input type="checkbox" data-sos-f="btn"' + (p.btn ? " checked" : "") + "><span><b>Botón flotante en todas las pantallas</b><small>Si lo quitas, sigue en el botón + y en Sueño.</small></span></label>" +
+      '<details class="vz-more"><summary>Abrirlo desde la pantalla de inicio del iPhone</summary><ol><li>Abre <b>Atajos</b>, toca <b>+</b> y agrega <b>Abrir URLs</b>.</li><li>Pega este enlace:<code>' + escapeHtml(location.origin + location.pathname + "?go=sos") + "</code></li><li>Ponle el nombre e ícono que quieras y elige <b>Agregar a inicio</b>.</li></ol></details>" +
+      (p.log.length ? '<button class="pz-link" type="button" data-sos-clear>Borrar mis registros de SOS</button>' : "") + "</div>" +
+      '<p class="sos-note">Tus registros se guardan en tu cuenta y salen en el respaldo .json. Si esto te pesa mucho o sientes que se sale de control, hablarlo con un psicólogo ayuda.</p>';
   }
   function pauseEl() { return document.getElementById("pause-overlay"); }
-  function pauseLeft() { return Math.max(0, Math.ceil((pz.end - Date.now()) / 1000)); }
-  function pauseClock(sec) { return slPad(Math.floor(sec / 60)) + ":" + slPad(sec % 60); }
-  function pauseHTML() {
-    const p = pauseCfg();
-    const left = pauseLeft();
-    const night = new Date().getHours() >= 21 || new Date().getHours() < 5;
-    let top = "";
-    if (pz.won) {
-      top = '<div class="pz-win"><div class="pz-win-ico">💪</div><h3>Pausa ganada</h3><p>Elegiste tú. Eso se entrena con cada vez.</p><p class="pz-note">Esta semana: <b>' + pauseWins(7) + "</b></p>" +
-        (night ? '<button class="btn btn-accent" data-pz-routine type="button">Ir a mi rutina nocturna</button>' : "") +
-        '<button class="btn btn-ghost" data-pz-close type="button">Listo</button></div>';
-    } else {
-      const running = pz.mode === "run" || pz.mode === "done";
-      top =
-        '<p class="pz-lead">' + (running ? "Quédate aquí. Las ganas suben, llegan a un pico y bajan." : "Las ganas suben, llegan a un pico y bajan solas. Dale 10 minutos sin hacerles caso.") + "</p>" +
-        '<div class="pz-orb-wrap"><div class="pz-orb' + (pz.mode === "run" ? " go" : "") + '" aria-hidden="true"></div><div class="pz-count"><b id="pz-clock">' + (running ? pauseClock(left) : "10:00") + '</b><span id="pz-phase">' + (pz.mode === "run" ? "Inhala" : pz.mode === "done" ? "¿Cómo vas?" : "Respira lento") + "</span></div></div>" +
-        '<div class="pz-actions">' +
-        (pz.mode === "start" ? '<button class="btn btn-accent" data-pz-start type="button">Empezar 10 minutos</button>' : "") +
-        (pz.mode === "run" ? '<button class="btn btn-ghost" data-pz-won type="button">Ya pasó 💪</button>' : "") +
-        (pz.mode === "done" ? '<button class="btn btn-accent" data-pz-won type="button">Ya pasó 💪</button><button class="btn btn-ghost" data-pz-more type="button">5 minutos más</button>' : "") +
-        "</div>";
-    }
-    let ideas = "";
-    if (!pz.won) {
-      if (pz.edit) {
-        ideas = '<div class="pz-ideas"><div class="pz-ihead"><b>Mis ideas</b><button class="pz-link" data-pz-edit type="button">Listo</button></div>' +
-          p.ideas.map((t, i) => '<div class="pz-edit-row"><span>' + escapeHtml(t) + '</span><button type="button" data-pz-del="' + i + '" aria-label="Quitar">×</button></div>').join("") +
-          '<div class="pz-add"><input class="cc-in" id="pz-new" type="text" placeholder="Agregar una idea" enterkeyhint="done" autocomplete="off"><button class="btn btn-ghost" data-pz-add type="button">Agregar</button></div></div>';
-      } else {
-        ideas = '<div class="pz-ideas"><div class="pz-ihead"><b>Mientras tanto, haz una</b><button class="pz-link" data-pz-shuffle type="button">Otras ideas ↻</button></div>' +
-          pz.shown.map((i) => '<button type="button" class="pz-idea' + (pz.picked === i ? " on" : "") + '" data-pz-idea="' + i + '"><span class="pz-dot">' + (pz.picked === i ? "✓" : "") + "</span>" + escapeHtml(p.ideas[i] || "") + "</button>").join("") +
-          '<button class="pz-link center" data-pz-edit type="button">Editar mis ideas</button></div>';
-      }
-    }
-    return '<div class="pz-head"><h2>Pausa</h2><button class="qc-x" type="button" data-pz-close aria-label="Cerrar">×</button></div>' + top + ideas;
+  function pauseRender() {
+    const o = pauseEl();
+    if (!o) return;
+    const v = pz.view;
+    o.querySelector(".pz-body").innerHTML = v === "run" ? sosRunHTML() : v === "check" ? sosCheckHTML() : v === "end" ? sosEndHTML() : v === "plan" ? sosPlanHTML() : sosStartHTML();
+    sosPaint();
   }
-  function pauseRender() { const o = pauseEl(); if (o) o.querySelector(".pz-body").innerHTML = pauseHTML(); }
-  function pauseStopTick() { if (pz.tick) { clearInterval(pz.tick); pz.tick = null; } }
-  function pauseTickFn() {
-    const left = pauseLeft();
-    const c = document.getElementById("pz-clock");
-    if (c) c.textContent = pauseClock(left);
-    const ph = document.getElementById("pz-phase");
-    if (ph && pz.mode === "run") ph.textContent = ((10 * 60 - left) % 10) < 4 ? "Inhala" : "Exhala";
-    if (left <= 0 && pz.mode === "run") {
-      pz.mode = "done"; pauseStopTick(); pauseRender();
-      try { Haptics.buzz("success"); } catch (e) { /* sin háptico */ }
-    }
-  }
-  function pauseLog(res) {
-    const p = pauseCfg();
-    p.log.push({ d: todayISO(), t: Date.now(), a: pz.picked >= 0 ? (p.ideas[pz.picked] || "") : "", r: res });
-    while (p.log.length > 200) p.log.shift();
-    saveState();
-  }
+  function sosGo(view) { pz.view = view; pauseRender(); const o = pauseEl(); if (o) o.scrollTop = 0; }
+
   function openPause() {
     const q = document.querySelector("#qc-sheet [data-qc-close]");
     if (q && !document.getElementById("qc-sheet").hidden) q.click();
     let o = pauseEl();
     if (!o) {
       o = document.createElement("section");
-      o.id = "pause-overlay"; o.className = "pz-overlay"; o.hidden = true;
-      o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-label", "Pausa");
+      o.id = "pause-overlay"; o.className = "pz-overlay"; o.hidden = true; o.tabIndex = -1;
+      o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-label", "SOS");
       o.innerHTML = '<div class="pz-body"></div>';
       document.body.appendChild(o);
       o.addEventListener("click", pauseClick);
+      o.addEventListener("change", sosChange);
       o.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.id === "pz-new") pauseClick({ target: o.querySelector("[data-pz-add]") }); });
     }
-    pauseStopTick();
-    Object.assign(pz, { mode: "start", end: 0, won: false, edit: false });
-    pausePick();
+    sosRestore(); sosExpire();
+    if (pz.s) {
+      pz.view = sosLeft() > 0 ? "run" : "check";
+      if (pz.s.step === 2) pz.breath = Date.now();
+      if (pz.s.step === 3 && !pz.s.idea) pausePick();
+      sosRunTick();
+    } else pz.view = "start";
     pauseRender();
-    o.hidden = false;
+    o.hidden = false; o.scrollTop = 0;
     document.body.classList.add("pz-open");
-    try { Haptics.buzz("success"); } catch (e) { /* sin háptico */ }
+    try { o.focus({ preventScroll: true }); } catch (e) { /* sin foco */ }
+    try { Haptics.buzz("tick"); } catch (e) { /* sin háptico */ }
   }
   function closePause() {
-    pauseStopTick();
     const o = pauseEl();
     if (o) o.hidden = true;
     document.body.classList.remove("pz-open");
+    if (!pz.s) { sosStop(); pz.view = "start"; }
+    sosPaint();
+  }
+  function sosChange(e) {
+    const f = e.target.dataset && e.target.dataset.sosF;
+    if (!f) return;
+    const p = pauseCfg();
+    if (f === "why") p.why = e.target.value.trim();
+    else if (f === "btn") { p.btn = e.target.checked; sosFab(); }
+    else p.who[f] = e.target.value.trim();
+    saveState();
   }
   function pauseClick(e) {
-    const t = e.target.closest ? e.target : null;
+    const t = e.target && e.target.closest ? e.target : null;
     if (!t) return;
     const p = pauseCfg();
-    if (t.closest("[data-pz-close]")) { if (pz.mode === "run" && !pz.won) pauseLog("left"); return closePause(); }
-    if (t.closest("[data-pz-start]")) {
-      pz.mode = "run"; pz.end = Date.now() + 10 * 60 * 1000; pauseRender();
-      pauseStopTick(); pz.tick = setInterval(pauseTickFn, 1000); return;
+    const get = (a) => { const n = t.closest("[" + a + "]"); return n ? n.getAttribute(a) : null; };
+    let v;
+    if (get("data-pz-close") !== null) return closePause();
+    if ((v = get("data-sos-lvl"))) {
+      pz.s = { start: Date.now(), end: Date.now() + SOS_MS, lvl: Number(v), step: 1, idea: "" };
+      pz.shown = []; pz.last = null; sosKeep(); sosRunTick();
+      try { Haptics.buzz("success"); } catch (x) { /* sin háptico */ }
+      return sosGo("run");
     }
-    if (t.closest("[data-pz-more]")) {
-      pz.mode = "run"; pz.end = Date.now() + 5 * 60 * 1000; pauseRender();
-      pauseStopTick(); pz.tick = setInterval(pauseTickFn, 1000); return;
-    }
-    if (t.closest("[data-pz-won]")) {
-      pauseStopTick(); pauseLog("win"); pz.won = true; pauseRender();
-      ccCelebrate("goal", "¡Pausa ganada! 💪", "Elegiste tu tiempo. Eso se entrena.");
-      return;
-    }
-    if (t.closest("[data-pz-routine]")) { closePause(); return slStartRoutine(); }
-    if (t.closest("[data-pz-shuffle]")) { pausePick(); return pauseRender(); }
-    const idea = t.closest("[data-pz-idea]");
-    if (idea) { pz.picked = Number(idea.dataset.pzIdea); try { Haptics.buzz("success"); } catch (x) { /* sin háptico */ } return pauseRender(); }
-    if (t.closest("[data-pz-edit]")) { pz.edit = !pz.edit; if (!pz.edit) pausePick(); return pauseRender(); }
-    const del = t.closest("[data-pz-del]");
-    if (del) { if (p.ideas.length > 1) p.ideas.splice(Number(del.dataset.pzDel), 1); saveState(); return pauseRender(); }
-    if (t.closest("[data-pz-add]")) {
-      const i = document.getElementById("pz-new");
-      const v = i ? i.value.trim().slice(0, 80) : "";
-      if (v && p.ideas.indexOf(v) === -1) { p.ideas.push(v); saveState(); }
+    if (get("data-sos-plan") !== null) return sosGo("plan");
+    if (get("data-sos-back") !== null) return sosGo("start");
+    if ((v = get("data-sos-step"))) return sosStep(Number(v));
+    if (get("data-pz-shuffle") !== null) { pausePick(); return pauseRender(); }
+    if ((v = get("data-sos-idea"))) {
+      if (!pz.s) return;
+      pz.s.idea = v; pz.s.did = v; sosKeep();
+      try { Haptics.buzz("success"); } catch (x) { /* sin háptico */ }
       return pauseRender();
     }
+    if (get("data-sos-reidea") !== null) { if (pz.s) pz.s.idea = ""; return sosStep(3); }
+    if (get("data-sos-check") !== null) return sosGo("check");
+    if (get("data-sos-resume") !== null) return sosGo("run");
+    if (get("data-sos-more") !== null) return sosMore();
+    if ((v = get("data-sos-after"))) {
+      if (!pz.s) return;
+      if (Number(v) >= 4) { sosMore(); V7Toast.show("Sigue fuerte: 5 minutos más con otra actividad.", null, 3500); return; }
+      sosLog("win", Number(v)); pz.s = null; sosKeep(); sosStop();
+      sosGo("end");
+      ccCelebrate("goal", "¡Dejaste pasar la ola!", "Elegiste tú. Eso se entrena.");
+      return;
+    }
+    if (get("data-sos-slip") !== null) { sosLog("slip"); pz.s = null; sosKeep(); sosStop(); return sosGo("end"); }
+    if ((v = get("data-sos-trig"))) {
+      if (pz.last) { if (pz.last.c === v) delete pz.last.c; else pz.last.c = v; saveState(); }
+      return pauseRender();
+    }
+    if (get("data-pz-routine") !== null) { closePause(); return slStartRoutine(); }
+    if ((v = get("data-pz-del")) !== null) {
+      if (p.ideas.length > 3) { p.ideas.splice(Number(v), 1); saveState(); } else V7Toast.show("Deja al menos 3 ideas.", null, 2200);
+      return pauseRender();
+    }
+    if (get("data-pz-add") !== null) {
+      const i = document.getElementById("pz-new");
+      const x = i ? i.value.trim().slice(0, 80) : "";
+      if (x && p.ideas.indexOf(x) === -1) { p.ideas.push(x); saveState(); }
+      return pauseRender();
+    }
+    if (get("data-sos-clear") !== null) {
+      if (confirm("¿Borrar todos tus registros de SOS? Tu plan y tus ideas se quedan.")) { p.log = []; saveState(); pauseRender(); }
+    }
+  }
+  function sosMore() {
+    if (!pz.s) return;
+    pz.s.end = Math.max(Date.now(), pz.s.end) + 5 * 60 * 1000; pz.s.rang = false; pz.s.idea = ""; pz.s.step = 3;
+    pausePick(); sosKeep(); sosRunTick(); sosGo("run");
+  }
+  function sosFab() {
+    let b = document.getElementById("sos-fab");
+    if (!b) {
+      b = document.createElement("button");
+      b.id = "sos-fab"; b.className = "sos-fab"; b.type = "button"; b.setAttribute("data-open-pause", "");
+      b.setAttribute("aria-label", "SOS: necesito ayuda con un impulso"); b.title = "SOS";
+      b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.8"/><path d="m5.7 5.7 3.6 3.6M14.7 14.7l3.6 3.6M18.3 5.7l-3.6 3.6M9.3 14.7l-3.6 3.6"/></svg><span></span>';
+      const f = document.getElementById("qc-fab");
+      if (f) f.after(b); else document.body.appendChild(b);
+    }
+    b.hidden = !pauseCfg().btn && !pz.s;
+    sosPaint();
   }
   function pauseInit() {
+    sosRestore(); sosExpire(); sosFab();
+    if (pz.s) sosRunTick();
     if (document.body.dataset.pauseWired) return;
     document.body.dataset.pauseWired = "1";
     document.addEventListener("click", (e) => {
       if (e.target.closest && e.target.closest("[data-open-pause]")) openPause();
     });
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !document.getElementById("pause-overlay")?.hidden) closePause(); });
+    document.addEventListener("keydown", (e) => { const o = pauseEl(); if (e.key === "Escape" && o && !o.hidden) closePause(); });
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState !== "visible" || !pz.s) return;
+      sosExpire(); sosTick();
+      const o = pauseEl();
+      if (!pz.s && o && !o.hidden) pauseRender();
+    });
   }
 
   // =====================================================================
@@ -14463,6 +15453,7 @@ body.pz-open{overflow:hidden}
     pauseInit();
     voiceInit();
     ccDeepLink();
+    syStart();
   }
 
   function translateAuthError(err) {
@@ -14535,6 +15526,7 @@ body.pz-open{overflow:hidden}
   });
 
   document.getElementById("signout-btn").addEventListener("click", () => {
+    saveNow();
     if (auth) auth.signOut();
   });
 
@@ -14558,6 +15550,7 @@ body.pz-open{overflow:hidden}
               "No se pudo cargar tu progreso. Revisa tu conexión e intenta de nuevo.";
           });
       } else {
+        syStop();
         currentUid = null;
         showAuthGate();
       }
