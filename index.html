@@ -2940,6 +2940,47 @@ label:has(> .cc-haptics){min-height:44px}
 #qc-amount.qc-big,#qc-weight.qc-big{font-size:34px!important}
 @media (prefers-reduced-motion:reduce){.qf-row i,.qf-row i::after{transition:none}}
 </style>
+<style id="v24-css">
+/* ===== V24: pagos fijos, contenido y hábitos clave ===== */
+.day-detail-panel{max-height:88vh;max-height:88dvh;overflow-y:auto;overscroll-behavior:contain}
+.pz-link{font-family:inherit}
+.fh-lines{margin:0 0 14px}.fh-lines p{margin:0 0 4px;font-size:14px;line-height:1.45;color:var(--text-secondary)}.fh-lines b{color:var(--text)}
+.fh-stats.two{grid-template-columns:1fr 1fr;margin-top:12px}
+.fk{margin:14px 0 4px;padding:14px 16px 6px;border-radius:18px;background:var(--bg-elevated-2)}
+.fk p{margin:4px 0 0;font-size:14px;line-height:1.45;color:var(--text-secondary)}
+.fk-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.fk-h b{font-size:15.5px;font-weight:600}.fk-h span{font-size:14px;color:var(--text-secondary)}
+.fk-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border)}
+.fk-row i{flex:none;position:relative;width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 1.7px var(--text-tertiary)}
+.fk-row.ok i{background:var(--accent);box-shadow:none}
+.fk-row.ok i::after{content:"";position:absolute;left:5.5px;top:6px;width:9px;height:5px;border:solid #fff;border-width:0 0 2.3px 2.3px;transform:rotate(-45deg)}
+.fk-row span{flex:1;min-width:0}.fk-row b{display:block;font-size:15px;font-weight:500;overflow-wrap:anywhere}.fk-row small{font-size:13px;color:var(--text-secondary)}
+.fk-row em{font-style:normal;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+.fx-chk{display:flex;align-items:center;gap:10px;min-height:44px;font-size:14.5px;grid-column:1/-1}
+.fx-chk input{width:20px;height:20px;accent-color:var(--accent)}
+.qc-sheet .qf-row{min-height:52px;border-bottom:0;border-top:1px solid var(--border)}
+#qc-fix-note{margin:0 0 8px;font-size:13.5px;line-height:1.4;color:var(--text-secondary)}#qc-fix-note:empty{display:none}
+.qc-when{color:var(--text-secondary)}.qc-when.past{color:var(--warning)}
+#content-view h2{margin:0}
+.ct-big{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:10px 0 0}
+.ct-big b{font-family:var(--serif);font-size:44px;font-weight:500;letter-spacing:-.03em;line-height:1.1}
+.ct-big span{font-size:14.5px;color:var(--text-secondary)}
+.ct-week{display:grid;grid-template-columns:repeat(7,1fr);margin:14px 0 16px}
+.ct-week span{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;color:var(--text-secondary)}
+.ct-week i{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:15px;font-weight:700;color:#fff;box-shadow:inset 0 0 0 2px var(--border-strong)}
+.ct-week .work i{box-shadow:inset 0 0 0 3px var(--accent)}.ct-week .pub i{background:var(--accent);box-shadow:none}
+.ct-week [data-f] i{opacity:.5}.ct-week .now{color:var(--text);font-weight:700}
+.ct-tip{margin:12px 0 0;font-size:14px;line-height:1.45;color:var(--text-secondary)}
+.ct-goal{display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding-top:12px;border-top:1px solid var(--border);font-size:15px}
+.ct-idea{display:flex;align-items:center;gap:4px;border-bottom:1px solid var(--border)}
+.ct-idea .ck{width:44px;height:44px;margin-left:-12px;border:0;background:none;box-shadow:none;cursor:pointer}
+.ct-idea .ck::before{content:"";position:absolute;inset:12px;border-radius:50%;box-shadow:inset 0 0 0 1.7px var(--text-tertiary)}
+.ct-idea .t{flex:1;min-width:0;min-height:48px;padding:8px 0;border:0;background:none;color:var(--text);font:inherit;font-size:15.5px;line-height:1.35;text-align:left;cursor:pointer;overflow-wrap:anywhere}
+.fl-chip .star,.hb-name .star{flex:none;width:14px;height:14px;fill:currentColor;opacity:.9}
+.hb-name .star{display:inline-block;margin-left:7px;vertical-align:-1px;color:var(--accent-light)}
+#key-habits h3{margin:22px 0 2px;font-family:inherit;font-size:16px;font-weight:600;letter-spacing:0}
+#key-habits p{margin:0 0 4px;font-size:14px;line-height:1.45;color:var(--text-secondary)}
+</style>
 </head>
 <body>
 
@@ -3248,19 +3289,26 @@ label:has(> .cc-haptics){min-height:44px}
   </div>
   <div id="content-view" class="workspace-view" style="display:none;">
     <div class="card">
-      <div class="ct-head"><h2 style="margin:0;"><span class="dot"></span>Contenido</h2><span class="ct-today" id="c-today-chip" title="Trabajar en una pieza suma 50% de tu día de contenido; publicar suma 100%"></span></div>
+      <h2>Contenido</h2>
+      <div id="ct-main"></div>
+    </div>
+    <div class="card">
+      <h2 style="margin-bottom:12px">Ideas</h2>
       <div class="idea-capture">
-        <input type="text" id="quick-idea-input" placeholder="Nueva idea de TikTok… y Enter" autocomplete="off" enterkeyhint="done">
+        <input type="text" id="quick-idea-input" placeholder="Escribe una idea" autocomplete="off" enterkeyhint="done">
         <button class="btn btn-accent" id="quick-idea-btn" type="button">Agregar</button>
       </div>
+      <div id="ct-ideas"></div>
+    </div>
+    <details class="content-details"><summary>Producción paso a paso</summary><div class="details-body">
       <div class="ct-stats"><span><b id="c-ideas-count">0</b> ideas</span><span><b id="c-production-count">0</b> en producción</span><span><b id="c-published-count">0</b> publicados</span><span><b id="c-broll-count">0</b> B-roll</span></div>
       <div id="content-next-box"></div>
       <div class="content-pills" id="content-stage-filter"></div>
       <div id="content-list"></div>
-    </div>
-    <details class="content-details"><summary>Rendimiento</summary><div class="details-body" id="content-performance-body"></div></details>
-    <details class="content-details"><summary>B-roll reutilizable</summary><div class="details-body" id="content-broll-body"></div></details>
-    <details class="content-details"><summary>Calendario de publicaciones</summary><div class="details-body" id="content-calendar-body"></div></details>
+      <details class="content-details"><summary>Rendimiento</summary><div class="details-body" id="content-performance-body"></div></details>
+      <details class="content-details"><summary>B-roll reutilizable</summary><div class="details-body" id="content-broll-body"></div></details>
+      <details class="content-details"><summary>Calendario de publicaciones</summary><div class="details-body" id="content-calendar-body"></div></details>
+    </div></details>
   </div>
   <div id="gym-view" class="workspace-view" style="display:none;">
     <div id="gym-view-slot"></div>
@@ -3294,14 +3342,14 @@ label:has(> .cc-haptics){min-height:44px}
         <div id="fin-movs"></div>
       </div>
       <div class="fin-pane" data-fin-pane="presu" hidden>
-        <p class="fin-tip">Pon un tope y la app te avisa al llegar al 80% y te dice cuánto puedes gastar por día.</p>
+        <p class="fin-tip">El tope diario solo mira tu día a día: internet, luz, renta y demás pagos fijos van aparte y no te hacen quedar mal.</p>
         <div class="expense-budgets">
           <label class="expense-budget-field">
-            <span>Presupuesto diario</span>
+            <span>Tope diario, sin pagos fijos</span>
             <input type="number" id="expense-daily-budget" placeholder="$ opcional" min="0" step="1">
           </label>
           <label class="expense-budget-field">
-            <span>Presupuesto mensual</span>
+            <span>Presupuesto mensual, todo incluido</span>
             <input type="number" id="expense-monthly-budget" placeholder="$ opcional" min="0" step="1">
           </label>
         </div>
@@ -3312,7 +3360,7 @@ label:has(> .cc-haptics){min-height:44px}
         <div id="fin-upcoming"></div>
         <div id="fin-cards"></div>
         <div class="fc-title">Cobros y pagos fijos</div>
-        <p class="fin-tip">Renta, suscripciones, transporte o tu sueldo: se registran solos cada mes o cada semana. Elige un aviso para que te recuerde antes del cobro.</p>
+        <p class="fin-tip">Internet, luz, renta, suscripciones o tu sueldo: se registran solos cada mes o cada semana, y no cuentan en tu tope del día.</p>
         <div id="expense-recurring"></div>
       </div>
       <div class="fin-pane" data-fin-pane="ahorro" hidden>
@@ -3446,9 +3494,10 @@ label:has(> .cc-haptics){min-height:44px}
       </div>
       <button class="delete-btn" id="weights-modal-close" type="button">×</button>
     </div>
-    <p class="subtitle">Cada categoría es un bloque, sin importar cuántos checkboxes tenga. Ajusta cuánto pesa cada una (0 la excluye). Contenido: trabajar en una pieza suma 50% de su bloque y publicar suma 100%.</p>
+    <p class="subtitle">Mueve cuánto vale cada parte de tu día. En 0 no cuenta.</p>
     <div class="weights-total" id="weights-total"></div>
     <div id="weights-list"></div>
+    <div id="key-habits"></div>
     <button class="btn btn-accent" id="save-weights-btn" type="button" style="width:100%; margin-top:14px;">Guardar ponderación</button>
   </div>
 </div>
@@ -3548,6 +3597,9 @@ label:has(> .cc-haptics){min-height:44px}
     <div class="qc-chips" id="qc-freq"></div>
     <input class="qc-in" id="qc-note" type="text" placeholder="¿En qué? Ej. tacos" autocomplete="off" enterkeyhint="done" aria-label="En qué gastaste" style="margin-top:8px">
     <div class="qc-chips" id="qc-cats"></div>
+    <button type="button" class="qf-row" role="switch" id="qc-fix" aria-checked="false"><span><b>Pago fijo</b><small>No cuenta en tu tope del día</small></span><i aria-hidden="true"></i></button>
+    <button type="button" class="qf-row" role="switch" id="qc-monthly" aria-checked="false" hidden><span><b>Registrarlo solo cada mes</b><small>La app lo anota por ti</small></span><i aria-hidden="true"></i></button>
+    <p id="qc-fix-note"></p>
     <button class="btn btn-accent qc-save" type="button" data-qc-save="gasto">Guardar gasto</button>
     <button class="qc-voice" type="button" data-open-vz>Dictar varios gastos</button>
   </div>
@@ -4039,6 +4091,7 @@ label:has(> .cc-haptics){min-height:44px}
       if (!(Number(parsed.expenses.catBudgets[k]) > 0)) delete parsed.expenses.catBudgets[k];
       else parsed.expenses.catBudgets[k] = Number(parsed.expenses.catBudgets[k]);
     });
+    if (parsed.expenses.v24 !== 1) { if (!(parsed.expenses.dailyBudget > 0)) parsed.expenses.dailyBudget = 200; parsed.expenses.v24 = 1; }
     if (!Array.isArray(parsed.expenses.recurring)) parsed.expenses.recurring = [];
     parsed.expenses.recurring = parsed.expenses.recurring
       .filter((r) => r && Number(r.amount) > 0 && r.name)
@@ -4294,6 +4347,7 @@ label:has(> .cc-haptics){min-height:44px}
       if (!syIsObj(out.waterLog)) out.waterLog = {};
       if (!syIsObj(out.noSpend)) out.noSpend = {};
       if (!syIsObj(out.content.dayLog)) out.content.dayLog = {};
+      if (!syIsObj(out.content.pubLog)) out.content.pubLog = {};
       if (!Array.isArray(out.mealFavorites)) out.mealFavorites = [];
       if (!(out.settings.waterGoalMl > 0)) out.settings.waterGoalMl = 2000;
       out.history.sort((x, y) => (x.iso < y.iso ? 1 : x.iso > y.iso ? -1 : 0));
@@ -5894,26 +5948,11 @@ label:has(> .cc-haptics){min-height:44px}
   }
 
   function renderExpenseSummary() {
-    const total = activeExpenseTotal();
-    const daily = state.expenses.dailyBudget;
-    const monthly = state.expenses.monthlyBudget;
-    const label = activeISO() === todayISO() ? "Gastado hoy" : "Gastado ese día";
-    let html =
-      `<div class="expense-total-line"><span>${ 
-      label 
-      }</span><b>$${ 
-      total.toFixed(0) 
-      }${daily ? ` / $${  daily}` : "" 
-      }</b></div>`;
-    if (daily) {
-      const within = total <= daily;
-      html +=
-        `<div class="expense-status ${ 
-        within ? "expense-ok" : "expense-over" 
-        }">${ 
-        within ? "✅ Dentro del presupuesto" : "⚠️ Te pasaste del presupuesto" 
-        }</div>`;
-    }
+    const sp = finDaySplit(activeISO()), daily = finDayCap(), monthly = state.expenses.monthlyBudget;
+    let html = `<div class="expense-total-line"><span>Tu día a día</span><b>${fmtMoney(sp.day)}${daily ? ` / ${fmtMoney(daily)}` : ""}</b></div>`;
+    if (sp.fix) html += `<div class="expense-total-line"><span>Pagos fijos, van aparte</span><b>${fmtMoney(sp.fix)}</b></div>`;
+    if (daily && (sp.day || sp.fix)) html += `<div class="expense-status ${sp.day <= daily ? "expense-ok" : "expense-over"}">${sp.day <= daily ? "Dentro de tu tope" : `Te pasaste ${fmtMoney(sp.day - daily)} de tu tope`}</div>`;
+    if (monthly) html += `<div class="expense-total-line"><span>Total del mes</span><b>${fmtMoney(monthlyExpenseTotal())} / ${fmtMoney(monthly)}</b></div>`;
     document.getElementById("expense-summary").innerHTML = html;
   }
 
@@ -5935,7 +5974,7 @@ label:has(> .cc-haptics){min-height:44px}
       entries.forEach((entry) => {
         const row = el("div", "expense-row");
         const cat = el("span", "expense-cat-tag");
-        cat.textContent = entry.category;
+        cat.textContent = entry.category + (finIsFix(entry) ? " (fijo)" : "");
         const amount = el("span", "expense-amount");
         amount.textContent = `$${  Number(entry.amount).toFixed(0)}`;
         const note = el("span", "expense-note-text");
@@ -6052,6 +6091,7 @@ label:has(> .cc-haptics){min-height:44px}
   function addExpenseEntry(iso, data) {
     if (!state.expensesLog[iso]) state.expensesLog[iso] = [];
     const entry = { id: uid(), amount: data.amount, category: data.category, note: data.note || "" };
+    finTagNew(entry, iso, data);
     state.expensesLog[iso].push(entry);
     if (state.noSpend) delete state.noSpend[iso];
     const key = normText(entry.note);
@@ -6491,7 +6531,7 @@ label:has(> .cc-haptics){min-height:44px}
     const gymDay = isGymScheduledOn(iso);
     const cats = {
       habitos: state.habits.filter(scheduledOn).map((h) => {
-        return { done: isDoneOn(h, iso) };
+        return { done: isDoneOn(h, iso), w: h.key ? 2 : 1 };
       }),
       dieta: state.diet.filter(scheduledOn).map((d) => {
         return { done: dietDone(d, iso) };
@@ -6508,7 +6548,7 @@ label:has(> .cc-haptics){min-height:44px}
       }),
       notas: [{ done: !!(state.notesLog[iso] || "").trim() }],
       gastos: [{ done: (state.expensesLog[iso] || []).length > 0 || !!(state.noSpend || {})[iso] }],
-      contenido: [{ done: contentPublishedOn(iso), value: contentActiveOn(iso) ? 0.5 : 0 }],
+      contenido: ctDone(iso) ? [{ done: true }] : ctWeek(iso) >= ctGoal() ? [] : [{ done: false }],
       rutina: state.routines.some((r) => {
         return r.steps.length > 0;
       })
@@ -6528,11 +6568,12 @@ label:has(> .cc-haptics){min-height:44px}
   function contentActiveOn(iso) {
     if ((state.content.dayLog || {})[iso]) return true;
     return state.content.videos.some((v) => {
-      return v.createdAt === iso || v.publishDate === iso || !!(v.activityLog && v.activityLog[iso]);
+      return !!(v.activityLog && v.activityLog[iso]); // V24: anotar una idea no cuenta como trabajo
     });
   }
-  // Publishing today = 100% of the content block; any other content work today = 50%.
+  // V24: trabajar o publicar completa el bloque; al llegar a la meta semanal deja de contar.
   function contentPublishedOn(iso) {
+    if ((state.content.pubLog || {})[iso]) return true;
     return state.content.videos.some((v) => {
       return v.status === "published" && v.publishDate === iso;
     });
@@ -6545,10 +6586,9 @@ label:has(> .cc-haptics){min-height:44px}
 
   function categoryRate(items) {
     if (!items.length) return null;
-    const done = items.reduce((sum, i) => {
-      return sum + (i.done ? 1 : Math.min(1, Math.max(0, Number(i.value) || 0)));
-    }, 0);
-    return done / items.length;
+    let done = 0, all = 0;
+    items.forEach((i) => { const w = i.w || 1; all += w; done += w * (i.done ? 1 : Math.min(1, Math.max(0, Number(i.value) || 0))); });
+    return done / all;
   }
 
   function getAllCheckable(iso) {
@@ -6784,7 +6824,7 @@ label:has(> .cc-haptics){min-height:44px}
         : key === "contenido"
           ? `${CATEGORY_LABELS[key]} (${Math.round(rate * 100)}%)`
           : `${CATEGORY_LABELS[key]} (${done}/${items.length})`;
-      if (key === "contenido") label.title = "Trabajar en contenido suma 50%; publicar suma 100%.";
+      if (key === "contenido") label.title = "Trabajar o publicar completa el bloque.";
       const range = el("input");
       range.type = "range";
       range.min = "0";
@@ -6801,6 +6841,7 @@ label:has(> .cc-haptics){min-height:44px}
       rows.push({ range, valueLabel, applies, rate });
     });
     refreshShares();
+    keyModal();
   }
 
   function openWeightsModal() {
@@ -7424,6 +7465,7 @@ label:has(> .cc-haptics){min-height:44px}
       chip.textContent = pub ? "Hoy: publicado · suma 100%" : work ? "Hoy: avanzaste · suma 50%" : "Hoy: sin avance · 0%";
       chip.classList.toggle("on", work || pub);
     }
+    ctRender();
     renderContentNext();
     renderContentFilter();
     renderContentList();
@@ -8200,7 +8242,7 @@ label:has(> .cc-haptics){min-height:44px}
       case "content_published":
         return state.content.videos.filter((v) => {
           return v.status === "published" && inWindow(v.publishDate || "");
-        }).length;
+        }).length + Object.keys(state.content.pubLog || {}).filter(inWindow).length;
       case "content_created":
         return state.content.videos.filter((v) => {
           return inWindow(v.createdAt || "9999-99-99");
@@ -8272,10 +8314,7 @@ label:has(> .cc-haptics){min-height:44px}
         let streak = 0,
           cur = now;
         while (cur >= goalStart) {
-          const total = (state.expensesLog[cur] || []).reduce((s, e) => {
-            return s + (Number(e.amount) || 0);
-          }, 0);
-          if (total > limit) break;
+          if (finDaySplit(cur).day > limit) break; // los pagos fijos no rompen la racha
           streak++;
           cur = shiftISO(cur, -1);
         }
@@ -8337,7 +8376,7 @@ label:has(> .cc-haptics){min-height:44px}
     let sub = meta.name;
     if (o.source === "habit_streak") sub = `Racha de «${h ? h.name : "hábito eliminado"}»`;
     else if (o.source === "habit_completions") sub = h ? `Veces que cumples «${h.name}»` : "Veces que cumples cualquier hábito";
-    else if (o.source === "expense_streak") sub = `Sin gastar más de ${fmtMoney(o.dailyLimit)} al día`;
+    else if (o.source === "expense_streak") sub = `Sin gastar más de ${fmtMoney(o.dailyLimit)} al día, sin contar pagos fijos`;
     else if (o.source === "diet_streak") sub = "Sin saltarte la dieta";
     const deadline = o.deadline ? goalDeadlineBadge(o) || `Límite: ${o.deadline}` : "";
 
@@ -9231,7 +9270,7 @@ label:has(> .cc-haptics){min-height:44px}
     card.classList.toggle("off", !scheduled);
     const face = card.querySelector(".hb-face");
     face.querySelector(".hb-ico").innerHTML = v7Icon(habitIconName(h));
-    face.querySelector(".hb-name").textContent = h.name || "Sin nombre";
+    face.querySelector(".hb-name").innerHTML = escapeHtml(h.name || "Sin nombre") + (h.key ? STAR : "");
     const sub = face.querySelector(".hb-sub");
     const g = typeof activeGoalForHabit === "function" ? activeGoalForHabit(h.id) : null;
     let subHtml = `<span class="t">${escapeHtml(scheduled ? h.goal || habitScheduleText(h) : "No toca hoy")}</span>`;
@@ -9550,7 +9589,7 @@ label:has(> .cc-haptics){min-height:44px}
       '<div class="cc-sh-head"><h3 id="cc-sh-title">Hábito</h3><button type="button" class="cc-x" id="cc-sh-x" aria-label="Cerrar">×</button></div>' +
       '<span class="cc-lbl" style="margin-top:0">Nombre</span><input class="cc-in" id="cc-h-name" type="text" placeholder="Ej. Leer 20 min" autocomplete="off" enterkeyhint="done">' +
       '<span class="cc-lbl">Meta o detalle (opcional)</span><input class="cc-in" id="cc-h-goal" type="text" placeholder="Ej. 2 litros · 10,000 pasos" autocomplete="off" enterkeyhint="done">' +
-      '<span class="cc-lbl">Ícono</span><div class="cc-icons" id="cc-h-icons"></div>' +
+      '<button type="button" class="qf-row" role="switch" id="cc-h-key" aria-checked="false" style="margin-top:12px"><span><b>Hábito clave</b><small>Vale el doble que los demás</small></span><i aria-hidden="true"></i></button><span class="cc-lbl">Ícono</span><div class="cc-icons" id="cc-h-icons"></div>' +
       '<span class="cc-lbl">Días que toca</span><div class="cc-days" id="cc-h-days"></div>' +
       '<div class="cc-presets" id="cc-h-presets"></div>' +
       '<span class="cc-lbl">Tu avance</span><div class="cc-stats" id="cc-h-stats"></div>' +
@@ -9578,6 +9617,7 @@ label:has(> .cc-haptics){min-height:44px}
       sheetRepaint(false);
     });
     goalIn.addEventListener("keydown", (e) => { if (e.key === "Enter") goalIn.blur(); });
+    document.getElementById("cc-h-key").addEventListener("click", () => { if (sheetState.habit && keyToggle(sheetState.habit)) sheetRepaint(true); });
     // íconos
     const icons = document.getElementById("cc-h-icons");
     icons.innerHTML =
@@ -9656,6 +9696,7 @@ label:has(> .cc-haptics){min-height:44px}
       const cur = h.icon && V7_ICONS[h.icon] ? h.icon : "";
       b.classList.toggle("sel", b.dataset.icon === cur);
     });
+    document.getElementById("cc-h-key").setAttribute("aria-checked", String(!!h.key));
     const days = sanitizeDays(h.days);
     document.querySelectorAll("#cc-h-days .cc-day").forEach((b) => b.classList.toggle("sel", days.indexOf(Number(b.dataset.d)) !== -1));
     document.querySelectorAll("#cc-h-presets .cc-chipb").forEach((b) => b.classList.toggle("sel", sameDays(SCHEDULE_PRESETS[Number(b.dataset.p)].days, days)));
@@ -10215,9 +10256,10 @@ label:has(> .cc-haptics){min-height:44px}
     }
     function qcFreq(){ return (state.expenses.favorites || []).concat(expenseSuggestions()).slice(0, 4); }
     function setupExpense(){
-      catTouched = false;
-      var past = activeISO() !== todayISO();
-      $("qc-when").textContent = past ? "Se guarda en " + formatDateLabel(activeISO()) : "";
+      catTouched = false; fixSet = null; monthly = false;
+      var past = activeISO() !== todayISO(), cap = finDayCap(), left = cap - finDaySplit(activeISO()).day;
+      $("qc-when").textContent = past ? "Se guarda en " + formatDateLabel(activeISO()) : cap ? (left >= 0 ? "Te quedan " + fmtMoney(left) + " de " + fmtMoney(cap) + " para hoy" : "Hoy vas " + fmtMoney(-left) + " arriba de tu tope") : "";
+      $("qc-when").classList.toggle("past", past);
       $("qc-freq").innerHTML = qcFreq().map(function(f, i){ return '<button type="button" class="qc-chip" data-qc-freq="' + i + '">' + escapeHtml(f.label) + " " + fmtMoney(f.amount) + "</button>"; }).join("");
       var cats = expenseCategories();
       var saved = lsGet("qc_expense_cat");
@@ -10227,6 +10269,7 @@ label:has(> .cc-haptics){min-height:44px}
       renderExpenseCats();
       $("qc-amount").value = "";
       $("qc-note").value = "";
+      paintFix();
       $("qc-amount").focus();
     }
     function saveExpense(){
@@ -10234,13 +10277,14 @@ label:has(> .cc-haptics){min-height:44px}
       var amount = round(num(amountInput.value), 2);
       if (!(amount > 0)){ flash(amountInput); amountInput.focus(); return; }
       var iso = activeISO();
-      var entry = addExpenseEntry(iso, { amount: amount, category: expenseCat, note: $("qc-note").value.trim() });
+      var entry = addExpenseEntry(iso, { amount: amount, category: expenseCat, note: $("qc-note").value.trim(), fix: paintFix(), monthly: monthly });
       lsSet("qc_expense_cat", expenseCat);
       refreshApp();
       buzz();
       closeSheet();
       toast("💸 $" + amount + " · " + entry.category + (entry.note ? " · " + entry.note : ""), function(){
         state.expensesLog[iso] = (state.expensesLog[iso] || []).filter(function(x){ return x.id !== entry.id; });
+        if (monthly) state.expenses.recurring = state.expenses.recurring.filter(function(r){ return r.id !== entry.rid; });
       });
     }
 
@@ -10370,7 +10414,20 @@ label:has(> .cc-haptics){min-height:44px}
 
     // ---- Eventos ----
     fab.addEventListener("click", openPlus);
-    var catTouched = false;
+    var catTouched = false, fixSet = null, monthly = false;
+    function paintFix(){
+      var note = $("qc-note").value.trim(), amt = num($("qc-amount").value), r = finRuleFor(note, amt), iso = activeISO();
+      var paid = r && finRulePaid(r.id, iso.slice(0, 7)), on2 = fixSet === null ? finFixGuess({ category: expenseCat, note: note }) || !!r : fixSet;
+      $("qc-fix").setAttribute("aria-checked", String(on2));
+      $("qc-monthly").hidden = !on2 || !!r;
+      $("qc-monthly").setAttribute("aria-checked", String(monthly));
+      $("qc-fix-note").textContent = !on2 || !r ? "" : paid ? r.name + " ya se registró este mes, el día " + Number(paid.iso.slice(8)) + "." : r.name + " ya está en tus pagos fijos. No se contará dos veces.";
+      return on2;
+    }
+    $("qc-fix").addEventListener("click", function(){ fixSet = !paintFix(); buzz(); paintFix(); });
+    $("qc-monthly").addEventListener("click", function(){ monthly = !monthly; buzz(); paintFix(); });
+    $("qc-amount").addEventListener("input", paintFix);
+    $("qc-note").addEventListener("input", function(){ setTimeout(paintFix, 0); });
     $("qc-note").addEventListener("input", function(){
       if (catTouched) return;
       var g = this.value.trim() ? guessExpenseCategory(this.value) : "", cats = expenseCategories();
@@ -10391,7 +10448,7 @@ label:has(> .cc-haptics){min-height:44px}
       if (water) return addWater(Number(water));
 
       var cat = t.getAttribute("data-qc-cat");
-      if (cat !== null){ expenseCat = cat; catTouched = true; renderExpenseCats(); return; }
+      if (cat !== null){ expenseCat = cat; catTouched = true; renderExpenseCats(); paintFix(); return; }
       var fq = t.getAttribute("data-qc-freq");
       if (fq !== null){ var f0 = qcFreq()[Number(fq)]; if (f0){ $("qc-amount").value = String(f0.amount); $("qc-note").value = f0.label; expenseCat = f0.category; saveExpense(); } return; }
 
@@ -10655,7 +10712,7 @@ label:has(> .cc-haptics){min-height:44px}
     renderFinanceMonth();
   });
   function finAfterAdd(entry, iso, data) {
-    if (data && data.silent) return;
+    if ((data && data.silent) || finIsFix(entry)) return; // un pago fijo no dispara avisos
     const y = Number(iso.slice(0, 4)),
       mo = Number(iso.slice(5, 7)) - 1;
     const d = finMonthData(y, mo, null);
@@ -10671,6 +10728,8 @@ label:has(> .cc-haptics){min-height:44px}
     };
     check(cat, d.byCat[cat] || 0, (state.expenses.catBudgets || {})[cat]);
     check("Total del mes", d.total, state.expenses.monthlyBudget);
+    const cap = finDayCap(), dd = finDaySplit(iso).day;
+    if (cap && iso === todayISO() && dd > cap && dd - entry.amount <= cap) msgs.unshift(`Hoy llevas ${fmtMoney(dd)} de tu tope de ${fmtMoney(cap)}`);
     if (msgs.length) {
       Haptics.buzz("warn");
       setTimeout(() => {
@@ -10724,7 +10783,7 @@ label:has(> .cc-haptics){min-height:44px}
             }
           } else {
             if (!state.expensesLog[d]) state.expensesLog[d] = [];
-            if (!state.expensesLog[d].some((e) => e.rid === r.id)) {
+            if (!state.expensesLog[d].some((e) => e.rid === r.id) && !(r.freq !== "weekly" && finRulePaid(r.id, d.slice(0, 7)))) {
               state.expensesLog[d].push({ id: uid(), amount: r.amount, category: r.category, note: r.name, rid: r.id, auto: true });
               created++;
             }
@@ -11587,7 +11646,7 @@ label:has(> .cc-haptics){min-height:44px}
     const out = [];
     Object.keys(state.expensesLog || {}).forEach((iso) => {
       if (iso.slice(0, 7) !== prefix) return;
-      (state.expensesLog[iso] || []).forEach((e) => out.push({ kind: "e", iso, id: e.id, amount: Number(e.amount) || 0, cat: e.category || "Otros", note: e.note || "", auto: !!e.auto }));
+      (state.expensesLog[iso] || []).forEach((e) => out.push({ kind: "e", iso, id: e.id, amount: Number(e.amount) || 0, cat: e.category || "Otros", note: e.note || "", auto: !!e.auto, fix: finIsFix(e) }));
     });
     const log = ensureFinance().incomeLog;
     Object.keys(log).forEach((iso) => {
@@ -11646,33 +11705,12 @@ label:has(> .cc-haptics){min-height:44px}
     const c = finMonthCtx();
     const exp = finMonthData(c.y, c.m, null).total;
     const inc = finIncomeMonth(c.y, c.m).total;
-    const bal = inc - exp;
-    const monthly = Number(state.expenses.monthlyBudget) || 0;
-    const mst = finBudgetState(exp, monthly);
-    let label, big, sub, bar = "", neg = false;
-    if (monthly > 0) {
-      const left = monthly - exp;
-      neg = left < 0;
-      label = left >= 0 ? "Te quedan este mes" : "Te pasaste este mes";
-      big = fmtMoney(Math.abs(left));
-      sub = left >= 0 ? `de ${fmtMoney(monthly)}${c.isCurrent && c.daysLeft ? ` · ${fmtMoney(left / c.daysLeft)} por día` : ""}` : `sobre tu presupuesto de ${fmtMoney(monthly)}`;
-      bar = `<div class="fin-bar ${mst.cls}"><span style="width:${Math.min(100, mst.pct)}%"></span></div>`;
-    } else {
-      label = c.isCurrent ? "Gastado este mes" : "Gastado en el mes";
-      big = fmtMoney(exp);
-      sub = inc > 0 ? (bal >= 0 ? `Te quedó ${fmtMoney(bal)} de tus ingresos` : `Gastaste ${fmtMoney(-bal)} más de lo que ingresó`) : "Pon un presupuesto mensual en Topes para ver cuánto te queda";
-    }
-    const pd = new Date(c.y, c.m - 1, 1);
-    const prev = finMonthData(pd.getFullYear(), pd.getMonth(), c.isCurrent ? c.now.getDate() : null);
-    const cmp = prev.total > 0 || exp > 0 ? `<div class="fh-cmp">${finDeltaChip(exp, prev.total)} <span>vs ${escapeHtml(finMonthName(pd, false).toLowerCase())}${c.isCurrent ? " a esta fecha" : ""}</span></div>` : "";
     const al = finAlertList();
     const alHtml = al.length ? `<button type="button" class="fh-alert ${al.some((x) => x.cls === "over") ? "over" : ""}" data-fin-go="presu"><span>${al.some((x) => x.cls === "over") ? "🚨" : "⚠️"}</span><b>${al.length === 1 ? `${escapeHtml(al[0].name)} ${al[0].cls === "over" ? "pasó su tope" : "cerca del tope"}` : `${al.length} topes cerca o pasados`}</b><i>›</i></button>` : "";
     const dues = typeof finDueSoon === "function" ? finDueSoon().slice(0, 2) : [];
     const dueHtml = dues.map((d) => `<button type="button" class="fh-alert" data-fin-go="fijos"><span>${d.ico}</span><b>${escapeHtml(d.text)}</b><i>›</i></button>`).join("");
-    box.innerHTML =
-      `<div class="fh-card"><div class="fh-label">${label}</div><div class="fh-big${neg ? " neg" : ""}">${big}</div><div class="fh-sub">${sub}</div>${bar}${cmp}` +
-      `<div class="fh-stats"><div><small>Ingresos</small><b class="pos">${fmtMoney(inc)}</b></div><div><small>Gastos</small><b>${fmtMoney(exp)}</b></div><div><small>Balance</small><b class="${bal < 0 ? "neg" : "pos"}">${bal < 0 ? "−" : ""}${fmtMoney(Math.abs(bal))}</b></div></div></div>` +
-      `<div class="fh-actions"><button type="button" class="fh-pill primary" data-fin-quick="expense">＋ Gasto</button><button type="button" class="fh-pill" data-fin-quick="income">＋ Ingreso</button></div>${dueHtml}${alHtml}`;
+    box.innerHTML = finHeroHTML(c, inc, exp) +
+      `<div class="fh-actions"><button type="button" class="fh-pill primary" data-fin-quick="expense">＋ Gasto</button><button type="button" class="fh-pill" data-fin-quick="income">＋ Ingreso</button></div>${dueHtml}${alHtml}${finFixedHTML(c.y, c.m)}`;
   }
   function renderFinCats() {
     const box = document.getElementById("fin-cats");
@@ -11735,7 +11773,7 @@ label:has(> .cc-haptics){min-height:44px}
     const box = document.getElementById("fin-top");
     if (!box) return;
     const { y, m } = finTarget();
-    const ents = finEntries(y, m).filter((e) => e.kind === "e");
+    const ents = finEntries(y, m).filter((e) => e.kind === "e" && !e.fix); // tus patrones, sin pagos fijos
     if (!ents.length) {
       box.innerHTML = "";
       return;
@@ -11753,7 +11791,7 @@ label:has(> .cc-haptics){min-height:44px}
     const best = avgs.indexOf(Math.max.apply(null, avgs));
     const order = [1, 2, 3, 4, 5, 6, 0];
     box.innerHTML =
-      `<div class="ft-title">Mayores gastos del mes</div><div class="fx-top">${top.map((e) => `<div class="fx-row"><span>${escapeHtml(e.cat)}${e.note ? ` · ${escapeHtml(e.note)}` : ""}${e.auto ? " ↻" : ""}<small>${formatDateLabel(e.iso)}</small></span><b>${fmtMoney(e.amount)}</b></div>`).join("")}</div>` +
+      `<div class="ft-title">Mayores gastos del día a día</div><div class="fx-top">${top.map((e) => `<div class="fx-row"><span>${escapeHtml(e.cat)}${e.note ? ` · ${escapeHtml(e.note)}` : ""}${e.auto ? " ↻" : ""}<small>${formatDateLabel(e.iso)}</small></span><b>${fmtMoney(e.amount)}</b></div>`).join("")}</div>` +
       `<div class="ft-title">Gasto promedio por día de la semana</div><div class="fx-wd">${order.map((d) => `<div class="fx-wd-c${d === best ? " hi" : ""}"><b>${avgs[d] ? fmtMoney(avgs[d]) : "—"}</b><div class="fx-wd-bar"><i style="height:${Math.round((avgs[d] / maxAvg) * 100)}%"></i></div><small>${DAY_SHORT[d]}</small></div>`).join("")}</div>` +
       `<div class="fb-msg">Los <b>${DAY_NAMES[best]}</b> es cuando más gastas (${fmtMoney(avgs[best])} en promedio).</div>`;
   }
@@ -11773,7 +11811,7 @@ label:has(> .cc-haptics){min-height:44px}
     }
     const inc = finAddKind === "income";
     box.hidden = false;
-    box.innerHTML = `<div class="fm-form"><div class="fm-form-t">${inc ? "Nuevo ingreso" : "Nuevo gasto"}</div><input type="number" id="fm-amount" inputmode="decimal" min="0" step="any" placeholder="Monto"><select id="fm-cat" class="expense-category-select">${finCatOptions(inc ? "Sueldo" : state.expenses.lastCategory || "Comida", finAddKind)}</select><input type="text" id="fm-note" placeholder="Nota (opcional)"><input type="date" id="fm-date" value="${todayISO()}"><div class="fm-btns"><button type="button" class="btn btn-ghost" data-fm="add-cancel">Cancelar</button><button type="button" class="btn btn-accent" data-fm="add-save">Guardar</button></div></div>`;
+    box.innerHTML = `<div class="fm-form"><div class="fm-form-t">${inc ? "Nuevo ingreso" : "Nuevo gasto"}</div><input type="number" id="fm-amount" inputmode="decimal" min="0" step="any" placeholder="Monto"><select id="fm-cat" class="expense-category-select">${finCatOptions(inc ? "Sueldo" : state.expenses.lastCategory || "Comida", finAddKind)}</select><input type="text" id="fm-note" placeholder="Nota (opcional)"><input type="date" id="fm-date" value="${todayISO()}">${inc ? "" : '<label class="fx-chk"><input type="checkbox" id="fm-fix"> Pago fijo, no cuenta en mi tope del día</label>'}<div class="fm-btns"><button type="button" class="btn btn-ghost" data-fm="add-cancel">Cancelar</button><button type="button" class="btn btn-accent" data-fm="add-save">Guardar</button></div></div>`;
     setTimeout(() => { const a = document.getElementById("fm-amount"); if (a) a.focus(); }, 30);
   }
   function renderFinFilters() {
@@ -11807,9 +11845,9 @@ label:has(> .cc-haptics){min-height:44px}
       }
       const key = `${e.kind}:${e.id}`;
       if (finEditKey === key) {
-        html += `<div class="fm-row editing" data-key="${key}"><div class="fm-form"><input type="number" class="fe-amount" inputmode="decimal" min="0" step="any" value="${e.amount}"><select class="fe-cat expense-category-select">${finCatOptions(e.cat, e.kind === "i" ? "income" : "expense")}</select><input type="text" class="fe-note" placeholder="Nota" value="${escapeHtml(e.note)}"><input type="date" class="fe-date" value="${e.iso}"><div class="fm-btns"><button type="button" class="btn btn-ghost fm-del" data-fm="del">Eliminar</button><button type="button" class="btn btn-ghost" data-fm="edit-cancel">Cancelar</button><button type="button" class="btn btn-accent" data-fm="edit-save">Guardar</button></div></div></div>`;
+        html += `<div class="fm-row editing" data-key="${key}"><div class="fm-form"><input type="number" class="fe-amount" inputmode="decimal" min="0" step="any" value="${e.amount}"><select class="fe-cat expense-category-select">${finCatOptions(e.cat, e.kind === "i" ? "income" : "expense")}</select><input type="text" class="fe-note" placeholder="Nota" value="${escapeHtml(e.note)}"><input type="date" class="fe-date" value="${e.iso}">${e.kind === "e" ? `<label class="fx-chk"><input type="checkbox" class="fe-fix"${e.fix ? " checked" : ""}> Pago fijo, no cuenta en mi tope del día</label>` : ""}<div class="fm-btns"><button type="button" class="btn btn-ghost fm-del" data-fm="del">Eliminar</button><button type="button" class="btn btn-ghost" data-fm="edit-cancel">Cancelar</button><button type="button" class="btn btn-accent" data-fm="edit-save">Guardar</button></div></div></div>`;
       } else {
-        html += `<button type="button" class="fm-row" data-key="${key}"><span class="fm-main"><b>${escapeHtml(e.cat)}${e.auto ? ' <em>↻ fijo</em>' : ""}</b>${e.note ? `<small>${escapeHtml(e.note)}</small>` : ""}</span><span class="fm-amt ${e.kind === "i" ? "pos" : ""}">${e.kind === "i" ? "+" : ""}${fmtMoney(e.amount)}</span></button>`;
+        html += `<button type="button" class="fm-row" data-key="${key}"><span class="fm-main"><b>${escapeHtml(e.cat)}${e.fix || e.auto ? " <em>fijo</em>" : ""}</b>${e.note ? `<small>${escapeHtml(e.note)}</small>` : ""}</span><span class="fm-amt ${e.kind === "i" ? "pos" : ""}">${e.kind === "i" ? "+" : ""}${fmtMoney(e.amount)}</span></button>`;
       }
     });
     box.innerHTML = html;
@@ -11869,6 +11907,7 @@ label:has(> .cc-haptics){min-height:44px}
     const cat = row.querySelector(".fe-cat").value;
     const note = row.querySelector(".fe-note").value.trim();
     if (f.kind === "e") {
+      f.e.fix = row.querySelector(".fe-fix").checked;
       f.e.amount = amount;
       f.e.category = cat;
       f.e.note = note;
@@ -11903,7 +11942,7 @@ label:has(> .cc-haptics){min-height:44px}
       const log = ensureFinance().incomeLog;
       (log[iso] = log[iso] || []).push({ id: uid(), amount, source: cat, note });
     } else {
-      addExpenseEntry(iso, { amount, category: cat, note });
+      addExpenseEntry(iso, { amount, category: cat, note, fix: document.getElementById("fm-fix").checked });
     }
     const wasIncome = finAddKind === "income";
     finAddKind = null;
@@ -11991,7 +12030,7 @@ label:has(> .cc-haptics){min-height:44px}
     if (rules.length) html += `<div class="rec-total"><div><small>Gastos fijos</small><b>${fmtMoney(out)}</b><em>al mes</em></div><div><small>Ingresos fijos</small><b class="pos">${fmtMoney(inn)}</b><em>al mes</em></div><div><small>Libre fijo</small><b class="${inn - out < 0 ? "neg" : ""}">${inn - out < 0 ? "−" : ""}${fmtMoney(Math.abs(inn - out))}</b><em>al mes</em></div></div>`;
     else html += '<div class="empty-hint">Aún no tienes movimientos fijos. Agrega la renta, tus suscripciones, el transporte o tu sueldo y se registrarán solos.</div>';
     rules.forEach((r) => {
-      const nx = recurringNext(r, today);
+      const nx = finNextDue(r, shiftISO(today, 1));
       const inc = r.kind === "income";
       html += `<div class="rec-row${r.active ? "" : " off"}" data-rid="${r.id}"><div class="rec-main"><div class="rec-name">${inc ? "⬆" : "↻"} ${escapeHtml(r.name)}</div><div class="rec-sub">${inc ? "+" : ""}${fmtMoney(r.amount)} · ${escapeHtml(r.category)} · ${recurringLabel(r)}${r.active && nx ? ` · próximo ${formatDateLabel(nx)}` : ""}${r.remind ? ` · 🔔 ${r.remind === 7 ? "1 semana" : `${r.remind} ${r.remind === 1 ? "día" : "días"}`} antes` : ""}</div></div><button type="button" class="rec-toggle" data-rec="toggle" aria-pressed="${r.active}">${r.active ? "Activo" : "Pausado"}</button><button type="button" class="delete-btn" data-rec="del" title="Eliminar">×</button></div>`;
     });
@@ -12652,7 +12691,7 @@ label:has(> .cc-haptics){min-height:44px}
     (state.expenses.recurring || []).forEach((r) => {
       const n = Number(r.remind) || 0;
       if (!r.active || n <= 0) return;
-      let nx = recurringIsDue(r, today) ? today : recurringNext(r, today);
+      let nx = finNextDue(r, today);
       if (!nx) return;
       const d = finDaysUntil(nx, today);
       if (d > n) return;
@@ -12674,7 +12713,7 @@ label:has(> .cc-haptics){min-height:44px}
     });
     (state.expenses.recurring || []).forEach((r) => {
       if (!r.active) return;
-      const nx = recurringIsDue(r, today) ? today : recurringNext(r, today);
+      const nx = finNextDue(r, today);
       if (!nx || finDaysUntil(nx, today) > 14) return;
       ev.push({ iso: nx, ico: r.kind === "income" ? "⬆" : "↻", name: r.name, amt: `${r.kind === "income" ? "+" : ""}${fmtMoney(r.amount)}`, cls: "" });
     });
@@ -13453,7 +13492,7 @@ label:has(> .cc-haptics){min-height:44px}
   function anThr() { return Number(state.settings.streakThreshold) || 80; }
   function anTouched(iso) {
     return state.habits.some((h) => isDoneOn(h, iso)) || state.diet.some((d) => dietDone(d, iso) || isDoneOn(d, iso)) ||
-      !!gymDone(iso) || !!(state.notesLog[iso] || "").trim() || (state.expensesLog[iso] || []).some((e) => !e.auto) || !!(state.noSpend || {})[iso] || !!(state.content.dayLog || {})[iso] ||
+      !!gymDone(iso) || !!(state.notesLog[iso] || "").trim() || (state.expensesLog[iso] || []).some((e) => !e.auto) || !!(state.noSpend || {})[iso] || !!(state.content.dayLog || {})[iso] || !!(state.content.pubLog || {})[iso] ||
       (state.routineCompletionLog || []).some((r) => r.iso === iso);
   }
   function anDay(iso) {
@@ -13554,11 +13593,11 @@ label:has(> .cc-haptics){min-height:44px}
     state.habits.filter(on).forEach((h) => (isDoneOn(h, d.iso) ? yes : no).push(h.name));
     state.diet.filter(on).forEach((x) => (dietDone(x, d.iso) ? yes : no).push(x.name));
     if (gymDone(d.iso)) yes.push("Gym"); else if (isGymScheduledOn(d.iso)) no.push("Gym");
-    const note = (state.notesLog[d.iso] || "").trim(), spent = (state.expensesLog[d.iso] || []).reduce((s, e) => s + (Number(e.amount) || 0), 0);
+    const note = (state.notesLog[d.iso] || "").trim(), sp = finDaySplit(d.iso);
     const lab = dateFromISO(d.iso).toLocaleDateString("es-MX", { weekday: "long", day: "numeric", month: "long" });
     return '<div class="an-day"><div class="top"><b>' + lab.charAt(0).toUpperCase() + lab.slice(1) + "</b><span>" + (d.p === null ? "Sin registro" : d.p + "%" + (d.live ? " hasta ahora" : "")) + "</span></div>" +
       (d.p === null ? "" : (yes.length ? "<p><span>Hiciste</span> " + escapeHtml(yes.join(", ")) + "</p>" : "") + (no.length ? "<p><span>" + (d.live ? "Te falta" : "Faltó") + "</span> " + escapeHtml(no.join(", ")) + "</p>" : "")) +
-      (spent ? "<p><span>Gastaste</span> " + fmtMoney(spent) + "</p>" : "") + (note ? '<p class="note">' + escapeHtml(note.length > 180 ? note.slice(0, 180) + "…" : note) + "</p>" : "") +
+      (sp.day || sp.fix ? "<p><span>Gastaste</span> " + fmtMoney(sp.day) + (sp.fix ? ", más " + fmtMoney(sp.fix) + " de pagos fijos" : "") + "</p>" : "") + (note ? '<p class="note">' + escapeHtml(note.length > 180 ? note.slice(0, 180) + "…" : note) + "</p>" : "") +
       '<button type="button" class="pz-link" data-an-open="' + d.iso + '">' + (d.live ? "Ir a hoy" : "Abrir o corregir este día") + "</button></div>";
   }
   // ---- por área ----
@@ -13619,8 +13658,8 @@ label:has(> .cc-haptics){min-height:44px}
       const du = nt.map((i) => slDur(lg[i])).filter((x) => x), av = du.length ? Math.round(du.reduce((a, b) => a + b, 0) / du.length) : 0;
       rows.push(["sleep", "Sueño", nt.filter((i) => slOnTime(lg[i])).length + " de " + anPl(nt.length, "noche", "noches") + " a tiempo", av ? Math.floor(av / 60) + " h " + (av % 60 ? (av % 60) + " min" : "") + " en promedio" : ""]);
     }
-    const sp = (l) => l.reduce((s, i) => s + (state.expensesLog[i] || []).reduce((a, e) => a + (Number(e.amount) || 0), 0), 0), s1 = sp(past), s0 = sp(prev);
-    if (s1 || s0) rows.push(["finance", "Gastos", fmtMoney(s1), s0 ? "antes " + fmtMoney(s0) : fmtMoney(s1 / Math.max(1, past.length)) + " por día"]);
+    const sp = (l, k) => l.reduce((s, i) => s + finDaySplit(i)[k], 0), s1 = sp(past, "day"), s0 = sp(prev, "day"), fx = sp(past, "fix");
+    if (s1 || s0 || fx) rows.push(["finance", "Gastos", fmtMoney(s1), (s0 ? "antes " + fmtMoney(s0) : fmtMoney(s1 / Math.max(1, past.length)) + " por día") + (fx ? ", más " + fmtMoney(fx) + " fijos" : "")]);
     const m = typeof bodyMeasure === "function" ? bodyMeasure() : null;
     if (m && Array.isArray(m.log)) {
       const at = (iso) => m.log.filter((e) => e.iso && e.iso <= iso && Number(e.value) > 0).sort((a, b) => (a.iso < b.iso ? 1 : -1))[0];
@@ -13761,13 +13800,16 @@ label:has(> .cc-haptics){min-height:44px}
       const wh = state.habits.find((h) => /agua/i.test(h.name || "") && onOn(h, iso));
       return wh ? { k: "habit", iso, x: wh } : { k: "water", iso, ml: 250 };
     }
+    const idn = s.match(/^(?:tengo\s+)?(?:una\s+)?idea\s+(?:de\s+(?:contenido|video|tiktok|reel)\s*:?\s*|para\s+(?:un\s+)?(?:contenido|video|tiktok|reel)\s*:?\s*|:?\s*)(.{3,})$/i);
+    if (idn) return { k: "idea", iso, text: onCap(idn[1]) };
+    if (!money && (/\bpublique\b/.test(n) || /\b(subi|postee)\b.*\b(videos?|tiktoks?|reels?|shorts?|contenido|post|clip|historias?)\b/.test(n))) return { k: "pub", iso };
     const bare = n.replace(/\d+(?:[.,]\d+)?\s*(?:min|minutos?|mins|hrs?|horas?|h|km|kms|kilometros?|pags?|paginas?|pasos|veces|reps?|l|litros?|ml|kg|series|capitulos?)\b/g, " ");
     const hs = state.habits.filter((h) => onOn(h, iso));
     const hb = onBest(hs, (h) => h.name, s, 0.34);
     if (hb && !money && num && normText(hb.name).split(/\D+/).indexOf(String(num)) !== -1) return { k: "habit", iso, x: hb };
     if (money || /\d/.test(bare)) {
       const e = vzParse(s, base)[0];
-      if (e) return { k: "expense", iso: e.iso, amount: e.amount, note: e.note, category: e.category };
+      if (e) return { k: "expense", iso: e.iso, amount: e.amount, note: e.note, category: e.category, fix: finFixGuess(e) || !!finRuleFor(e.note, e.amount) };
     }
     if (/^(todos?|ya)( mis| los)? habitos|^todo$/.test(n)) return { k: "habits", iso };
     const words = n.replace(/^(?:ya|hoy|ayer|me)\s+/, "").split(/\s+/);
@@ -13784,13 +13826,13 @@ label:has(> .cc-haptics){min-height:44px}
     if (t) return { k: "tododone", iso, x: t };
     const rs = (state.routines || []).filter((r) => r.steps.length);
     if (/\brutina\b/.test(n) && rs.length) return { k: "routine", iso, x: onBest(rs, (r) => r.name, s, 1) || currentRoutine() || rs[0] };
-    if (/\b(grabe|edite|publique|guion|contenido)\b/.test(n)) return { k: "content", iso };
+    if (/\b(grabe|edite|guion|contenido)\b/.test(n)) return { k: "content", iso };
     if (/^[a-z]{3,}(ar|er|ir)(le|la|lo|me|les|los|las)?$/.test(words[0])) return { k: "todo", iso, text: onCap(s), weak: true };
     return { k: "note", iso, text: onCap(s), weak: true };
   }
   function onParse(raw, base) {
-    const nt = String(raw).match(/^([\s\S]*?)(?:^|[,.;\n]\s*)(?:nota|diario)\s*:\s*([\s\S]+)$/i);
-    const tail = nt ? [{ k: "note", iso: base, text: onCap(nt[2]) }] : [];
+    const nt = String(raw).match(/^([\s\S]*?)(?:^|[,.;\n]\s*)(nota|diario|idea)\s*:\s*([\s\S]+)$/i);
+    const tail = nt ? [{ k: /idea/i.test(nt[2]) ? "idea" : "note", iso: base, text: onCap(nt[3]) }] : [];
     let t = vzWordsToDigits(nt ? nt[1] : String(raw)).replace(/(\d)([.,])(\d)/g, (m, a, q, b) => a + (q === "," ? "\u0001" : "\u0002") + b);
     const parts = t.split(/(\s*[;,.\n]+\s*|\s+(?:y|e)\s+|\s+(?:adem[aá]s|tambi[eé]n|luego|despu[eé]s)\s+)/i);
     const out = [];
@@ -13813,8 +13855,8 @@ label:has(> .cc-haptics){min-height:44px}
     const d = it.iso !== activeISO() ? " (" + taDayName(it.iso).toLowerCase() + ")" : "";
     const m = {
       habit: () => ["✓", it.x.name], habits: () => ["✓", "Todos tus hábitos"], meal: () => ["✓", it.x.name + (it.text ? ": " + it.text : "")], gym: () => ["✓", "Gym: " + it.x.name],
-      routine: () => ["✓", "Rutina: " + it.x.name], tododone: () => ["✓", it.x.text], content: () => ["✓", "Trabajé en contenido"], water: () => ["+", it.ml + " ml de agua"],
-      expense: () => ["$", it.note + " " + fmtMoney(it.amount) + ", " + it.category], nospend: () => ["✓", "Sin gastos"], weight: () => ["=", "Peso " + it.val + " kg"], todo: () => ["○", "Pendiente: " + it.text], note: () => ["✎", "Nota: " + it.text],
+      routine: () => ["✓", "Rutina: " + it.x.name], tododone: () => ["✓", it.x.text], content: () => ["✓", "Trabajé en contenido"], pub: () => ["✓", "Publiqué contenido"], idea: () => ["✎", "Idea de contenido: " + it.text], water: () => ["+", it.ml + " ml de agua"],
+      expense: () => ["$", it.note + " " + fmtMoney(it.amount) + ", " + it.category + (it.fix ? ", pago fijo" : "")], nospend: () => ["✓", "Sin gastos"], weight: () => ["=", "Peso " + it.val + " kg"], todo: () => ["○", "Pendiente: " + it.text], note: () => ["✎", "Nota: " + it.text],
     }[it.k]();
     return [m[0], m[1] + d];
   }
@@ -13829,8 +13871,10 @@ label:has(> .cc-haptics){min-height:44px}
       else if (it.k === "routine") flRoutine(it.x, iso, true);
       else if (it.k === "tododone") it.x.done = true;
       else if (it.k === "content") flContent(iso, true);
+      else if (it.k === "pub") ctPub(iso, true);
+      else if (it.k === "idea") ctIdea(it.text);
       else if (it.k === "water") flWaterAdd(iso, it.ml);
-      else if (it.k === "expense") { addExpenseEntry(iso, { amount: it.amount, category: it.category, note: it.note }); }
+      else if (it.k === "expense") { addExpenseEntry(iso, { amount: it.amount, category: it.category, note: it.note, fix: !!it.fix }); }
       else if (it.k === "nospend") flNoSpend(iso, true);
       else if (it.k === "weight") { const m = bodyMeasure(); if (m) { const e = m.log.find((q) => q.iso === iso); if (e) e.value = it.val; else m.log.push({ iso, value: it.val }); } }
       else if (it.k === "todo") state.todos.push({ id: uid(), text: it.text, done: false, addedDate: iso });
@@ -13895,8 +13939,9 @@ label:has(> .cc-haptics){min-height:44px}
   function flSec(key, title, state2, body, done) {
     return '<section class="fl-sec' + (done ? " ok" : "") + '" data-fl-sec="' + key + '"><button type="button" class="fl-h" data-fl-more="' + key + '"><b>' + title + "</b><span>" + state2 + '</span><i aria-hidden="true">›</i></button>' + body + "</section>";
   }
-  function flChip(attr, label, on, extra) {
-    return '<button type="button" class="fl-chip' + (on ? " on" : "") + (extra || "") + '" ' + attr + ' aria-pressed="' + !!on + '"><span class="ck" aria-hidden="true"></span>' + escapeHtml(label) + "</button>";
+  const STAR = '<svg class="star" viewBox="0 0 24 24" aria-label="Hábito clave"><path d="m12 2.6 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.2 1.2-6.5L2.500 9.500l6.600-.9z"/></svg>';
+  function flChip(attr, label, on, extra, star) {
+    return '<button type="button" class="fl-chip' + (on ? " on" : "") + (extra || "") + '" ' + attr + ' aria-pressed="' + !!on + '"><span class="ck" aria-hidden="true"></span>' + escapeHtml(label) + (star ? STAR : "") + "</button>";
   }
   function flAct(attr, label) { return '<button type="button" class="fl-chip act" ' + attr + ">" + escapeHtml(label) + "</button>"; }
   function renderRemaining() {
@@ -13911,7 +13956,7 @@ label:has(> .cc-haptics){min-height:44px}
     const hs = state.habits.filter((x) => onOn(x, iso) && (x.name || "").trim());
     if (show("habitos")) {
       const n = hs.filter((x) => isDoneOn(x, iso)).length;
-      h += flSec("habitos", "Hábitos", hs.length ? n + " de " + hs.length : "", wrap(hs.length ? hs.map((x) => flChip('data-fl-habit="' + x.id + '"', x.name, isDoneOn(x, iso))).join("") : flAct('data-fl-more="habitos"', state.habits.length ? "Hoy no toca ninguno" : "Agregar mi primer hábito")), hs.length && n === hs.length);
+      h += flSec("habitos", "Hábitos", hs.length ? n + " de " + hs.length : "", wrap(hs.length ? hs.map((x) => flChip('data-fl-habit="' + x.id + '"', x.name, isDoneOn(x, iso), "", x.key)).join("") : flAct('data-fl-more="habitos"', state.habits.length ? "Hoy no toca ninguno" : "Agregar mi primer hábito")), hs.length && n === hs.length);
     }
     const ds = state.diet.filter((x) => onOn(x, iso));
     if (show("dieta") && ds.length) {
@@ -13925,17 +13970,17 @@ label:has(> .cc-haptics){min-height:44px}
     const rs = (state.routines || []).filter((r) => r.steps.length), rl = (state.routineCompletionLog || []).filter((r) => r.iso === iso);
     if (show("rutina") && rs.length) h += flSec("rutina", rs.length > 1 ? "Rutinas" : "Rutina", rl.length ? "Hecha" : "", wrap(rs.slice(0, 6).map((r) => flChip('data-fl-rout="' + r.id + '"', r.name, rl.some((x) => x.routineId === r.id))).join("") + (today && !rl.length ? flAct("data-fl-routgo", "Empezar con tiempo") : "")), rl.length > 0);
     if (show("gastos")) {
-      const ex = state.expensesLog[iso] || [], sum = ex.reduce((s, e) => s + (Number(e.amount) || 0), 0), no = !!(state.noSpend || {})[iso];
+      const ex = state.expensesLog[iso] || [], no = !!(state.noSpend || {})[iso];
       const fav = (state.expenses.favorites || []).concat(expenseSuggestions()).slice(0, 4);
-      h += flSec("gastos", "Gastos", ex.length ? fmtMoney(sum) : no ? "Sin gastos" : "", wrap((ex.length ? "" : flChip("data-fl-nospend", today ? "No gasté hoy" : "No gasté", no)) + fav.map((f, i) => flAct('data-fl-fav="' + i + '"', "+ " + f.label + " " + fmtMoney(f.amount))).join("") + flAct("data-fl-exp", "+ Otro gasto")), ex.length > 0 || no);
+      h += flSec("gastos", "Gastos", ex.length ? finDayLabel(iso) : no ? "Sin gastos" : "", wrap((ex.length ? "" : flChip("data-fl-nospend", today ? "No gasté hoy" : "No gasté", no)) + fav.map((f, i) => flAct('data-fl-fav="' + i + '"', "+ " + f.label + " " + fmtMoney(f.amount))).join("") + flAct("data-fl-exp", "+ Otro gasto")), ex.length > 0 || no);
     }
     if (show("pendientes")) {
       const td = state.todos.slice().sort((a, b) => (a.done ? 1 : 0) - (b.done ? 1 : 0)), open = td.filter((t) => !t.done).length;
       h += flSec("pendientes", "Pendientes", td.length ? (open ? anPl(open, "falta", "faltan") : "Todo hecho") : "", '<div class="fl-todos">' + td.slice(0, 5).map((t) => '<button type="button" class="fl-todo' + (t.done ? " on" : "") + '" data-fl-todo="' + t.id + '" aria-pressed="' + !!t.done + '"><span class="ck" aria-hidden="true"></span><span>' + escapeHtml(t.text) + "</span></button>").join("") + "</div>" + wrap((td.length > 5 ? flAct('data-fl-more="pendientes"', "Ver " + (td.length - 5) + " más") : "") + flAct("data-fl-addtodo", "+ Pendiente")), td.length && !open);
     }
     if (show("contenido")) {
-      const pub = contentPublishedOn(iso), act = contentActiveOn(iso);
-      h += flSec("contenido", "Contenido", pub ? "Publicado" : act ? "Avanzaste" : "", wrap(flChip("data-fl-content", pub ? "Publicaste hoy" : "Trabajé en contenido", pub || act)), pub);
+      const n = ctWeek(iso), g2 = ctGoal(), dn = ctDone(iso);
+      h += flSec("contenido", "Contenido", n + " de " + g2 + (n >= g2 ? ", meta lista" : " esta semana"), wrap(flChip("data-fl-content", "Trabajé", contentActiveOn(iso)) + flChip("data-fl-pub", "Publiqué", contentPublishedOn(iso))), dn || n >= g2);
     }
     document.getElementById("fl-list").innerHTML = h;
     const nb = document.getElementById("fl-note-sec"), ta = document.getElementById("fl-note"), note = state.notesLog[iso] || "";
@@ -13970,8 +14015,8 @@ label:has(> .cc-haptics){min-height:44px}
     document.getElementById("on-box").classList.toggle("has", !!i.value.trim());
     box.hidden = !on.items.length;
     box.innerHTML = on.items.length ? '<ul>' + on.items.map((it, k) => {
-      const t = onText(it), sw = it.k === "note" || it.k === "todo";
-      return '<li><span class="k" aria-hidden="true">' + t[0] + '</span><span class="t">' + escapeHtml(t[1]) + (sw ? '<button type="button" class="pz-link" data-on-sw="' + k + '">' + (it.k === "note" ? "Es un pendiente" : "Es una nota") + "</button>" : "") + '</span><button type="button" class="x" data-on-del="' + k + '" aria-label="Quitar">×</button></li>';
+      const t = onText(it), sw = it.k === "note" || it.k === "todo" || (it.k === "expense" && (it.fix || (finDayCap() && it.amount > finDayCap())));
+      return '<li><span class="k" aria-hidden="true">' + t[0] + '</span><span class="t">' + escapeHtml(t[1]) + (sw ? '<button type="button" class="pz-link" data-on-sw="' + k + '">' + (it.k === "expense" ? (it.fix ? "Es gasto del día" : "Es pago fijo") : it.k === "note" ? "Es un pendiente" : "Es una nota") + "</button>" : "") + '</span><button type="button" class="x" data-on-del="' + k + '" aria-label="Quitar">×</button></li>';
     }).join("") + '</ul><button type="button" class="btn btn-accent" data-on-save>Guardar' + (on.items.length > 1 ? " las " + on.items.length + " cosas" : "") + "</button>" : "";
   }
   function onSave() {
@@ -14021,7 +14066,7 @@ label:has(> .cc-haptics){min-height:44px}
       if (g("data-r100-why")) return document.getElementById("progress-pill").click();
       if (g("data-on-save")) return onSave();
       if ((v = g("data-on-del"))) { on.items.splice(Number(v === true ? 0 : v), 1); return onRender(); }
-      if ((v = g("data-on-sw"))) { x = on.items[Number(v === true ? 0 : v)]; x.k = x.k === "note" ? "todo" : "note"; return onRender(); }
+      if ((v = g("data-on-sw"))) { x = on.items[Number(v === true ? 0 : v)]; if (x.k === "expense") x.fix = !x.fix; else x.k = x.k === "note" ? "todo" : "note"; return onRender(); }
       if ((v = g("data-fl-view"))) { Haptics.buzz("tick"); onStop(); return ccFocusSet(v === "rapido", true); }
       if ((v = g("data-fl-habit"))) {
         x = state.habits.find((q) => q.id === v);
@@ -14048,7 +14093,8 @@ label:has(> .cc-haptics){min-height:44px}
       if (g("data-fl-exp")) { return qcOpenView("gasto"); }
       if ((v = g("data-fl-todo"))) { x = state.todos.find((q) => q.id === v); if (!x) return; x.done = !x.done; renderTodos(); return done(x.done ? "success" : "undo"); }
       if (g("data-fl-addtodo")) { inp.value = "Pendiente: "; onGrow(inp); on.items = []; onRender(); inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); return; }
-      if (g("data-fl-content")) { if (contentPublishedOn(iso)) return switchWorkspace("content"); const is = !!(state.content.dayLog || {})[iso]; if (!is && contentActiveOn(iso)) return switchWorkspace("content"); flContent(iso, !is); return done(is ? "undo" : "success"); }
+      if (g("data-fl-content")) { const own = !!(state.content.dayLog || {})[iso]; if (!own && contentActiveOn(iso)) return switchWorkspace("content"); flContent(iso, !own); return done(own ? "undo" : "success"); }
+      if (g("data-fl-pub")) { const own = !!(state.content.pubLog || {})[iso]; if (!own && contentPublishedOn(iso)) return switchWorkspace("content"); ctPub(iso, !own); return done(own ? "undo" : "success"); }
       if ((v = g("data-r100-fin"))) { switchWorkspace("finance"); if (typeof setFinTab === "function") setFinTab(v === true ? "fijos" : v); return; }
       if ((v = g("data-fl-more"))) {
         Haptics.buzz("tick");
@@ -14380,6 +14426,168 @@ label:has(> .cc-haptics){min-height:44px}
     });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && m.classList.contains("active")) show(false); });
   })();
+
+  // =====================================================================
+  // V24 · Pagos fijos aparte del día a día, contenido como hábito y hábitos clave
+  // =====================================================================
+  // ---- un pago fijo no gasta tu tope del día ----
+  function finFixGuess(e) { return !!(e.rid || e.auto || (e.category === "Servicios" && !/\b(nuev[oa]s?|funda|cargador|repar\w*|lavanderia|mantenimiento)\b/.test(normText(e.note)))); }
+  function finIsFix(e) { return typeof e.fix === "boolean" ? e.fix : finFixGuess(e); }
+  function finDayCap() { return Number(state.expenses.dailyBudget) || 0; }
+  function finDaySplit(iso) {
+    const r = { day: 0, fix: 0 };
+    (state.expensesLog[iso] || []).forEach((e) => { r[finIsFix(e) ? "fix" : "day"] += Number(e.amount) || 0; });
+    return r;
+  }
+  function finMonthSplit(y, m, upTo) {
+    const pre = ymStr(y, m), r = { day: 0, fix: 0 };
+    Object.keys(state.expensesLog || {}).forEach((iso) => {
+      if (iso.slice(0, 7) !== pre || (upTo && Number(iso.slice(8)) > upTo)) return;
+      const d = finDaySplit(iso); r.day += d.day; r.fix += d.fix;
+    });
+    return r;
+  }
+  function finRulePaid(rid, ym) { let hit = null; Object.keys(state.expensesLog || {}).forEach((d) => { if (d.slice(0, 7) === ym) (state.expensesLog[d] || []).forEach((e) => { if (e.rid === rid) hit = { iso: d, e }; }); }); return hit; }
+  // "internet 499" es el mismo pago que ya tienes programado: se liga para no contarlo dos veces
+  function finRuleFor(note, amount) {
+    const n = normText(note);
+    if (n.length < 3) return null;
+    return (state.expenses.recurring || []).find((r) => {
+      const k = normText(r.name);
+      return r.active && r.kind !== "income" && r.freq !== "weekly" && k.length >= 3 && (n.indexOf(k) !== -1 || k.indexOf(n) !== -1) && (!amount || Math.abs(r.amount - amount) <= r.amount * 0.35);
+    }) || null;
+  }
+  function finTagNew(entry, iso, data) {
+    if (data && typeof data.fix === "boolean" && data.fix !== finFixGuess(entry)) entry.fix = data.fix;
+    if (entry.fix === false) return;
+    const r = finRuleFor(entry.note, entry.amount);
+    if (r && !finRulePaid(r.id, iso.slice(0, 7))) entry.rid = r.id;
+    else if (data && data.monthly && !r && finIsFix(entry)) {
+      const n = { id: uid(), name: onCap(entry.note || entry.category), amount: entry.amount, kind: "expense", category: entry.category, freq: "monthly", day: Number(iso.slice(8)), remind: 0, active: true, lastApplied: todayISO() };
+      (state.expenses.recurring = state.expenses.recurring || []).push(n);
+      entry.rid = n.id;
+    }
+  }
+  // la siguiente vez que de verdad falta pagar: si ya se pagó este mes, pasa al que sigue
+  function finNextDue(r, today) {
+    let nx = recurringIsDue(r, today) ? today : recurringNext(r, today), n = 0;
+    while (nx && r.kind !== "income" && r.freq !== "weekly" && finRulePaid(r.id, nx.slice(0, 7)) && n++ < 3) nx = recurringNext(r, nx);
+    return nx;
+  }
+  function finFixedMonth(y, m) {
+    const ym = ymStr(y, m), today = todayISO(), paid = [], due = [];
+    Object.keys(state.expensesLog || {}).filter((d) => d.slice(0, 7) === ym).sort().forEach((iso) => (state.expensesLog[iso] || []).forEach((e) => { if (finIsFix(e)) paid.push({ iso, name: ((state.expenses.recurring || []).find((r) => r.id === e.rid) || {}).name || onCap(e.note || e.category), amount: Number(e.amount) || 0 }); }));
+    if (today.slice(0, 7) === ym) (state.expenses.recurring || []).forEach((r) => {
+      if (!r.active || r.kind === "income" || (r.freq !== "weekly" && finRulePaid(r.id, ym))) return;
+      for (let d = shiftISO(today, 1); d.slice(0, 7) === ym; d = shiftISO(d, 1)) if (recurringIsDue(r, d)) due.push({ iso: d, name: r.name, amount: Number(r.amount) || 0 });
+    });
+    const sum = (l) => l.reduce((a, x) => a + x.amount, 0);
+    due.sort((a, b) => (a.iso < b.iso ? -1 : 1));
+    return { paid, due, sPaid: sum(paid), sDue: sum(due) };
+  }
+  function finFixedHTML(y, m) {
+    const f = finFixedMonth(y, m), row = (x, ok) => '<div class="fk-row' + (ok ? " ok" : "") + '"><i aria-hidden="true"></i><span><b>' + escapeHtml(x.name) + "</b><small>" + (ok ? "Pagado el " : "Se cobra el ") + Number(x.iso.slice(8)) + "</small></span><em>" + fmtMoney(x.amount) + "</em></div>";
+    if (!f.paid.length && !f.due.length) return '<div class="fk"><div class="fk-h"><b>Pagos fijos</b></div><p>¿Internet, luz, renta? Agrégalos aquí y no contarán en tu tope del día.</p><button type="button" class="pz-link" data-fin-go="fijos">Agregar un pago fijo</button></div>';
+    const all = f.due.map((x) => row(x)).concat(f.paid.slice().reverse().map((x) => row(x, 1)));
+    return '<div class="fk"><div class="fk-h"><b>Pagos fijos</b><span>' + (f.sDue ? "faltan " + fmtMoney(f.sDue) : "todo pagado") + "</span></div>" + all.slice(0, 5).join("") + '<button type="button" class="pz-link" data-fin-go="fijos">' + (all.length > 5 ? "Ver los " + all.length + " y editar" : "Editar pagos fijos") + "</button></div>";
+  }
+  function finHeroHTML(c, inc, exp) {
+    const cap = finDayCap(), sp = finMonthSplit(c.y, c.m), bal = inc - exp, monthly = Number(state.expenses.monthlyBudget) || 0;
+    let label, big, sub, bar = "", neg = false;
+    const nd = c.isCurrent ? c.now.getDate() : c.dim, avg = sp.day / nd;
+    if (cap && c.isCurrent) {
+      const t = finDaySplit(todayISO()), left = cap - t.day, st = finBudgetState(t.day, cap);
+      neg = left < 0;
+      label = neg ? "Hoy te pasaste" : "Te quedan para hoy";
+      big = fmtMoney(Math.abs(left));
+      sub = (neg ? "de tu tope de " : "de ") + fmtMoney(cap) + (t.fix ? ". Los " + fmtMoney(t.fix) + " de pagos fijos van aparte" : "");
+      bar = '<div class="fin-bar ' + st.cls + '"><span style="width:' + Math.min(100, st.pct) + '%"></span></div>';
+    } else if (cap) {
+      label = "Promediaste al día"; big = fmtMoney(avg); neg = avg > cap; sub = "Tu tope es de " + fmtMoney(cap) + ", sin pagos fijos";
+    } else {
+      label = c.isCurrent ? "Tu día a día este mes" : "Tu día a día en el mes"; big = fmtMoney(sp.day); sub = "Pon un tope diario en Topes para ver cuánto te queda hoy";
+    }
+    const lines = [];
+    if (cap && c.isCurrent && sp.day) lines.push("Este mes promedias <b>" + fmtMoney(avg) + "</b> al día. " + (avg <= cap ? "Vas dentro de tu tope." : "Vas " + fmtMoney(avg - cap) + " arriba de tu tope."));
+    if (monthly > 0) { const due = c.isCurrent ? finFixedMonth(c.y, c.m).sDue : 0, l = monthly - exp - due; lines.push(l >= 0 ? "Del mes " + (c.isCurrent ? "te quedan" : "te quedaron") + " <b>" + fmtMoney(l) + "</b>" + (due ? ", ya apartando " + fmtMoney(due) + " de pagos fijos." : ".") : "El mes " + (c.isCurrent ? "va" : "quedó") + " <b>" + fmtMoney(-l) + "</b> arriba de tu presupuesto" + (due ? ", contando los pagos fijos que faltan." : ".")); }
+    return '<div class="fh-card"><div class="fh-label">' + label + '</div><div class="fh-big' + (neg ? " neg" : "") + '">' + big + '</div><div class="fh-sub">' + sub + "</div>" + bar + (lines.length ? '<div class="fh-lines">' + lines.map((l) => "<p>" + l + "</p>").join("") + "</div>" : "") +
+      '<div class="fh-stats"><div><small>Día a día</small><b>' + fmtMoney(sp.day) + "</b></div><div><small>Pagos fijos</small><b>" + fmtMoney(sp.fix) + "</b></div><div><small>Total</small><b>" + fmtMoney(exp) + "</b></div></div>" +
+      (inc ? '<div class="fh-stats two"><div><small>Ingresos</small><b class="pos">' + fmtMoney(inc) + '</b></div><div><small>Balance</small><b class="' + (bal < 0 ? "neg" : "pos") + '">' + (bal < 0 ? "−" : "") + fmtMoney(Math.abs(bal)) + "</b></div></div>" : "") + "</div>";
+  }
+  // texto de la fila Gastos en Llenado rápido
+  function finDayLabel(iso) {
+    const s = finDaySplit(iso), cap = finDayCap();
+    return (s.day || !s.fix ? fmtMoney(s.day) + (cap ? " de " + fmtMoney(cap) : "") : "") + (s.fix ? (s.day ? " + " : "") + fmtMoney(s.fix) + " fijos" : "");
+  }
+
+  // ---- contenido: un toque al día y una meta por semana ----
+  function ctGoal() { return Math.max(1, Math.min(14, Number(state.settings.contentGoal) || 3)); }
+  function ctDone(iso) { return contentActiveOn(iso) || contentPublishedOn(iso); }
+  function ctPubsOn(iso) { return state.content.videos.filter((v) => v.status === "published" && v.publishDate === iso).length + ((state.content.pubLog || {})[iso] ? 1 : 0); }
+  function ctWeek(iso) { return v18Days(iso).filter((d) => d <= iso).reduce((n, d) => n + ctPubsOn(d), 0); }
+  function ctPub(iso, on2) {
+    if (!syIsObj(state.content.pubLog)) state.content.pubLog = {};
+    const g = ctGoal(), was = ctWeek(iso);
+    if (on2) state.content.pubLog[iso] = true; else delete state.content.pubLog[iso];
+    const now = ctWeek(iso);
+    if (on2 && was < g && now >= g) V7Toast.show("Meta de contenido lista: " + now + " de " + g + " esta semana", null, 3600);
+    refreshObjectives();
+  }
+  function ctIdea(text) { state.content.videos.unshift(newContentItem(text)); }
+  function ctRender() {
+    const box = document.getElementById("ct-main");
+    if (!box || !state) return;
+    const iso = activeISO(), today = todayISO(), g = ctGoal(), n = ctWeek(iso), days = v18Days(iso);
+    box.innerHTML = '<div class="ct-big"><b>' + n + " de " + g + "</b><span>" + (n >= g ? "Meta de la semana lista. Lo que hagas de más es extra." : "publicaciones esta semana") + "</span></div>" +
+      '<div class="ct-week">' + days.map((d, i) => { const p = ctPubsOn(d), w = contentActiveOn(d); return '<span class="' + (p ? "pub" : w ? "work" : "") + (d === iso ? " now" : "") + '"' + (d > today ? ' data-f="1"' : "") + ' aria-label="' + DAY_FULL[dateFromISO(d).getDay()] + (p ? ": publicaste" : w ? ": trabajaste" : "") + '"><i>' + (p ? "✓" : "") + "</i>" + WEEK_LETTERS[i] + "</span>"; }).join("") + "</div>" +
+      '<div class="fl-chips">' + flChip('data-ct="work"', "Trabajé", contentActiveOn(iso)) + flChip('data-ct="pub"', "Publiqué", contentPublishedOn(iso)) + "</div>" +
+      '<p class="ct-tip">Cualquiera de los dos completa tu día. Al llegar a tu meta, contenido deja de contar el resto de la semana.</p>' +
+      '<div class="ct-goal"><span>Meta por semana</span><span class="gm-step"><button type="button" data-ct="less" aria-label="Una menos">−</button><b>' + g + '</b><button type="button" data-ct="more" aria-label="Una más">+</button></span></div>';
+    const ideas = state.content.videos.filter((v) => v.status !== "published");
+    document.getElementById("ct-ideas").innerHTML = ideas.length ? ideas.slice(0, 12).map((v) => '<div class="ct-idea"><button type="button" class="ck" data-ct-pub="' + v.id + '" aria-label="Marcar como publicada: ' + escapeHtml(v.title || "") + '"></button><button type="button" class="t" data-ct-open="' + v.id + '">' + escapeHtml(v.title || "Sin título") + "</button></div>").join("") + (ideas.length > 12 ? '<p class="ct-tip">Y ' + (ideas.length - 12) + " más en Producción paso a paso.</p>" : "") : '<p class="ct-tip">También puedes escribir “idea: …” en Llenado rápido y se guarda aquí.</p>';
+  }
+  (function ctSetup() {
+    const view = document.getElementById("content-view");
+    if (!view) return;
+    view.addEventListener("click", (e) => {
+      const g = (a) => { const n = e.target.closest("[" + a + "]"); return n ? n.getAttribute(a) : null; };
+      const iso = activeISO();
+      let v;
+      if ((v = g("data-ct"))) {
+        if (v === "less" || v === "more") { state.settings.contentGoal = Math.max(1, Math.min(14, ctGoal() + (v === "more" ? 1 : -1))); Haptics.buzz("tick"); }
+        else if (v === "work") { const is = contentActiveOn(iso), own = !!(state.content.dayLog || {})[iso]; if (is && !own) return V7Toast.show("Se marcó solo porque hoy avanzaste una pieza.", null, 2600); flContent(iso, !is); Haptics.buzz(is ? "undo" : "success"); }
+        else { const is = !!(state.content.pubLog || {})[iso]; if (!is && contentPublishedOn(iso)) return V7Toast.show("Se marcó solo porque hoy publicaste una de tus ideas.", null, 2600); ctPub(iso, !is); Haptics.buzz(is ? "undo" : "success"); }
+        saveState(); updateProgress(); return renderContent();
+      }
+      if ((v = g("data-ct-open"))) return openContentEditor(v);
+      if ((v = g("data-ct-pub"))) {
+        const x = contentById(v), old = x.status, od = x.publishDate;
+        x.publishDate = ""; setContentStage(x, "published"); Haptics.buzz("success"); renderContent();
+        V7Toast.show("Publicada: " + (x.title || "idea"), () => { x.status = old; x.publishDate = od; if (x.activityLog) delete x.activityLog[todayISO()]; saveState(); updateProgress(); renderContent(); }, 5000);
+      }
+    });
+  })();
+
+  // ---- hábitos clave: hasta dos, valen doble dentro del bloque ----
+  function keyToggle(h) {
+    if (!h.key && state.habits.filter((x) => x.key).length >= 2) { V7Toast.show("Ya tienes dos hábitos clave. Quita uno para elegir otro.", null, 3200); Haptics.buzz("undo"); return false; }
+    if (h.key) delete h.key; else h.key = true;
+    Haptics.buzz("tick"); saveState(); renderHabits(); updateProgress();
+    return true;
+  }
+  function keyModal() {
+    const box = document.getElementById("key-habits");
+    if (!box) return;
+    box.innerHTML = state.habits.length ? '<h3>Hábitos clave</h3><p>Elige hasta dos. Valen el doble que los demás dentro de Hábitos.</p><div class="fl-chips">' + state.habits.filter((h) => (h.name || "").trim()).map((h) => flChip('data-key="' + h.id + '"', h.name, !!h.key)).join("") + "</div>" : "";
+  }
+  document.getElementById("weights-modal").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-key]"), h = b && state.habits.find((x) => x.id === b.dataset.key);
+    if (h && keyToggle(h)) {
+      const w = {}; document.querySelectorAll("#weights-list input[type=range]").forEach((r) => { w[r.dataset.key] = r.value; });
+      buildWeightsModal();
+      document.querySelectorAll("#weights-list input[type=range]").forEach((r) => { if (w[r.dataset.key] !== undefined && r.value !== w[r.dataset.key]) { r.value = w[r.dataset.key]; r.dispatchEvent(new Event("input")); } });
+    }
+  });
 
   // =====================================================================
   // V17 · SOS: un toque cuando te gana el impulso (antes "Pausa", V15)
