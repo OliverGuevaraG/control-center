@@ -2293,7 +2293,6 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulati
 .sl-chip{border:1px solid var(--border-strong,var(--border));background:var(--bg-elevated-2);color:var(--text);border-radius:99px;padding:8px 13px;font-size:13px;cursor:pointer}
 .sl-chip.ghost{background:none;color:var(--text-tertiary)}
 .sl-chip.static{cursor:default;font-size:12px;padding:6px 11px}
-body.cc-night #habits-card,body.cc-night #cc-stack{display:none!important}
 body.cc-night::after{content:"";position:fixed;inset:0;z-index:300;pointer-events:none;background:rgba(255,120,0,.08)}
 /* hoja */
 #sleep-screen .sl-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -2847,7 +2846,12 @@ button.fl-h{cursor:pointer}
 .fl-todo.on > .ck{background:var(--accent)}.fl-todo.on > .ck::after{border-color:#fff}
 #fl-note{margin-top:6px;border-radius:14px;background:var(--bg-elevated-2)}
 #fl-note:focus{box-shadow:0 0 0 2px var(--accent)}
-.fl-all{width:100%;min-height:48px;border:0;border-top:1px solid var(--border);background:none;color:var(--accent-light);font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.fl-view{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:16px 0 8px;padding:4px;border-radius:15px;background:var(--bg-elevated-2)}
+.fl-view button{min-height:42px;border:0;border-radius:11px;background:none;color:var(--text-secondary);font:inherit;font-size:14.5px;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.fl-view button[aria-selected=true]{background:color-mix(in srgb,#fff var(--fl-tab,17%),var(--bg-elevated-2));color:var(--text);box-shadow:0 1px 4px rgba(0,0,0,.18)}
+@media all{:root[data-theme=light]{--fl-tab:100%}}
+.fl-view button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+body:not(.cc-focus) #fl-body{display:none}
 body.v18-past-day #finish-row{display:none!important}
 .qc-fab,.sos-fab{transition:transform .22s ease,opacity .22s ease}
 body.fab-off .qc-fab,body.fab-off .sos-fab,body:has(#on-box.has) .qc-fab,body:has(#on-box.has) .sos-fab{transform:translateY(24px);opacity:0;pointer-events:none}
@@ -2861,6 +2865,80 @@ body.fab-off .qc-fab,body.fab-off .sos-fab,body:has(#on-box.has) .qc-fab,body:ha
 #sleep-view svg text{font-size:12px}
 label:has(> .cc-haptics){min-height:44px}
 
+</style>
+<style id="v23-css">
+/* ===== V23: semana con %, editor de rutinas, botón + ===== */
+.ws-d{gap:6px;font-size:13px;white-space:nowrap}
+.ws-d span b{font-weight:600;color:var(--text);margin-left:3px;font-variant-numeric:tabular-nums}
+.ws-d:disabled span b{color:var(--text-tertiary);font-weight:500}
+.ws-d svg{width:46px;height:46px}
+.ws-d text{font-size:11.6px;letter-spacing:-.02em}
+.ws-d.none text{fill:var(--text-tertiary)}
+.gym-secondary-actions{display:none!important}
+.routine-manager-overlay{padding:0}
+.gm-panel{display:flex;flex-direction:column;width:min(560px,100%);height:100vh;height:100dvh;background:var(--bg-elevated);color:var(--text)}
+@media (min-width:700px){.gm-panel{height:min(820px,92vh);border-radius:24px;overflow:hidden}}
+.gm-top{flex:none;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;padding:calc(8px + env(safe-area-inset-top)) 10px 8px;border-bottom:1px solid var(--border)}
+.gm-top h2{margin:0;text-align:center;font-family:inherit;font-size:16px;font-weight:600;letter-spacing:0}
+.gm-back{width:44px;height:44px;border:0;background:none;color:var(--text);font:inherit;font-size:27px;line-height:1;cursor:pointer}
+.gm-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:18px 18px 26px;-webkit-overflow-scrolling:touch}
+.gm-foot{flex:none;padding:12px 18px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--border)}
+.gm-foot[hidden]{display:none}
+.gm-foot .btn{width:100%;min-height:50px;font-size:16px}
+.gm-foot p{margin:0 0 10px;text-align:center;font-size:14.5px}
+.gm-two{display:grid;grid-template-columns:1fr 1.4fr;gap:10px}
+.gm-title{width:100%;border:0;outline:0;background:none;color:var(--text);font-family:var(--serif);font-size:32px;font-weight:500;letter-spacing:-.02em;padding:4px 0 10px;border-bottom:2px solid var(--border-strong);border-radius:0}
+.gm-title:focus{border-color:var(--accent)}
+.gm-title::placeholder{color:var(--text-tertiary);opacity:1}
+.gm-lead{margin:16px 0 10px;font-size:14.5px;line-height:1.45;color:var(--text-secondary)}
+.gm-groups{display:flex;gap:8px;overflow-x:auto;margin:0 -18px;padding:2px 18px 4px;scrollbar-width:none}
+.gm-groups::-webkit-scrollbar{display:none}
+.gm-groups.wrap{flex-wrap:wrap;overflow:visible}
+.gm-groups button{flex:none;min-height:42px;padding:0 15px;border:0;border-radius:13px;background:var(--bg-elevated-2);color:var(--text);font:inherit;font-size:14.5px;cursor:pointer}
+.gm-groups button[aria-pressed=true]{background:var(--accent);color:#fff;font-weight:600}
+.gm-sum{margin:20px 0 2px;font-size:14px;color:var(--text-secondary)}
+.gm-list{list-style:none;margin:0;padding:0}
+.gm-ex{position:relative;display:flex;align-items:flex-start;gap:4px;padding:12px 0 14px;border-bottom:1px solid var(--border);background:var(--bg-elevated)}
+.gm-ex.drag{z-index:2;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.35);border-color:transparent}
+.gm-grip,.gm-x{flex:none;width:40px;height:44px;border:0;background:none;color:var(--text-tertiary);cursor:pointer;display:grid;place-items:center;font-size:22px}
+.gm-grip{margin-left:-10px;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}
+.gm-grip svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.gm-x{margin-right:-10px}
+.gm-mid{flex:1;min-width:0}
+.gm-name{display:block;width:100%;min-height:44px;padding:0;border:0;background:none;color:var(--text);font:inherit;font-size:16.5px;font-weight:600;line-height:1.3;text-align:left;cursor:pointer;overflow-wrap:anywhere}
+.gm-set{display:flex;align-items:center;gap:9px}
+.gm-set i{font-style:normal;white-space:nowrap;font-size:14px;color:var(--text-secondary)}
+.gm-step{display:inline-flex;align-items:center;border-radius:13px;background:var(--bg-elevated-2)}
+.gm-step button{width:40px;height:42px;border:0;background:none;color:var(--text);font:inherit;font-size:21px;line-height:1;cursor:pointer}
+.gm-step b{min-width:20px;text-align:center;font-size:16px;font-variant-numeric:tabular-nums}
+.gm-reps{position:relative}
+.gm-reps::after{content:"";position:absolute;right:13px;top:16px;width:6px;height:6px;border:solid var(--text-secondary);border-width:0 1.8px 1.8px 0;transform:rotate(45deg);pointer-events:none}
+.gm-reps select{-webkit-appearance:none;appearance:none;height:42px;padding:0 28px 0 12px;border:0;border-radius:13px;background:var(--bg-elevated-2);color:var(--text);font:inherit;font-size:16px;font-weight:600;cursor:pointer}
+.gm-free,.gm-search{width:100%;height:46px;padding:0 14px;border:0;border-radius:13px;background:var(--bg-elevated-2);color:var(--text);font:inherit;font-size:16px;outline:0}
+.gm-search{margin-bottom:12px}
+.gm-add{width:100%;min-height:50px;margin-top:18px;border:1.5px dashed var(--border-strong);border-radius:15px;background:none;color:var(--accent-light);font:inherit;font-size:15.5px;font-weight:600;cursor:pointer}
+.gm-kill{display:block;margin:20px auto 0;min-height:44px;padding:0 16px;border:0;background:none;color:var(--danger);font:inherit;font-size:14.5px;cursor:pointer}
+#gm-res h3{margin:20px 0 2px;font-family:inherit;font-size:14px;font-weight:600;letter-spacing:0;color:var(--text-secondary)}
+.gm-opt{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:50px;padding:6px 0;border:0;border-bottom:1px solid var(--border);background:none;color:var(--text);font:inherit;font-size:16px;text-align:left;cursor:pointer}
+.gm-opt i{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:19px;color:var(--accent-light)}
+.gm-opt[aria-pressed=true]{font-weight:600}.gm-opt[aria-pressed=true] i{background:var(--accent);color:#fff;font-size:15px}
+.gm-opt.new{margin-top:12px;color:var(--accent-light);font-weight:600}
+.gm-panel button:focus-visible,.gm-panel select:focus-visible,.gm-search:focus,.gm-free:focus,.qf-row:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.qc-single .qc-back{display:none}
+.qc-when{margin:-8px 0 12px;font-size:13px;color:var(--warning)}
+.qc-when:empty{display:none}
+#qc-freq:empty{display:none}
+.qc-voice{display:block;width:100%;min-height:44px;margin-top:6px;border:0;background:none;color:var(--accent-light);font:inherit;font-size:14.5px;font-weight:600;cursor:pointer}
+.qc-sheet [hidden]{display:none!important}
+.qf-row{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-height:60px;padding:9px 0;border:0;border-bottom:1px solid var(--border);background:none;color:var(--text);font:inherit;text-align:left;cursor:pointer}
+.qf-row b{display:block;font-size:15.5px;font-weight:600}.qf-row small{display:block;margin-top:2px;font-size:13px;color:var(--text-secondary)}
+.qf-row i{flex:none;position:relative;width:50px;height:30px;border-radius:99px;background:var(--border-strong);transition:background .18s}
+.qf-row i::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .18s}
+.qf-row[aria-checked=true] i{background:var(--accent)}.qf-row[aria-checked=true] i::after{transform:translateX(20px)}
+#qc-cfg-note{margin:0 0 6px;font-size:14.5px;line-height:1.45;color:var(--text-secondary)}
+#gm-title.gm-title{font-size:30px!important;line-height:1.2}
+#qc-amount.qc-big,#qc-weight.qc-big{font-size:34px!important}
+@media (prefers-reduced-motion:reduce){.qf-row i,.qf-row i::after{transition:none}}
 </style>
 </head>
 <body>
@@ -3308,6 +3386,7 @@ label:has(> .cc-haptics){min-height:44px}
   </select>
   <button class="btn btn-ghost" id="manage-quotes-btn" type="button" style="width:100%; margin-bottom:8px;">✍️ Administrar frases</button>
   <button class="btn btn-ghost" id="manage-weights-btn" type="button" style="width:100%; margin-bottom:10px;">⚖️ Ponderar categorías</button>
+  <button class="btn btn-ghost" id="manage-qc-btn" type="button" style="width:100%; margin-bottom:10px;">➕ Qué abre el botón +</button>
   <button class="btn btn-ghost sp-close-btn" id="personalize-close-btn" type="button">Listo</button>
 </div>
 
@@ -3343,6 +3422,18 @@ label:has(> .cc-haptics){min-height:44px}
     <p class="subtitle">Una frase por línea. Se combinan con las frases por default si las dejas activadas arriba.</p>
     <textarea id="custom-quotes-textarea" placeholder="Escribe tus propias frases, una por línea..." style="width:100%; min-height:160px; background:rgba(255,255,255,0.04); border:1px solid var(--border); color:var(--text); font-family:inherit; font-size:13px; padding:10px; border-radius:8px; outline:none;"></textarea>
     <button class="btn btn-accent" id="save-quotes-btn" type="button" style="width:100%; margin-top:12px;">Guardar frases</button>
+  </div>
+</div>
+
+<div class="day-detail-overlay" id="qc-cfg-modal" aria-hidden="true">
+  <div class="day-detail-panel">
+    <div class="day-detail-head">
+      <h2>Botón +</h2>
+      <button class="delete-btn" data-qf-close type="button" aria-label="Cerrar">×</button>
+    </div>
+    <p id="qc-cfg-note" aria-live="polite"></p>
+    <div id="qc-cfg-list"></div>
+    <button class="btn btn-accent" data-qf-close type="button" style="width:100%; margin-top:16px;">Listo</button>
   </div>
 </div>
 
@@ -3437,31 +3528,28 @@ label:has(> .cc-haptics){min-height:44px}
         <button class="qc-chip" type="button" data-qc-water="750">+750 ml</button>
       </div>
     </div>
-    <div class="qc-tiles">
+    <div class="qc-tiles" id="qc-tiles">
       <button class="qc-tile" type="button" data-qc-go="gasto"><span class="qc-tile-ico">💸</span><b>Gasto</b><small id="qc-stat-gasto"></small></button>
       <button class="qc-tile" type="button" data-qc-go="comida"><span class="qc-tile-ico">🍽️</span><b>Comida</b><small id="qc-stat-comida"></small></button>
       <button class="qc-tile" type="button" data-qc-go="peso"><span class="qc-tile-ico">⚖️</span><b>Peso</b><small id="qc-stat-peso"></small></button>
     </div>
-    <button class="qc-pause" type="button" data-open-vz style="margin-top:12px"><span class="ico">🎙️</span><span><b>Dictar gastos</b><small>Varios gastos con tu voz</small></span></button>
-    <button class="qc-pause" type="button" data-open-pause><span class="ico">🛟</span><span><b>SOS</b><small>Cuando te gana el impulso</small></span></button>
+    <button class="qc-pause" type="button" data-open-vz data-qi="dictar" style="margin-top:12px"><span class="ico">🎙️</span><span><b>Dictar gastos</b><small>Varios gastos con tu voz</small></span></button>
+    <button class="qc-pause" type="button" data-open-pause data-qi="sos"><span class="ico">🛟</span><span><b>SOS</b><small>Cuando te gana el impulso</small></span></button>
   </div>
 
   <div class="qc-view" data-view="gasto" hidden>
     <div class="qc-head">
       <button class="qc-back" type="button" data-qc-go="menu">‹ Atrás</button>
-      <h2>💸 Gasto</h2>
+      <h2>Nuevo gasto</h2>
       <button class="qc-x" type="button" data-qc-close aria-label="Cerrar">×</button>
     </div>
-    <input class="qc-big" id="qc-amount" type="text" inputmode="decimal" placeholder="$0" autocomplete="off" enterkeyhint="done">
-    <div class="qc-chips">
-      <button class="qc-chip" type="button" data-qc-add="20">+20</button>
-      <button class="qc-chip" type="button" data-qc-add="50">+50</button>
-      <button class="qc-chip" type="button" data-qc-add="100">+100</button>
-      <button class="qc-chip" type="button" data-qc-add="200">+200</button>
-    </div>
+    <p class="qc-when" id="qc-when"></p>
+    <input class="qc-big" id="qc-amount" type="text" inputmode="decimal" placeholder="$0" autocomplete="off" enterkeyhint="done" aria-label="Monto">
+    <div class="qc-chips" id="qc-freq"></div>
+    <input class="qc-in" id="qc-note" type="text" placeholder="¿En qué? Ej. tacos" autocomplete="off" enterkeyhint="done" aria-label="En qué gastaste" style="margin-top:8px">
     <div class="qc-chips" id="qc-cats"></div>
-    <input class="qc-in" id="qc-note" type="text" placeholder="Nota (opcional)" autocomplete="off" enterkeyhint="done">
     <button class="btn btn-accent qc-save" type="button" data-qc-save="gasto">Guardar gasto</button>
+    <button class="qc-voice" type="button" data-open-vz>Dictar varios gastos</button>
   </div>
 
   <div class="qc-view" data-view="peso" hidden>
@@ -3517,11 +3605,10 @@ label:has(> .cc-haptics){min-height:44px}
   </div>
 </div>
 <div class="routine-manager-overlay" id="routine-manager-overlay" aria-hidden="true">
-  <div class="routine-manager-panel">
-    <div class="workout-head"><div><div class="focus-kicker">Configuración</div><h2>Mis rutinas</h2><p class="subtitle">Crea tus rutinas una sola vez. Después solo tendrás que seleccionarlas.</p></div><button class="delete-btn" id="routine-manager-close" type="button">×</button></div>
-    <button class="btn btn-accent" id="routine-manager-new" type="button" style="width:100%;margin-top:10px;">+ Nueva rutina</button>
-    <div id="routine-manager-list" class="routine-manager-list"></div>
-    <div id="routine-manager-editor" class="routine-manager-editor"></div>
+  <div class="gm-panel" role="dialog" aria-modal="true" aria-label="Rutina de gym">
+    <div class="gm-top"><button type="button" class="gm-back" aria-label="Cerrar">×</button><h2>Nueva rutina</h2><span></span></div>
+    <div class="gm-body"></div>
+    <div class="gm-foot"></div>
   </div>
 </div>
 
@@ -5575,39 +5662,6 @@ label:has(> .cc-haptics){min-height:44px}
       const toast=document.getElementById("workout-pr-toast");
       if(toast){ toast.innerHTML=`🏆 <strong>Nuevo récord personal</strong> · ${names} · +${prEvents.length*25} XP`; toast.classList.add("show"); setTimeout(()=>toast.classList.remove("show"),5000); }
     }
-  }
-
-  function renderGymRoutineEditor() {
-    renderRoutineManager();
-  }
-
-  function renderRoutineManager() {
-    const list=document.getElementById("routine-manager-list"), editor=document.getElementById("routine-manager-editor");
-    list.innerHTML=""; editor.innerHTML="";
-    const routines=state.gym.gymRoutines||[];
-    if(!routines.length){ list.innerHTML='<div class="empty-hint">No hay rutinas guardadas.</div>'; return; }
-    routines.forEach(r=>{
-      const row=document.createElement("div"); row.className="routine-manager-item"+(r.id===state.gym.activeRoutineId?" active":"");
-      row.innerHTML=`<div><b>${escapeHtml(r.name)}</b><small>${r.exercises.length} ejercicios</small></div><span>›</span>`;
-      row.addEventListener("click",()=>{state.gym.activeRoutineId=r.id;saveState();renderRoutineManager();}); list.appendChild(row);
-    });
-    const r=routines.find(x=>x.id===state.gym.activeRoutineId)||routines[0];
-    state.gym.activeRoutineId=r.id;
-    editor.innerHTML=`<div class="content-form"><input id="manager-routine-name" class="full" value="${escapeHtml(r.name)}" placeholder="Nombre de la rutina"><div class="full"><b>Ejercicios</b><div class="gym-routine-hint">Define el objetivo de series/repeticiones. El peso se registra cuando entrenas.</div></div><div id="manager-exercise-list" class="full"></div><button class="btn btn-ghost full" id="manager-add-ex">+ Agregar ejercicio</button><button class="btn btn-danger-ghost full" id="manager-delete">Eliminar esta rutina</button></div>`;
-    const name=document.getElementById("manager-routine-name"); name.addEventListener("input",()=>{r.name=name.value||"Rutina";}); name.addEventListener("blur",()=>{saveState();renderGym();});
-    const exList=document.getElementById("manager-exercise-list");
-    r.exercises.forEach((ex,idx)=>{
-      const row=document.createElement("div"); row.className="routine-edit-row";
-      row.innerHTML=`<input value="${escapeHtml(ex.name||"")}" placeholder="Ejercicio"><input value="${escapeHtml(ex.meta||"")}" placeholder="3x10"><button class="delete-btn" type="button">×</button>`;
-      row.children[0].addEventListener("input",e=>ex.name=e.target.value); row.children[1].addEventListener("input",e=>ex.meta=e.target.value); row.children[0].addEventListener("blur",saveState); row.children[1].addEventListener("blur",saveState); row.children[2].addEventListener("click",()=>{r.exercises.splice(idx,1);saveState();renderRoutineManager();renderGym();}); exList.appendChild(row);
-    });
-    document.getElementById("manager-add-ex").addEventListener("click",()=>{r.exercises.push({name:"Nuevo ejercicio",meta:"3x10"});saveState();renderRoutineManager();});
-    document.getElementById("manager-delete").addEventListener("click",()=>{if(routines.length<=1){alert("Deja al menos una rutina guardada.");return;}if(!confirm(`¿Eliminar la rutina "${r.name}"?`))return;state.gym.gymRoutines=routines.filter(x=>x.id!==r.id);state.gym.activeRoutineId=state.gym.gymRoutines[0].id;saveState();renderRoutineManager();renderGym();});
-  }
-
-  function createNewGymRoutine() {
-    const r={id:uid(),name:"Nueva rutina",exercises:[{name:"Press de banca",meta:"3x8-10"}]};
-    state.gym.gymRoutines.push(r); state.gym.activeRoutineId=r.id; saveState(); renderRoutineManager(); renderGym();
   }
 
   // ---------- To-do (with memory) ----------
@@ -8710,17 +8764,13 @@ label:has(> .cc-haptics){min-height:44px}
   });
   document.getElementById("gym-routine-select").addEventListener("change", (e) => { state.gym.activeRoutineId=e.target.value; saveState(); renderGym(); });
   document.getElementById("complete-gym-routine-btn").addEventListener("click", () => completeGymRoutine(getSelectedGymRoutine()));
-  document.getElementById("save-current-gym-routine-btn").addEventListener("click", () => { openRoutineManager(); setTimeout(createNewGymRoutine, 0); });
-  document.getElementById("manage-gym-routines-btn").addEventListener("click", openRoutineManager);
-  document.getElementById("routine-manager-new").addEventListener("click", createNewGymRoutine);
-  document.getElementById("routine-manager-close").addEventListener("click", closeRoutineManager);
+  document.getElementById("save-current-gym-routine-btn").addEventListener("click", () => openRoutineManager());
+  document.getElementById("manage-gym-routines-btn").addEventListener("click", () => openRoutineManager((getSelectedGymRoutine() || {}).id));
   document.getElementById("workout-close").addEventListener("click", closeWorkoutSession);
   document.getElementById("workout-cancel").addEventListener("click", closeWorkoutSession);
   document.getElementById("workout-save").addEventListener("click", saveWorkoutSession);
   document.getElementById("gym-progress-close").addEventListener("click", closeGymExerciseProgress);
   document.getElementById("gym-progress-close-bottom").addEventListener("click", closeGymExerciseProgress);
-  function openRoutineManager(){ const o=document.getElementById("routine-manager-overlay"); o.classList.add("open"); o.setAttribute("aria-hidden","false"); renderRoutineManager(); }
-  function closeRoutineManager(){ const o=document.getElementById("routine-manager-overlay"); o.classList.remove("open"); o.setAttribute("aria-hidden","true"); renderGym(); }
   function closeWorkoutSession(e){
     const o=document.getElementById("workout-overlay");
     if (e && e.currentTarget && e.currentTarget.id === "workout-cancel") {
@@ -9903,6 +9953,7 @@ label:has(> .cc-haptics){min-height:44px}
 
   // ---------- Captura rápida (botón +) ----------
   // Registra agua, gastos, comida y peso en 1-2 toques, usando los mismos datos que el resto de la app.
+  let qcOpenView = null;
   (function(){
     var fab = document.getElementById("qc-fab");
     var sheet = document.getElementById("qc-sheet");
@@ -9992,6 +10043,17 @@ label:has(> .cc-haptics){min-height:44px}
       fab.setAttribute("aria-expanded", "true");
       showView(view || "menu");
     }
+    // V23: con una sola opción elegida, el + la abre directo
+    var DIRECT = { gasto: 1, comida: 1, peso: 1 };
+    function openPlus(){
+      if (isOpen) return;
+      var l = qcItems(), one = l.length === 1 ? l[0] : "";
+      if (one === "dictar") return vzOpen("");
+      if (one === "sos") return openPause();
+      openView(DIRECT[one] ? one : "menu", l.length === 1);
+    }
+    function openView(v, single){ sheet.classList.toggle("qc-single", single !== false); openSheet(v); }
+    qcOpenView = openView;
     function closeSheet(){
       if (!isOpen) return;
       isOpen = false;
@@ -10007,7 +10069,16 @@ label:has(> .cc-haptics){min-height:44px}
       for (var i = 0; i < views.length; i++){
         views[i].hidden = views[i].getAttribute("data-view") !== name;
       }
-      if (name === "menu") refreshMenu();
+      if (name === "menu"){
+        refreshMenu();
+        var its = qcItems(), show = function(k){ return its.indexOf(k) !== -1; };
+        if (!show("habito")) $("qc-habit").hidden = true;
+        sheet.querySelector(".qc-water").hidden = !show("agua");
+        ["gasto", "comida", "peso"].forEach(function(k){ sheet.querySelector('.qc-tile[data-qc-go="' + k + '"]').hidden = !show(k); });
+        $("qc-tiles").hidden = !(show("gasto") || show("comida") || show("peso"));
+        $("qc-tiles").style.gridTemplateColumns = "repeat(" + (["gasto", "comida", "peso"].filter(show).length || 1) + ",1fr)";
+        sheet.querySelectorAll("[data-qi]").forEach(function(n){ n.hidden = !show(n.getAttribute("data-qi")); });
+      }
       if (name === "gasto") setupExpense();
       if (name === "peso") setupWeight();
       if (name === "comida") setupMeal();
@@ -10142,7 +10213,12 @@ label:has(> .cc-haptics){min-height:44px}
         box.appendChild(b);
       });
     }
+    function qcFreq(){ return (state.expenses.favorites || []).concat(expenseSuggestions()).slice(0, 4); }
     function setupExpense(){
+      catTouched = false;
+      var past = activeISO() !== todayISO();
+      $("qc-when").textContent = past ? "Se guarda en " + formatDateLabel(activeISO()) : "";
+      $("qc-freq").innerHTML = qcFreq().map(function(f, i){ return '<button type="button" class="qc-chip" data-qc-freq="' + i + '">' + escapeHtml(f.label) + " " + fmtMoney(f.amount) + "</button>"; }).join("");
       var cats = expenseCategories();
       var saved = lsGet("qc_expense_cat");
       if (!expenseCat || cats.indexOf(expenseCat) === -1){
@@ -10293,7 +10369,14 @@ label:has(> .cc-haptics){min-height:44px}
     }
 
     // ---- Eventos ----
-    fab.addEventListener("click", function(){ openSheet("menu"); });
+    fab.addEventListener("click", openPlus);
+    var catTouched = false;
+    $("qc-note").addEventListener("input", function(){
+      if (catTouched) return;
+      var g = this.value.trim() ? guessExpenseCategory(this.value) : "", cats = expenseCategories();
+      expenseCat = g && cats.indexOf(g) !== -1 ? g : (lsGet("qc_expense_cat") || cats[0]);
+      renderExpenseCats();
+    });
     backdrop.addEventListener("click", closeSheet);
 
     sheet.addEventListener("click", function(e){
@@ -10307,16 +10390,10 @@ label:has(> .cc-haptics){min-height:44px}
       var water = t.getAttribute("data-qc-water");
       if (water) return addWater(Number(water));
 
-      var add = t.getAttribute("data-qc-add");
-      if (add){
-        var amountInput = $("qc-amount");
-        amountInput.value = String(round(num(amountInput.value) + Number(add), 2));
-        amountInput.focus();
-        return;
-      }
-
       var cat = t.getAttribute("data-qc-cat");
-      if (cat !== null){ expenseCat = cat; renderExpenseCats(); return; }
+      if (cat !== null){ expenseCat = cat; catTouched = true; renderExpenseCats(); return; }
+      var fq = t.getAttribute("data-qc-freq");
+      if (fq !== null){ var f0 = qcFreq()[Number(fq)]; if (f0){ $("qc-amount").value = String(f0.amount); $("qc-note").value = f0.label; expenseCat = f0.category; saveExpense(); } return; }
 
       var step = t.getAttribute("data-qc-step");
       if (step){
@@ -10372,7 +10449,7 @@ label:has(> .cc-haptics){min-height:44px}
         if (!document.getElementById("app-shell").classList.contains("active")) return;
         if (document.querySelector(".day-detail-overlay.active, .routine-overlay.active")) return;
         e.preventDefault();
-        openSheet("menu");
+        openPlus();
       }
     });
   })();
@@ -12206,14 +12283,14 @@ label:has(> .cc-haptics){min-height:44px}
     const routines = state.gym.gymRoutines || [];
     const dayTxt = !days.length ? "Sin días marcados" : days.length === 7 ? "Todos los días" : `${days.length} ${days.length === 1 ? "día" : "días"} por semana`;
     box.innerHTML =
+      '<div class="gc-title">Mis rutinas</div><div class="gc-group">' +
+      routines.map((r) => `<button type="button" class="gc-row link" data-gc-routine="${escapeHtml(r.id)}"><div class="gc-lbl"><b>${escapeHtml(r.name)}</b><small>${(r.exercises || []).length} ${(r.exercises || []).length === 1 ? "ejercicio" : "ejercicios"}</small></div><span class="gc-chev">›</span></button>`).join("") +
+      '<button type="button" class="gc-row link add" data-gc-newroutine><div class="gc-lbl"><b>Nueva rutina</b><small>Elige sus ejercicios y series</small></div><span class="gc-chev">+</span></button></div>' +
       '<div class="gc-title">Ajustes del entrenamiento</div><div class="gc-group">' +
       `<div class="gc-row col"><div class="gc-lbl"><b>Días de entrenamiento</b><small>${dayTxt}</small></div><div class="gc-days">${GC_ORDER.map((d) => `<button type="button" data-gc-day="${d}" class="${days.indexOf(d) !== -1 ? "on" : ""}" aria-pressed="${days.indexOf(d) !== -1}" aria-label="${GC_FULL[d]}">${GC_LETTER[d]}</button>`).join("")}</div></div>` +
       `<div class="gc-row col"><div class="gc-lbl"><b>Descanso entre series</b><small>El temporizador arranca solo al registrar una serie</small></div><div class="gc-seg">${GC_RESTS.map((s) => `<button type="button" data-gc-rest="${s}" class="${s === rest ? "on" : ""}">${gcRestLabel(s)}</button>`).join("")}</div></div>` +
       `<div class="gc-row"><div class="gc-lbl"><b>Meta de peso</b><small>${hasGoal ? "Se usa en la gráfica de peso" : "Opcional: la gráfica la usa como guía"}</small></div><div class="gc-inp"><input type="number" inputmode="decimal" step="0.1" min="30" max="250" data-gc-goal value="${hasGoal ? bodyGoal() : ""}" placeholder="—" aria-label="Meta de peso en kilos"><span>kg</span></div></div>` +
-      "</div>" +
-      '<div class="gc-title">Mis rutinas</div><div class="gc-group">' +
-      routines.map((r) => `<button type="button" class="gc-row link" data-gc-routine="${escapeHtml(r.id)}"><div class="gc-lbl"><b>${escapeHtml(r.name)}</b><small>${(r.exercises || []).length} ${(r.exercises || []).length === 1 ? "ejercicio" : "ejercicios"}</small></div><span class="gc-chev">›</span></button>`).join("") +
-      '<button type="button" class="gc-row link add" data-gc-newroutine><div class="gc-lbl"><b>Nueva rutina</b><small>Elige sus ejercicios y series</small></div><span class="gc-chev">+</span></button></div>';
+      "</div>";
   }
   (function wireGymConfig() {
     const box = document.getElementById("gym-config");
@@ -12244,10 +12321,7 @@ label:has(> .cc-haptics){min-height:44px}
       }
       const rt = e.target.closest("[data-gc-routine]");
       if (rt) {
-        state.gym.activeRoutineId = rt.dataset.gcRoutine;
-        saveState();
-        renderGym();
-        openRoutineManager();
+        openRoutineManager(rt.dataset.gcRoutine);
         return;
       }
       if (e.target.closest("[data-gc-newroutine]")) {
@@ -12999,7 +13073,9 @@ label:has(> .cc-haptics){min-height:44px}
     let off = false;
     try { off = localStorage.getItem("cc_night_off") === st.sd; } catch (e) { /* sin almacenamiento */ }
     const nightOn = !!(s.night && (st.kind === "night" || st.kind === "late") && !off);
+    const wasNight = document.body.classList.contains("cc-night");
     document.body.classList.toggle("cc-night", nightOn);
+    if (nightOn !== wasNight) ccFocusSet(nightOn || ccFocusOn());
     if (nightOn) {
       const a = box.querySelector(".sl-actions");
       if (a) a.insertAdjacentHTML("beforeend", '<button class="sl-link" data-sl-nightoff type="button">Salir del modo noche</button>');
@@ -13308,10 +13384,10 @@ label:has(> .cc-haptics){min-height:44px}
   function renderWeekStrip() {
     const box = document.getElementById("week-strip");
     if (!box || !state || !state.settings) return;
-    const cur = activeISO(), today = todayISO(), days = v18Days(cur), C = 2 * Math.PI * 18.5;
+    const cur = activeISO(), today = todayISO(), days = v18Days(cur), C = 2 * Math.PI * 18.5, hist = historyByISO();
     if (box.dataset.week !== days[0]) {
       box.dataset.week = days[0];
-      box.innerHTML = days.map((d, i) => '<button type="button" class="ws-d" data-ws="' + d + '"><span>' + WEEK_LETTERS[i] + '</span><svg viewBox="0 0 42 42" aria-hidden="true"><circle class="t f" cx="21" cy="21" r="18.5"/><circle class="p" cx="21" cy="21" r="18.5" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + C.toFixed(1) + '"/><text x="21" y="21.500">' + Number(d.slice(8)) + "</text></svg></button>").join("");
+      box.innerHTML = days.map((d, i) => '<button type="button" class="ws-d" data-ws="' + d + '"><span>' + WEEK_LETTERS[i] + " <b>" + Number(d.slice(8)) + '</b></span><svg viewBox="0 0 42 42" aria-hidden="true"><circle class="t f" cx="21" cy="21" r="18.5"/><circle class="p" cx="21" cy="21" r="18.5" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + C.toFixed(1) + '"/><text x="21" y="21.500"></text></svg></button>').join("");
       void box.offsetWidth;
     }
     days.forEach((d) => {
@@ -13323,7 +13399,10 @@ label:has(> .cc-haptics){min-height:44px}
       const p = b.querySelector(".p");
       p.style.strokeDashoffset = (C * (1 - pct / 100)).toFixed(1);
       p.style.opacity = pct > 0 ? "1" : "0";
-      b.setAttribute("aria-label", DAY_FULL[dateFromISO(d).getDay()] + " " + Number(d.slice(8)) + (fut ? "" : ", " + pct + "%"));
+      const none = !fut && !pct && d !== today && !hist[d] && !anTouched(d);
+      b.classList.toggle("none", none);
+      b.querySelector("text").textContent = fut ? "" : none ? "–" : pct + "%";
+      b.setAttribute("aria-label", DAY_FULL[dateFromISO(d).getDay()] + " " + Number(d.slice(8)) + (fut ? "" : none ? ", sin registro" : ", " + pct + "%"));
       if (d === cur) b.setAttribute("aria-current", "date"); else b.removeAttribute("aria-current");
     });
     const f = document.getElementById("finish-day-btn");
@@ -13827,7 +13906,7 @@ label:has(> .cc-haptics){min-height:44px}
     const show = (k) => !(w[k] != null && Number(w[k]) <= 0), st = calculateStreak();
     const wrap = (x) => '<div class="fl-chips">' + x + "</div>";
     head.innerHTML = '<div class="r100-head"><button type="button" class="r100-big" data-r100-why aria-label="' + pct + '%, ver cómo se calcula tu día">' + pct + '%</button><div class="r100-tx"><b>' +
-      (pct >= 100 ? (today ? "¡Día completo!" : "Ese día quedó completo") : today ? "Toca lo que ya hiciste" : "Toca lo que hiciste ese día") + "</b><span>" + (pct >= 100 ? "No te falta nada" : "Te falta " + (100 - pct) + "%") + (st ? ", racha de " + anPl(st, "día", "días") : "") + "</span></div></div>";
+      (pct >= 100 ? (today ? "¡Día completo!" : "Ese día quedó completo") : document.body.classList.contains("cc-focus") ? (today ? "Toca lo que ya hiciste" : "Toca lo que hiciste ese día") : today ? "Tu día" : "Ese día") + "</b><span>" + (pct >= 100 ? "No te falta nada" : "Te falta " + (100 - pct) + "%") + (st ? ", racha de " + anPl(st, "día", "días") : "") + "</span></div></div>";
     let h = "";
     const hs = state.habits.filter((x) => onOn(x, iso) && (x.name || "").trim());
     if (show("habitos")) {
@@ -13868,12 +13947,15 @@ label:has(> .cc-haptics){min-height:44px}
     onHint();
   }
   function onGrow(ta) { ta.style.height = "auto"; ta.style.height = Math.min(220, Math.max(48, ta.scrollHeight)) + "px"; }
-  function ccFocusOn() { try { return localStorage.getItem("cc_focus") !== "0"; } catch (e) { return true; } }
-  function ccFocusSet(on) {
+  function ccFocusOn() { try { return localStorage.getItem("cc_home") !== "0"; } catch (e) { return true; } }
+  // V22: Inicio tiene dos vistas y solo se ve una a la vez. Se recuerda la que tú eliges;
+  // cuando la app te lleva a una sección (keep = false) no cambia tu elección.
+  function ccFocusSet(on, keep) {
+    const was = document.body.classList.contains("cc-focus");
     document.body.classList.toggle("cc-focus", !!on);
-    try { localStorage.setItem("cc_focus", on ? "1" : "0"); } catch (e) { /* sin almacenamiento */ }
-    const t = document.querySelector("[data-r100-focus]");
-    if (t) t.textContent = on ? "Ver detalles y editar" : "Ocultar detalles";
+    if (keep) { try { localStorage.setItem("cc_home", on ? "1" : "0"); } catch (e) { /* sin almacenamiento */ } }
+    document.querySelectorAll("[data-fl-view]").forEach((b) => b.setAttribute("aria-selected", String((b.dataset.flView === "rapido") === !!on)));
+    if (was !== !!on) { try { renderRemaining(); } catch (e) { /* aún sin datos */ } }
   }
 
   // ---- la línea ----
@@ -13920,9 +14002,9 @@ label:has(> .cc-haptics){min-height:44px}
     if (!dash || document.getElementById("r100-card")) return;
     const card = document.createElement("div");
     card.className = "card r100-card"; card.id = "r100-card";
-    card.innerHTML = '<div id="fl-head"></div>' +
+    card.innerHTML = '<div id="fl-head"></div><div class="fl-view" role="tablist" aria-label="Vista de Inicio"><button type="button" role="tab" data-fl-view="rapido">Llenado rápido</button><button type="button" role="tab" data-fl-view="secciones">Mis secciones</button></div><div id="fl-body">' +
       '<div class="on-box" id="on-box"><textarea id="on-in" rows="1" aria-label="Escribe o dicta lo que hiciste" autocomplete="off" autocapitalize="sentences" enterkeyhint="done"></textarea><button type="button" id="on-mic" aria-label="Dictar">' + v7Icon("mic") + '</button></div><div id="on-prev" aria-live="polite" hidden></div>' +
-      '<div id="fl-list"></div><section class="fl-sec" id="fl-note-sec"><div class="fl-h"><b>Nota</b></div><textarea id="fl-note" rows="1" placeholder="¿Cómo te fue?" aria-label="Nota del día"></textarea></section><div id="fl-dues"></div><button type="button" class="fl-all" data-r100-focus></button>';
+      '<div id="fl-list"></div><section class="fl-sec" id="fl-note-sec"><div class="fl-h"><b>Nota</b></div><textarea id="fl-note" rows="1" placeholder="¿Cómo te fue?" aria-label="Nota del día"></textarea></section></div><div id="fl-dues"></div>';
     dash.insertBefore(card, dash.firstChild);
     ccFocusSet(ccFocusOn());
     const inp = document.getElementById("on-in"), note = document.getElementById("fl-note");
@@ -13940,7 +14022,7 @@ label:has(> .cc-haptics){min-height:44px}
       if (g("data-on-save")) return onSave();
       if ((v = g("data-on-del"))) { on.items.splice(Number(v === true ? 0 : v), 1); return onRender(); }
       if ((v = g("data-on-sw"))) { x = on.items[Number(v === true ? 0 : v)]; x.k = x.k === "note" ? "todo" : "note"; return onRender(); }
-      if (g("data-r100-focus")) { ccFocusSet(!document.body.classList.contains("cc-focus")); if (!document.body.classList.contains("cc-focus")) document.getElementById("habits-card").scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+      if ((v = g("data-fl-view"))) { Haptics.buzz("tick"); onStop(); return ccFocusSet(v === "rapido", true); }
       if ((v = g("data-fl-habit"))) {
         x = state.habits.find((q) => q.id === v);
         if (!x) return;
@@ -13963,7 +14045,7 @@ label:has(> .cc-haptics){min-height:44px}
         afterExpenseChange(); done("success");
         return V7Toast.show(x.label + " " + fmtMoney(x.amount) + " guardado", () => { state.expensesLog[iso] = (state.expensesLog[iso] || []).filter((q) => q.id !== en.id); afterExpenseChange(); renderRemaining(); });
       }
-      if (g("data-fl-exp")) { document.getElementById("qc-fab").click(); return document.querySelector('#qc-sheet [data-qc-go="gasto"]').click(); }
+      if (g("data-fl-exp")) { return qcOpenView("gasto"); }
       if ((v = g("data-fl-todo"))) { x = state.todos.find((q) => q.id === v); if (!x) return; x.done = !x.done; renderTodos(); return done(x.done ? "success" : "undo"); }
       if (g("data-fl-addtodo")) { inp.value = "Pendiente: "; onGrow(inp); on.items = []; onRender(); inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); return; }
       if (g("data-fl-content")) { if (contentPublishedOn(iso)) return switchWorkspace("content"); const is = !!(state.content.dayLog || {})[iso]; if (!is && contentActiveOn(iso)) return switchWorkspace("content"); flContent(iso, !is); return done(is ? "undo" : "success"); }
@@ -14048,6 +14130,255 @@ label:has(> .cc-haptics){min-height:44px}
       clearTimeout(t);
       t = setTimeout(() => document.body.classList.remove("fab-off"), 1600);
     }, { passive: true });
+  })();
+
+  // =====================================================================
+  // V23 · Editor de rutinas de gym: se arma en un borrador y nada cambia hasta "Guardar rutina"
+  // =====================================================================
+  const GM_LIB = {
+    Pecho: [["Press de banca", "3x8-10"], ["Press inclinado con mancuernas", "3x8-10"], ["Press en máquina", "3x10-12"], ["Aperturas en polea", "3x12-15"], ["Peck deck", "3x12-15"], ["Fondos en paralelas", "3x8-12"], ["Lagartijas", "3x10-15"]],
+    Espalda: [["Jalón al pecho", "3x8-12"], ["Dominadas", "3x6-8"], ["Remo", "3x8-12"], ["Remo con barra", "3x8-10"], ["Remo en polea baja", "3x10-12"], ["Remo con mancuerna", "3x8-12"], ["Pullover en polea", "3x12-15"], ["Peso muerto", "3x5"], ["Hiperextensiones", "3x12-15"]],
+    Hombro: [["Press militar", "3x8-10"], ["Press de hombro con mancuernas", "3x8-10"], ["Elevaciones laterales", "3x12-15"], ["Elevaciones frontales", "3x12-15"], ["Pájaros", "3x12-15"], ["Face pull", "3x12-15"], ["Encogimientos", "3x10-12"]],
+    Pierna: [["Sentadilla", "3x6-10"], ["Prensa", "3x10-12"], ["Hack squat", "3x8-10"], ["Peso muerto rumano", "3x8-10"], ["Sentadilla búlgara", "3x8-10"], ["Desplantes", "3x10-12"], ["Extensión de cuádriceps", "3x10-15"], ["Curl femoral", "3x10-15"], ["Pantorrilla de pie", "4x12-15"], ["Pantorrilla sentado", "4x12-15"]],
+    Glúteo: [["Hip thrust", "3x8-10"], ["Patada de glúteo", "3x12-15"], ["Abducción en máquina", "3x15-20"], ["Aducción en máquina", "3x12-15"]],
+    Brazo: [["Curl de bíceps", "3x10-12"], ["Curl con barra", "3x8-10"], ["Curl martillo", "3x10-12"], ["Curl predicador", "3x10-12"], ["Extensión de tríceps en polea", "3x10-12"], ["Press francés", "3x8-10"], ["Extensión sobre la cabeza", "3x10-12"]],
+    Abdomen: [["Plancha", "3x45 s"], ["Crunch en polea", "3x12-15"], ["Elevación de piernas", "3x10-15"], ["Rueda abdominal", "3x8-12"], ["Giro ruso", "3x15-20"]],
+  };
+  const GM_BASE = {
+    Push: ["Press de banca", "Press militar", "Aperturas en polea", "Elevaciones laterales", "Extensión de tríceps en polea"],
+    Pull: ["Jalón al pecho", "Remo", "Face pull", "Curl de bíceps", "Curl martillo"],
+    Pierna: ["Sentadilla", "Peso muerto rumano", "Extensión de cuádriceps", "Curl femoral", "Pantorrilla de pie"],
+    Torso: ["Press de banca", "Remo", "Press militar", "Jalón al pecho", "Curl de bíceps"],
+    "Cuerpo completo": ["Sentadilla", "Press de banca", "Remo", "Press militar", "Plancha"],
+  };
+  const GM_REPS = ["5", "6-8", "6-10", "8-10", "8-12", "10-12", "10-15", "12-15", "15-20", "30 s", "45 s", "60 s"];
+  const gm = { d: null, was: "", base: "", pick: null, q: "", group: "", ask: false, msg: "" };
+  function gmBox() { return document.getElementById("routine-manager-overlay"); }
+  function gmKey(n) { return normText(n).trim(); }
+  function gmLibMeta(n) { for (const g in GM_LIB) { const x = GM_LIB[g].find((e) => gmKey(e[0]) === gmKey(n)); if (x) return x[1]; } return ""; }
+  function gmSplit(meta) { const m = String(meta || "").match(/^\s*(\d+)\s*[x×*]\s*(.+?)\s*$/i); return m ? { sets: Math.max(1, Math.min(10, Number(m[1]))), reps: m[2].replace(/\s*[-–]\s*/g, "-") } : null; }
+  // los que ya usas: de tus rutinas y de tus entrenamientos
+  function gmMine() {
+    const out = [], seen = {};
+    const add = (n, meta) => { const k = gmKey(n || ""); if (!k) return; if (!seen[k]) out.push((seen[k] = [n, meta || ""])); else if (!seen[k][1] && meta) seen[k][1] = meta; };
+    (state.gym.gymRoutines || []).forEach((r) => (r.exercises || []).forEach((e) => add(e.name, e.meta)));
+    Object.keys(state.gym.workoutLog || {}).sort().reverse().slice(0, 60).forEach((d) => (state.gym.workoutLog[d].exercises || []).forEach((e) => add(e.name, "")));
+    return out;
+  }
+  function gmDirty() { return !!gm.d && JSON.stringify(gm.d) !== gm.was; }
+
+  function openRoutineManager(id) {
+    const r = (state.gym.gymRoutines || []).find((x) => x.id === id);
+    gm.d = r ? { id: r.id, name: r.name, exercises: r.exercises.map((e) => Object.assign({}, e)) } : { id: "", name: "", exercises: [] };
+    gm.was = JSON.stringify(gm.d); gm.base = ""; gm.pick = null; gm.ask = false; gm.msg = "";
+    const o = gmBox();
+    o.classList.add("open"); o.setAttribute("aria-hidden", "false");
+    gmRender();
+    o.querySelector(".gm-body").scrollTop = 0;
+  }
+  function closeRoutineManager() {
+    const o = gmBox();
+    o.classList.remove("open"); o.setAttribute("aria-hidden", "true");
+    gm.d = null; gm.pick = null;
+    renderGym();
+  }
+  function gmLeave() {
+    if (gm.pick) { gm.pick = null; return gmRender(); }
+    if (gmDirty()) { gm.ask = true; return gmFoot(); }
+    closeRoutineManager();
+  }
+  function gmRow(e, i) {
+    const s = gmSplit(e.meta), odd = !s && e.meta;
+    const opts = s && GM_REPS.indexOf(s.reps) === -1 ? [s.reps].concat(GM_REPS) : GM_REPS;
+    return '<li class="gm-ex" data-i="' + i + '"><button type="button" class="gm-grip" data-gm-grip aria-label="Mover ' + escapeHtml(e.name) + '. Usa las flechas arriba y abajo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14M5 15h14"/></svg></button>' +
+      '<div class="gm-mid"><button type="button" class="gm-name" data-gm-swap="' + i + '">' + escapeHtml(e.name) + "</button>" +
+      (odd ? '<input class="gm-free" data-gm-free="' + i + '" value="' + escapeHtml(e.meta) + '" aria-label="Meta de ' + escapeHtml(e.name) + '">' :
+        '<div class="gm-set"><span class="gm-step"><button type="button" data-gm-sets="-1" aria-label="Una serie menos">−</button><b>' + (s ? s.sets : 3) + '</b><button type="button" data-gm-sets="1" aria-label="Una serie más">+</button></span><i>' + ((s ? s.sets : 3) === 1 ? "serie de" : "series de") + '</i><span class="gm-reps"><select data-gm-reps aria-label="Repeticiones">' + (s ? "" : '<option value="">elige</option>') + opts.map((r) => "<option" + (s && s.reps === r ? " selected" : "") + ">" + escapeHtml(r) + "</option>").join("") + "</select></span></div>") +
+      '</div><button type="button" class="gm-x" data-gm-del="' + i + '" aria-label="Quitar ' + escapeHtml(e.name) + '">×</button></li>';
+  }
+  function gmRender() {
+    const o = gmBox(), d = gm.d;
+    if (!d) return;
+    const body = o.querySelector(".gm-body"), fresh = !d.id;
+    o.querySelector(".gm-back").innerHTML = gm.pick ? "‹" : "×";
+    o.querySelector(".gm-back").setAttribute("aria-label", gm.pick ? "Volver a la rutina" : "Cerrar");
+    o.querySelector("h2").textContent = gm.pick ? (gm.pick.swap != null ? "Cambiar ejercicio" : "Agregar ejercicios") : fresh ? "Nueva rutina" : "Editar rutina";
+    if (gm.pick) { body.innerHTML = '<input class="gm-search" id="gm-q" type="search" placeholder="Buscar o escribir uno nuevo" autocomplete="off" enterkeyhint="done" aria-label="Buscar ejercicio"><div class="gm-groups">' + [""].concat(Object.keys(GM_LIB)).map((g) => '<button type="button" data-gm-group="' + g + '" aria-pressed="' + (gm.group === g) + '">' + (g || "Todos") + "</button>").join("") + '</div><div id="gm-res"></div>'; document.getElementById("gm-q").value = gm.q; gmResults(); return gmFoot(); }
+    const sets = d.exercises.reduce((n, e) => n + (gmSplit(e.meta) || { sets: 3 }).sets, 0);
+    const useBase = fresh && (!d.exercises.length || gm.base);
+    body.innerHTML = '<input class="gm-title" id="gm-title" maxlength="40" placeholder="Nombre de la rutina" autocomplete="off" enterkeyhint="done" aria-label="Nombre de la rutina">' +
+      (useBase ? '<p class="gm-lead">Empieza con una base y cámbiala a tu gusto, o ármala desde cero.</p><div class="gm-groups wrap">' + Object.keys(GM_BASE).map((b) => '<button type="button" data-gm-base="' + b + '" aria-pressed="' + (gm.base === b) + '">' + b + "</button>").join("") + "</div>" : "") +
+      (d.exercises.length ? '<div class="gm-sum">' + anPl(d.exercises.length, "ejercicio", "ejercicios") + ", " + anPl(sets, "serie", "series") + '</div><ul class="gm-list">' + d.exercises.map(gmRow).join("") + "</ul>" : "") +
+      '<button type="button" class="gm-add" data-gm-add>+ Agregar ejercicios</button>' +
+      (!fresh && state.gym.gymRoutines.length > 1 ? '<button type="button" class="gm-kill" data-gm-kill>Eliminar rutina</button>' : "");
+    document.getElementById("gm-title").value = d.name;
+    gmFoot();
+  }
+  function gmFoot() {
+    const f = gmBox().querySelector(".gm-foot");
+    if (gm.pick) { const n = gm.pick.added.length; f.innerHTML = gm.pick.swap != null ? "" : '<button type="button" class="btn btn-accent" data-gm-done>' + (n ? "Listo, " + anPl(n, "agregado", "agregados") : "Listo") + "</button>"; f.hidden = gm.pick.swap != null; return; }
+    f.hidden = false;
+    f.innerHTML = gm.ask ? '<p>¿Salir sin guardar los cambios?</p><div class="gm-two"><button type="button" class="btn btn-ghost" data-gm-out>Salir</button><button type="button" class="btn btn-accent" data-gm-stay>Seguir editando</button></div>' :
+      (gm.msg ? '<p role="alert">' + gm.msg + "</p>" : "") + '<button type="button" class="btn btn-accent" data-gm-save>Guardar rutina</button>';
+  }
+  function gmResults() {
+    const q = gmKey(gm.q), box = document.getElementById("gm-res"), has = (n) => gm.d.exercises.some((e) => gmKey(e.name) === gmKey(n));
+    const hit = (n) => !q || q.split(/\s+/).every((w) => gmKey(n).indexOf(w) !== -1), seen = {};
+    let exact = false, h = "";
+    const block = (title, list) => {
+      const l = list.filter((e) => { const k = gmKey(e[0]); if (k === q) exact = true; if (seen[k] || !hit(e[0])) return false; seen[k] = 1; return true; });
+      if (l.length) h += "<h3>" + title + "</h3>" + l.map((e) => { const on2 = has(e[0]); return '<button type="button" class="gm-opt" data-gm-pick="' + escapeHtml(e[0]) + '" data-meta="' + escapeHtml(e[1] || gmLibMeta(e[0]) || "3x8-12") + '" aria-pressed="' + on2 + '"><span>' + escapeHtml(e[0]) + '</span><i aria-hidden="true">' + (on2 ? "✓" : gm.pick.swap != null ? "" : "+") + "</i></button>"; }).join("");
+    };
+    if (!gm.group) block("Los que ya usas", gmMine());
+    Object.keys(GM_LIB).forEach((g) => { if (!gm.group || gm.group === g) block(g, GM_LIB[g]); });
+    const nm = gm.q.trim();
+    box.innerHTML = (nm && !exact ? '<button type="button" class="gm-opt new" data-gm-pick="' + escapeHtml(nm.charAt(0).toUpperCase() + nm.slice(1)) + '" data-meta="3x8-12"><span>Crear “' + escapeHtml(nm) + '”</span><i aria-hidden="true">+</i></button>' : "") + h;
+  }
+  function gmPick(name, meta) {
+    const ex = gm.d.exercises, i = ex.findIndex((e) => gmKey(e.name) === gmKey(name));
+    Haptics.buzz("tick");
+    gm.msg = "";
+    if (gm.pick.swap != null) {
+      if (i === -1) ex[gm.pick.swap] = { name, meta: ex[gm.pick.swap].meta || meta };
+      gm.pick = null; return gmRender();
+    }
+    if (i !== -1) { ex.splice(i, 1); gm.pick.added = gm.pick.added.filter((n) => n !== gmKey(name)); }
+    else { ex.push({ name, meta }); gm.pick.added.push(gmKey(name)); if (gm.q) { gm.q = ""; document.getElementById("gm-q").value = ""; } }
+    gmResults(); gmFoot();
+  }
+  function gmSave() {
+    const d = gm.d, name = d.name.trim();
+    if (!name || !d.exercises.length) {
+      gm.msg = !name ? "Ponle un nombre a tu rutina." : "Agrega al menos un ejercicio.";
+      gmFoot(); Haptics.buzz("undo");
+      if (!name) document.getElementById("gm-title").focus();
+      return;
+    }
+    const ex = d.exercises.map((e) => Object.assign({}, e, { name: e.name, meta: e.meta || "" }));
+    const r = d.id && state.gym.gymRoutines.find((x) => x.id === d.id);
+    if (r) { r.name = name; r.exercises = ex; } else { const n = { id: d.id || uid(), name, exercises: ex }; state.gym.gymRoutines.push(n); }
+    saveState(); Haptics.buzz("success"); closeRoutineManager(); updateProgress();
+    V7Toast.show(d.id ? "Cambios guardados" : name + " está lista", null, 2600);
+  }
+  function gmKill() {
+    const i = state.gym.gymRoutines.findIndex((x) => x.id === gm.d.id);
+    if (i === -1 || state.gym.gymRoutines.length < 2) return;
+    const r = state.gym.gymRoutines.splice(i, 1)[0], act = state.gym.activeRoutineId;
+    if (act === r.id) state.gym.activeRoutineId = state.gym.gymRoutines[0].id;
+    saveState(); closeRoutineManager(); updateProgress();
+    V7Toast.show(r.name + " eliminada", () => { state.gym.gymRoutines.splice(Math.min(i, state.gym.gymRoutines.length), 0, r); state.gym.activeRoutineId = act; saveState(); renderGym(); renderGymConfig(); updateProgress(); }, 6000);
+  }
+  function gmMove(a, b) {
+    const ex = gm.d.exercises;
+    if (b < 0 || b >= ex.length || a === b) return false;
+    ex.splice(b, 0, ex.splice(a, 1)[0]);
+    return true;
+  }
+  (function gmSetup() {
+    const o = gmBox();
+    if (!o) return;
+    o.addEventListener("click", (e) => {
+      if (!gm.d) return;
+      if (e.target === o) return gmLeave();
+      const g = (a) => { const n = e.target.closest("[" + a + "]"); return n ? n.getAttribute(a) || "" : null; };
+      let v;
+      if (e.target.closest(".gm-back")) return gmLeave();
+      if (g("data-gm-save") !== null) return gmSave();
+      if (g("data-gm-out") !== null) return closeRoutineManager();
+      if (g("data-gm-stay") !== null) { gm.ask = false; return gmFoot(); }
+      if (g("data-gm-done") !== null) { gm.pick = null; return gmRender(); }
+      if (g("data-gm-kill") !== null) return gmKill();
+      if ((v = g("data-gm-base")) !== null) {
+        const old = gm.base; gm.base = gm.base === v ? "" : v;
+        if (!gm.d.name.trim() || gm.d.name === old) gm.d.name = gm.base;
+        gm.d.exercises = gm.base ? GM_BASE[gm.base].map((n) => ({ name: n, meta: gmLibMeta(n) })) : [];
+        gm.msg = ""; Haptics.buzz("tick"); return gmRender();
+      }
+      if (g("data-gm-add") !== null) { gm.pick = { added: [] }; gm.base = ""; gm.q = ""; gm.group = ""; gmRender(); o.querySelector(".gm-body").scrollTop = 0; return; }
+      if ((v = g("data-gm-swap")) !== null) { gm.pick = { swap: Number(v), added: [] }; gm.q = ""; gm.group = ""; gmRender(); o.querySelector(".gm-body").scrollTop = 0; return; }
+      if ((v = g("data-gm-group")) !== null) { gm.group = v; o.querySelectorAll("[data-gm-group]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.gmGroup === v))); return gmResults(); }
+      if ((v = g("data-gm-pick")) !== null) return gmPick(v, e.target.closest("[data-gm-pick]").dataset.meta);
+      if ((v = g("data-gm-del")) !== null) { gm.d.exercises.splice(Number(v), 1); gm.base = ""; Haptics.buzz("undo"); return gmRender(); }
+      if ((v = g("data-gm-sets")) !== null) {
+        const ex = gm.d.exercises[Number(e.target.closest(".gm-ex").dataset.i)], s = gmSplit(ex.meta) || { sets: 3, reps: "8-12" };
+        ex.meta = Math.max(1, Math.min(10, s.sets + Number(v))) + "x" + s.reps; Haptics.buzz("tick"); gmRender();
+      }
+    });
+    o.addEventListener("input", (e) => {
+      if (!gm.d) return;
+      if (e.target.id === "gm-title") { gm.d.name = e.target.value; if (gm.msg) { gm.msg = ""; gmFoot(); } }
+      if (e.target.id === "gm-q") { gm.q = e.target.value; gmResults(); }
+      if (e.target.dataset.gmFree) gm.d.exercises[Number(e.target.dataset.gmFree)].meta = e.target.value;
+    });
+    o.addEventListener("change", (e) => {
+      if (!gm.d || !e.target.matches("[data-gm-reps]") || !e.target.value) return;
+      const ex = gm.d.exercises[Number(e.target.closest(".gm-ex").dataset.i)];
+      ex.meta = (gmSplit(ex.meta) || { sets: 3 }).sets + "x" + e.target.value; gmRender();
+    });
+    o.addEventListener("keydown", (e) => {
+      if (!gm.d) return;
+      if (e.key === "Escape") { e.stopPropagation(); return gmLeave(); }
+      if (e.key === "Enter" && e.target.id === "gm-title") { e.preventDefault(); e.target.blur(); }
+      if (e.key === "Enter" && e.target.id === "gm-q") { e.preventDefault(); const f = document.querySelector("#gm-res .gm-opt"); if (gm.q.trim() && f && f.getAttribute("aria-pressed") !== "true") f.click(); }
+      if ((e.key === "ArrowUp" || e.key === "ArrowDown") && e.target.closest("[data-gm-grip]")) {
+        e.preventDefault();
+        const a = Number(e.target.closest(".gm-ex").dataset.i), b = a + (e.key === "ArrowUp" ? -1 : 1);
+        if (gmMove(a, b)) { gmRender(); o.querySelectorAll("[data-gm-grip]")[b].focus(); }
+      }
+    });
+    // arrastrar para cambiar el orden
+    let dr = null;
+    o.addEventListener("pointerdown", (e) => {
+      const h = e.target.closest && e.target.closest("[data-gm-grip]");
+      if (!h || !gm.d) return;
+      e.preventDefault();
+      const li = h.closest(".gm-ex");
+      dr = { li, y: e.clientY, h, id: e.pointerId };
+      try { h.setPointerCapture(e.pointerId); } catch (x) { /* sin captura */ }
+      li.classList.add("drag"); Haptics.buzz("tick");
+    });
+    o.addEventListener("pointermove", (e) => {
+      if (!dr || e.pointerId !== dr.id) return;
+      const dy = e.clientY - dr.y, li = dr.li, up = li.previousElementSibling, dn = li.nextElementSibling;
+      const go = (n, before) => { const t0 = li.offsetTop; li.parentNode.insertBefore(before ? li : n, before ? n : li); dr.y += li.offsetTop - t0; Haptics.buzz("tick"); };
+      if (up && dy < -up.offsetHeight / 2) go(up, true); else if (dn && dy > dn.offsetHeight / 2) go(dn, false);
+      li.style.transform = "translateY(" + (e.clientY - dr.y) + "px)";
+    });
+    const drop = (e) => {
+      if (!dr || e.pointerId !== dr.id) return;
+      const ids = [...dr.li.parentNode.children].map((n) => Number(n.dataset.i)), ex = gm.d ? gm.d.exercises : null;
+      dr = null;
+      if (ex) { gm.d.exercises = ids.map((i) => ex[i]); gmRender(); }
+    };
+    o.addEventListener("pointerup", drop);
+    o.addEventListener("pointercancel", drop);
+  })();
+
+  // ---- el botón + : por defecto solo gastos; lo demás lo activas tú ----
+  const QC_ITEMS = [["gasto", "Gasto", "Monto, en qué y categoría"], ["dictar", "Dictar gastos", "Varios gastos con tu voz"], ["comida", "Comida", "Marca o escribe qué comiste"], ["agua", "Agua", "Suma vasos con un toque"], ["peso", "Peso", "Tu peso de hoy"], ["habito", "Siguiente hábito", "Marca el que sigue en tu lista"], ["sos", "SOS", "También tiene su propio botón"]];
+  function qcItems() { const l = (Array.isArray(state.settings.qcItems) ? state.settings.qcItems : []).filter((k) => QC_ITEMS.some((q) => q[0] === k)); return l.length ? QC_ITEMS.map((q) => q[0]).filter((k) => l.indexOf(k) !== -1) : ["gasto"]; }
+  function qcCfgRender() {
+    const l = qcItems();
+    document.getElementById("qc-cfg-list").innerHTML = QC_ITEMS.map((q) => { const on2 = l.indexOf(q[0]) !== -1; return '<button type="button" class="qf-row" role="switch" aria-checked="' + on2 + '" data-qf="' + q[0] + '"><span><b>' + q[1] + "</b><small>" + q[2] + '</small></span><i aria-hidden="true"></i></button>'; }).join("");
+    const one = l.length === 1, nm = QC_ITEMS.find((q) => q[0] === l[0])[1].toLowerCase();
+    document.getElementById("qc-cfg-note").textContent = one ? "El botón + abre directo: " + nm + "." : "El botón + abre un menú con estas " + l.length + " opciones.";
+  }
+  (function qcCfgSetup() {
+    const m = document.getElementById("qc-cfg-modal"), b = document.getElementById("manage-qc-btn");
+    if (!m || !b) return;
+    const show = (v) => { m.classList.toggle("active", v); m.setAttribute("aria-hidden", String(!v)); };
+    b.addEventListener("click", () => { closePersonalizePopover(); qcCfgRender(); show(true); });
+    m.addEventListener("click", (e) => {
+      if (e.target === m || e.target.closest("[data-qf-close]")) return show(false);
+      const r = e.target.closest("[data-qf]");
+      if (!r) return;
+      const l = qcItems(), k = r.dataset.qf, i = l.indexOf(k);
+      if (i !== -1 && l.length === 1) { document.getElementById("qc-cfg-note").textContent = "Deja al menos una opción encendida."; Haptics.buzz("undo"); return; }
+      if (i === -1) l.push(k); else l.splice(i, 1);
+      state.settings.qcItems = l; saveState(); Haptics.buzz("tick"); qcCfgRender();
+      const f = m.querySelector('[data-qf="' + k + '"]'); if (f) f.focus({ preventScroll: true });
+    });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && m.classList.contains("active")) show(false); });
   })();
 
   // =====================================================================
