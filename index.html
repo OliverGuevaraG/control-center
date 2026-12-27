@@ -3008,6 +3008,26 @@ label:has(> .cc-haptics){min-height:44px}
 .sh-tip{margin:16px 0 0;font-size:13.5px;line-height:1.45;color:var(--text-secondary)}
 @media (min-width:700px){.sh-banner{padding:22px 26px;gap:28px}}
 </style>
+
+<style id="v26-css">
+/* ===== V26: widgets del iPhone ===== */
+#wd-overlay .gm-body>p{margin:0 0 20px;font-size:15.5px;line-height:1.5;color:var(--text-secondary)}
+.wd-steps{list-style:none;margin:0;padding:0;counter-reset:wd}
+.wd-steps>li{position:relative;padding:0 0 26px 44px;counter-increment:wd}
+.wd-steps>li::before{content:counter(wd);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--bg-elevated-2);font-size:14.5px;font-weight:600;line-height:28px;text-align:center}
+.wd-steps>li:not(:last-child)::after{content:"";position:absolute;left:13.5px;top:36px;bottom:8px;width:1px;background:var(--border-strong)}
+.wd-steps h3{margin:0 0 4px;font-family:inherit;font-size:17px;font-weight:600;line-height:28px;letter-spacing:0}
+.wd-steps p,.wd-more p,.wd-more li{margin:0 0 12px;font-size:15px;line-height:1.5;color:var(--text-secondary)}
+.wd-steps p b,.wd-more b{color:var(--text);font-weight:600}
+.wd-steps .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;font-size:15.5px;text-decoration:none}
+.wd-set{margin:0 0 4px;border-radius:14px;background:var(--bg-elevated-2);font-size:14.5px}
+.wd-set div{display:flex;justify-content:space-between;gap:14px;padding:11px 14px}
+.wd-set div+div{border-top:1px solid var(--border)}
+.wd-set dt{color:var(--text-secondary)}.wd-set dd{margin:0;text-align:right;font-weight:600}
+.wd-more{border-top:1px solid var(--border)}
+.wd-more summary{padding:15px 0;font-size:15.5px;font-weight:600;cursor:pointer}
+.wd-more ol{margin:0;padding-left:20px}
+</style>
 </head>
 <body>
 
@@ -3463,6 +3483,7 @@ label:has(> .cc-haptics){min-height:44px}
   <button class="btn btn-ghost" id="manage-quotes-btn" type="button" style="width:100%; margin-bottom:8px;">✍️ Administrar frases</button>
   <button class="btn btn-ghost" id="manage-weights-btn" type="button" style="width:100%; margin-bottom:10px;">⚖️ Ponderar categorías</button>
   <button class="btn btn-ghost" id="manage-qc-btn" type="button" style="width:100%; margin-bottom:10px;">➕ Qué abre el botón +</button>
+  <button class="btn btn-ghost" id="manage-widgets-btn" type="button" style="width:100%; margin-bottom:10px;">📱 Widgets del iPhone</button>
   <button class="btn btn-ghost sp-close-btn" id="personalize-close-btn" type="button">Listo</button>
 </div>
 
@@ -3684,6 +3705,24 @@ label:has(> .cc-haptics){min-height:44px}
     <div class="workout-footer"><button class="btn btn-ghost" id="workout-cancel" type="button">Cancelar</button><button class="btn btn-accent" id="workout-save" type="button">Terminé</button></div>
   </div>
 </div>
+<div class="routine-manager-overlay" id="wd-overlay" aria-hidden="true">
+  <div class="gm-panel" role="dialog" aria-modal="true" aria-label="Widgets del iPhone">
+    <div class="gm-top"><button type="button" class="gm-back" aria-label="Cerrar">×</button><h2>Widgets del iPhone</h2><span></span></div>
+    <div class="gm-body">
+      <p>Marca hábitos y anota gastos desde tu pantalla de inicio, sin abrir la app. Se instala una sola vez.</p>
+      <ol class="wd-steps">
+        <li><h3>Instala Scriptable</h3><p>Es gratis. iPhone no deja que una página web ponga widgets, así que esta app los muestra.</p><a class="btn btn-ghost" href="https://apps.apple.com/mx/app/scriptable/id1405459188" target="_blank" rel="noopener">Abrir App Store</a></li>
+        <li><h3>Copia el widget</h3><p>En Scriptable toca <b>+</b>, pega y ponle de nombre <b>Control Center</b>.</p><button type="button" class="btn btn-accent" data-wd-src>Copiar widget</button></li>
+        <li><h3>Conecta tu cuenta</h3><p>Copia tu código, vuelve a Scriptable y corre <b>Control Center</b> con el botón ▶. Ese código da acceso a tu cuenta: no se lo mandes a nadie.</p><button type="button" class="btn btn-accent" data-wd-code>Copiar mi código</button></li>
+        <li><h3>Ponlo en tu pantalla</h3><p>Deja presionada la pantalla de inicio, toca <b>Editar</b>, <b>Agregar widget</b> y busca Scriptable. Luego deja presionado el widget y toca <b>Editar widget</b>:</p>
+          <dl class="wd-set"><div><dt>Script</dt><dd>Control Center</dd></div><div><dt>When Interacting</dt><dd>Run Script</dd></div><div><dt>Parameter</dt><dd>habitos o gastos</dd></div></dl></li>
+      </ol>
+      <details class="wd-more"><summary>Anotar con tu voz o con Siri</summary><ol><li>Abre <b>Atajos</b>, toca <b>+</b> y ponle de nombre <b>Anotar</b>.</li><li>Agrega <b>Dictar texto</b>.</li><li>Agrega <b>Run Script</b> de Scriptable, elige <b>Control Center</b> y en el parámetro de texto pon <b>Texto dictado</b>.</li><li>Agrega <b>Mostrar resultado</b>.</li></ol><p>Di «Oye Siri, Anotar» y luego algo como «45 en café y ya leí».</p></details>
+      <details class="wd-more"><summary>Quitar el acceso</summary><p>Abre <b>Control Center</b> en Scriptable y toca <b>Desconectar mi cuenta</b>. El iPhone borra el código.</p></details>
+    </div>
+  </div>
+</div>
+
 <div class="routine-manager-overlay" id="sh-overlay" aria-hidden="true">
   <div class="gm-panel" role="dialog" aria-modal="true" aria-label="Compartir tu semana">
     <div class="gm-top"><button type="button" class="gm-back" aria-label="Cerrar">×</button><h2>Compartir tu semana</h2><span></span></div>
@@ -14830,6 +14869,50 @@ label:has(> .cc-haptics){min-height:44px}
   })();
 
   // =====================================================================
+  // V26 · Widgets del iPhone: hábitos y gastos sin abrir la app
+  // El widget vive en widget.js y corre en Scriptable; aquí solo se instala y se conecta
+  // =====================================================================
+  const wd = { src: "" };
+  function wdCopy(btn, text, said) {
+    const was = btn.dataset.label || (btn.dataset.label = btn.textContent);
+    const end = (ok) => { btn.textContent = ok ? said : "No se pudo copiar"; Haptics.buzz(ok ? "success" : "undo"); clearTimeout(btn._t); btn._t = setTimeout(() => { btn.textContent = was; }, 2600); };
+    if (!text || !navigator.clipboard) return end(false);
+    navigator.clipboard.writeText(text).then(() => end(true), () => end(false));
+  }
+  // la llave de esta sesión, para que el widget guarde en tu misma cuenta
+  function wdCode() {
+    const u = auth && auth.currentUser;
+    if (!u || !u.refreshToken) return "";
+    return "CC1." + btoa(JSON.stringify({ k: firebaseConfig.apiKey, p: firebaseConfig.projectId, u: u.uid, r: u.refreshToken })).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+  function wdLoad() {
+    const b = document.querySelector("[data-wd-src]");
+    b.disabled = !wd.src;
+    if (wd.src) return;
+    b.textContent = "Preparando";
+    fetch("widget.js?v=26").then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); }).then((t) => { wd.src = t; b.textContent = "Copiar widget"; b.disabled = false; }, () => { b.textContent = "Sin internet, reintentar"; b.disabled = false; });
+  }
+  function wdOpen() {
+    const o = document.getElementById("wd-overlay");
+    closePersonalizePopover();
+    o.classList.add("open"); o.setAttribute("aria-hidden", "false");
+    o.querySelector(".gm-body").scrollTop = 0;
+    wdLoad();
+  }
+  (function wdSetup() {
+    const o = document.getElementById("wd-overlay");
+    const close = () => { o.classList.remove("open"); o.setAttribute("aria-hidden", "true"); };
+    document.getElementById("manage-widgets-btn").addEventListener("click", wdOpen);
+    o.addEventListener("click", (e) => {
+      if (e.target === o || e.target.closest(".gm-back")) return close();
+      const s = e.target.closest("[data-wd-src]"), c = e.target.closest("[data-wd-code]");
+      if (s) return wd.src ? wdCopy(s, wd.src, "Copiado, pégalo en Scriptable") : wdLoad();
+      if (c) wdCopy(c, wdCode(), "Copiado, abre Scriptable");
+    });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && o.classList.contains("open")) close(); });
+  })();
+
+  // =====================================================================
   // V17 · SOS: un toque cuando te gana el impulso (antes "Pausa", V15)
   // Mide qué tan fuerte es -> te guía paso a paso mientras baja -> aprende qué te funciona
   // Los registros viven en state.pause (mismo lugar que V15, compatible).
@@ -15414,7 +15497,6 @@ label:has(> .cc-haptics){min-height:44px}
     const on = navigator.onLine !== false;
     return '<span class="vz-net' + (on ? "" : " off") + '"><i></i>' + (on ? "Con internet" : "Sin internet: se guarda en tu teléfono y se sube solo") + "</span>";
   }
-  function vzLink() { return location.origin + location.pathname + "?gasto="; }
   function vzBuild() {
     if (document.getElementById("vz-sheet")) return;
     const bd = document.createElement("div"); bd.className = "cc-backdrop"; bd.id = "vz-backdrop"; bd.hidden = true;
@@ -15428,7 +15510,7 @@ label:has(> .cc-haptics){min-height:44px}
       '<div class="vz-hint" id="vz-hint">Di o escribe varios gastos juntos. También puedes usar el micrófono del teclado del iPhone.</div>' +
       '<div class="vz-list" id="vz-list"></div>' +
       '<div id="vz-foot"></div>' +
-      '<details class="vz-more"><summary>🔗 Widget y Siri en tu iPhone (Atajo)</summary><div id="vz-setup"></div></details>';
+      '<button class="pz-link" type="button" data-vz-widgets>Anotar gastos con un widget o con Siri</button>';
     document.body.appendChild(bd); document.body.appendChild(sh);
     bd.addEventListener("click", vzClose);
     sh.addEventListener("click", vzClick);
@@ -15437,18 +15519,6 @@ label:has(> .cc-haptics){min-height:44px}
     window.addEventListener("online", vzNet); window.addEventListener("offline", vzNet);
   }
   function vzNet() { const n = document.getElementById("vz-net"); if (n) n.innerHTML = vzNetHTML(); }
-  function vzSetupHTML() {
-    const link = vzLink();
-    return '<p>Con un Atajo puedes decir tu gasto desde la pantalla de inicio, la pantalla bloqueada, el botón de acción o con Siri. Se guarda aquí.</p><ol>' +
-      "<li>Abre <b>Atajos</b> y toca <b>+</b>. Ponle de nombre <b>Gasto</b>.</li>" +
-      "<li>Agrega la acción <b>Dictar texto</b> (idioma: Español México).</li>" +
-      "<li>Agrega <b>Codificar URL</b> y elige <i>Texto dictado</i>.</li>" +
-      "<li>Agrega <b>Texto</b> y pega este enlace, y al final pon la variable <i>URL codificada</i>:<code id=\"vz-link\">" + escapeHtml(link) + "</code></li>" +
-      "<li>Agrega <b>Abrir URLs</b>.</li>" +
-      "<li>Pantalla de inicio: mantén presionado > <b>+</b> > <b>Atajos</b> > elige <i>Gasto</i>. Con Siri: «Oye Siri, Gasto».</li></ol>" +
-      '<button class="btn btn-ghost" type="button" data-vz-copy>Copiar enlace</button>' +
-      '<p class="vz-hint">Abre una vez este enlace en Safari con internet y entra a tu cuenta, para que también funcione sin internet.</p>';
-  }
   function vzReparse() {
     const t = document.getElementById("vz-text").value;
     vz.items = vzParse(t, todayISO());
@@ -15483,12 +15553,7 @@ label:has(> .cc-haptics){min-height:44px}
     if (t.closest("#vz-mic")) return vzMic();
     const del = t.closest("[data-vz-del]");
     if (del) { vz.items.splice(Number(del.dataset.vzDel), 1); return vzRender(); }
-    if (t.closest("[data-vz-copy]")) {
-      const l = vzLink();
-      const done = () => { t.textContent = "Copiado ✓"; };
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(l).then(done, done); else done();
-      return;
-    }
+    if (t.closest("[data-vz-widgets]")) { vzClose(); return wdOpen(); }
     if (t.closest("[data-vz-save]")) {
       if (!vz.items.length) return;
       stopRec();
@@ -15538,7 +15603,6 @@ label:has(> .cc-haptics){min-height:44px}
     if (qcs && !qcs.hidden) { const qx = qcs.querySelector("[data-qc-close]"); if (qx) qx.click(); }
     const sh = document.getElementById("vz-sheet"), bd = document.getElementById("vz-backdrop");
     document.getElementById("vz-net").innerHTML = vzNetHTML();
-    document.getElementById("vz-setup").innerHTML = vzSetupHTML();
     const ta = document.getElementById("vz-text");
     ta.value = prefill || "";
     vzHint("Di o escribe varios gastos juntos. También puedes usar el micrófono del teclado del iPhone.");
