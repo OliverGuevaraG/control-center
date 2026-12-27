@@ -3028,6 +3028,20 @@ label:has(> .cc-haptics){min-height:44px}
 .wd-more summary{padding:15px 0;font-size:15.5px;font-weight:600;cursor:pointer}
 .wd-more ol{margin:0;padding-left:20px}
 </style>
+
+<style id="v27-css">
+/* ===== V27: avisos en el iPhone y resumen de la semana ===== */
+.av h3{margin:4px 0 4px;font-family:inherit;font-size:17px;font-weight:600;letter-spacing:0}
+.av>p{margin:0 0 8px;font-size:15px;line-height:1.5;color:var(--text-secondary)}
+.av{padding:22px 0 24px;border-top:1px solid var(--border)}
+.av-row{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px}
+.av-row b{display:block;font-size:15.5px;font-weight:600}
+.av-row small{font-size:14px;color:var(--text-secondary)}
+.av-sub{display:flex;align-items:center;justify-content:space-between;margin:0 0 10px;font-size:15px;color:var(--text-secondary)}
+.av-sub input{width:auto;min-width:118px;min-height:44px;margin:0;font-size:16px}
+.av .sh-seg{margin-top:4px}
+#weekly-summary-modal-body .btn+.btn{margin-top:10px}
+</style>
 </head>
 <body>
 
@@ -3713,11 +3727,13 @@ label:has(> .cc-haptics){min-height:44px}
       <ol class="wd-steps">
         <li><h3>Instala Scriptable</h3><p>Es gratis. iPhone no deja que una página web ponga widgets, así que esta app los muestra.</p><a class="btn btn-ghost" href="https://apps.apple.com/mx/app/scriptable/id1405459188" target="_blank" rel="noopener">Abrir App Store</a></li>
         <li><h3>Copia el widget</h3><p>En Scriptable toca <b>+</b>, pega y ponle de nombre <b>Control Center</b>.</p><button type="button" class="btn btn-accent" data-wd-src>Copiar widget</button></li>
-        <li><h3>Conecta tu cuenta</h3><p>Copia tu código, vuelve a Scriptable y corre <b>Control Center</b> con el botón ▶. Ese código da acceso a tu cuenta: no se lo mandes a nadie.</p><button type="button" class="btn btn-accent" data-wd-code>Copiar mi código</button></li>
+        <li><h3>Conecta tu cuenta</h3><p>Copia tu código, vuelve a Scriptable y corre <b>Control Center</b> con el botón ▶. Acepta las notificaciones si las pide. Ese código da acceso a tu cuenta: no se lo mandes a nadie.</p><button type="button" class="btn btn-accent" data-wd-code>Copiar mi código</button></li>
         <li><h3>Ponlo en tu pantalla</h3><p>Deja presionada la pantalla de inicio, toca <b>Editar</b>, <b>Agregar widget</b> y busca Scriptable. Luego deja presionado el widget y toca <b>Editar widget</b>:</p>
           <dl class="wd-set"><div><dt>Script</dt><dd>Control Center</dd></div><div><dt>When Interacting</dt><dd>Run Script</dd></div><div><dt>Parameter</dt><dd>habitos o gastos</dd></div></dl></li>
       </ol>
+      <section class="av"><h3>Avisos en tu iPhone</h3><p>Llegan aunque la app esté cerrada. Necesitas tener el widget en tu pantalla.</p><div id="av-box"></div></section>
       <details class="wd-more"><summary>Anotar con tu voz o con Siri</summary><ol><li>Abre <b>Atajos</b>, toca <b>+</b> y ponle de nombre <b>Anotar</b>.</li><li>Agrega <b>Dictar texto</b>.</li><li>Agrega <b>Run Script</b> de Scriptable, elige <b>Control Center</b> y en el parámetro de texto pon <b>Texto dictado</b>.</li><li>Agrega <b>Mostrar resultado</b>.</li></ol><p>Di «Oye Siri, Anotar» y luego algo como «45 en café y ya leí».</p></details>
+      <details class="wd-more"><summary>Ya tenía el widget</summary><p>Copia el widget otra vez y reemplaza todo el texto de <b>Control Center</b> en Scriptable. Luego córrelo una vez y acepta las notificaciones. Las próximas versiones se actualizan desde su menú.</p></details>
       <details class="wd-more"><summary>Quitar el acceso</summary><p>Abre <b>Control Center</b> en Scriptable y toca <b>Desconectar mi cuenta</b>. El iPhone borra el código.</p></details>
     </div>
   </div>
@@ -6825,28 +6841,19 @@ label:has(> .cc-haptics){min-height:44px}
   }
 
   // ---------- Weekly summary ----------
-  function weekKeyFor(iso) {
-    return iso;
-  } // the Sunday's own iso uniquely identifies its week
-
   function maybeShowWeeklySummaryPopup() {
-    const todayIsoVal = todayISO();
-    if (dateFromISO(todayIsoVal).getDay() !== 0) return; // only on Sundays
-    const key = weekKeyFor(todayIsoVal);
-    if (state.settings.lastWeeklySummaryWeek === key) return; // already shown this week
-    const html = anWeekHTML();
-    if (!html) return; // semana sin días registrados: nada que resumir
-    document.getElementById("weekly-summary-modal-body").innerHTML = html;
-    document.getElementById("weekly-summary-modal").classList.add("active");
-    document.getElementById("weekly-summary-modal").setAttribute("aria-hidden", "false");
-    state.settings.lastWeeklySummaryWeek = key;
-    saveState();
+    const sun = wkDue();
+    if (!sun || wkSeen(sun) || /[?&]go=/.test(location.search)) return; // un acceso directo va primero
+    wkOpen(sun);
   }
 
   document.getElementById("weekly-summary-modal-body").addEventListener("click", (e) => {
-    if (!e.target.closest("[data-an-week]")) return;
+    const go = e.target.closest("[data-an-week]"), share = e.target.closest("[data-wk-share]"), sun = e.currentTarget.dataset.sun;
+    if (!go && !share) return;
     document.getElementById("weekly-summary-modal").classList.remove("active");
     document.getElementById("weekly-summary-modal").setAttribute("aria-hidden", "true");
+    if (share) return sh.open(sun < todayISO() ? 1 : 0);
+    Object.assign(an, { mode: "week", at: sun, sel: "" });
     switchWorkspace("analytics");
   });
   document.getElementById("weekly-summary-modal-close").addEventListener("click", () => {
@@ -12477,13 +12484,13 @@ label:has(> .cc-haptics){min-height:44px}
     if (iso === shiftISO(t, -1)) return "Ayer";
     return formatDateLabel(iso);
   }
-  // tarjeta de los domingos en Home
+  // tarjeta en Inicio mientras no hayas visto el resumen de la semana
   function renderWeekCard() {
     const dash = document.getElementById("dashboard-view");
     if (!dash || !state) return;
     let card = document.getElementById("week-card");
-    const today = todayISO();
-    const show = activeISO() === today && dateFromISO(today).getDay() === 0 && !!anWeekHTML(true) && state.settings.weekCardHidden !== today;
+    const today = todayISO(), sun = wkDue();
+    const show = !!sun && activeISO() === today && !wkSeen(sun) && state.settings.weekCardHidden !== "v27:" + sun && !!anWeekHTML(true, sun);
     if (!show) {
       if (card) card.hidden = true;
       return;
@@ -12496,19 +12503,16 @@ label:has(> .cc-haptics){min-height:44px}
       dash.insertBefore(card, r100 || dash.firstChild);
       card.addEventListener("click", (e) => {
         if (e.target.closest("[data-week-close]")) {
-          state.settings.weekCardHidden = todayISO();
+          state.settings.weekCardHidden = "v27:" + wkDue();
           saveState();
           card.hidden = true;
         } else if (e.target.closest("[data-week-open]")) {
-          document.getElementById("weekly-summary-modal-body").innerHTML = anWeekHTML();
-          const mod = document.getElementById("weekly-summary-modal");
-          mod.classList.add("active");
-          mod.setAttribute("aria-hidden", "false");
+          wkOpen(wkDue() || todayISO());
         }
       });
     }
     card.hidden = false;
-    card.innerHTML = `<div class="ws-head"><div><div class="focus-kicker">Domingo</div><h2 style="margin:2px 0 0;">Tu semana</h2></div><button type="button" class="ws-x" data-week-close aria-label="Ocultar por hoy">×</button></div>${anWeekHTML(true)}<button type="button" class="ws-open" data-week-open>Ver resumen completo ›</button>`;
+    card.innerHTML = `<div class="ws-head"><div><h2 style="margin:0;">Tu semana</h2></div><button type="button" class="ws-x" data-week-close aria-label="Ocultar">×</button></div>${anWeekHTML(true, sun)}<button type="button" class="ws-open" data-week-open>Ver resumen completo ›</button>`;
   }
   // =====================================================================
   // V11 · Recordatorios (agua, hábitos y pagos)
@@ -12634,7 +12638,7 @@ label:has(> .cc-haptics){min-height:44px}
       `<div class="rem-row"><label><input type="checkbox" id="rem-hab-on"${c.habits.on ? " checked" : ""}> ✅ Hábitos pendientes</label><div class="rem-ctl">a las <input type="time" id="rem-hab-time" value="${c.habits.time}"></div></div>` +
       `<div class="rem-row"><label><input type="checkbox" id="rem-pay-on"${c.pay.on ? " checked" : ""}> 💳 Pagos y cobros próximos</label><div class="rem-ctl">9:00</div></div>` +
       `<div class="rem-actions"><button type="button" class="btn btn-ghost" id="rem-test">Probar aviso</button></div>` +
-      `<p class="rem-note">Los avisos llegan mientras la app está abierta o en segundo plano reciente. Con la app totalmente cerrada no pueden llegar (se necesitaría un servidor de notificaciones). En iPhone solo funcionan si agregas la app a la pantalla de inicio (iOS 16.4 o superior).</p></div>`;
+      `<p class="rem-note">Estos avisos solo llegan mientras la app está abierta. Para que te lleguen con la app cerrada, actívalos en Apariencia > Widgets del iPhone.</p></div>`;
   }
   (function wireReminders() {
     const inner = document.querySelector("#dashboard-view .account-inner");
@@ -13019,6 +13023,9 @@ label:has(> .cc-haptics){min-height:44px}
         ccFocusSet(false);
         const i = document.getElementById("quick-expense-input");
         if (i) { ccReveal(i); setTimeout(() => i.scrollIntoView({ block: "center" }), 80); }
+      } else if (g === "semana") {
+        const t = todayISO();
+        if (!wkOpen(wkDue() || (dateFromISO(t).getDay() === 0 ? t : shiftISO(v18Days(t)[0], -1)))) switchWorkspace("analytics");
       } else if (g === "sos" || g === "pausa") {
         openPause();
       } else if (g === "dictar") {
@@ -13782,13 +13789,13 @@ label:has(> .cc-haptics){min-height:44px}
     anMap = null;
     try { shBanner(); } catch (e) { console.error("share", e); }
   }
-  // resumen de los domingos
-  function anWeekHTML(short) {
-    const keep = Object.assign({}, an), t = todayISO();
+  // resumen de la semana (domingo en la noche o lunes)
+  function anWeekHTML(short, sun) {
+    const keep = Object.assign({}, an), t = sun && sun < todayISO() ? sun : todayISO();
     Object.assign(an, { mode: "week", at: t, sel: "" });
     anFirstMemo = "";
     const isos = anRange("week", t), pre = anRange("week", shiftISO(t, -7)), days = isos.map(anDay);
-    const html = anAvg(days) === null ? "" : anHero(days, pre.map(anDay)) + (short ? "" : '<div class="an-still">' + anChart(days) + "</div>" + anOtherHTML(isos, pre).replace('class="card an-card"', 'class="an-week"').replace(/data-an-go="[^"]*"/g, "disabled") + '<button type="button" class="btn btn-accent sos-wide" data-an-week>Ver en Analíticas</button>');
+    const html = anAvg(days) === null ? "" : anHero(days, pre.map(anDay)) + (short ? "" : '<div class="an-still">' + anChart(days) + "</div>" + anOtherHTML(isos, pre).replace('class="card an-card"', 'class="an-week"').replace(/data-an-go="[^"]*"/g, "disabled") + '<button type="button" class="btn btn-accent sos-wide" data-wk-share>Ver y compartir mi cartel</button><button type="button" class="btn btn-ghost sos-wide" data-an-week>Ver en Analíticas</button>');
     Object.assign(an, keep);
     return html;
   }
@@ -14839,7 +14846,8 @@ label:has(> .cc-haptics){min-height:44px}
     const name = () => { const i = document.getElementById("sh-name"); if (i && i.value.trim() !== shName()) { state.settings.shareName = i.value.trim(); saveState(); } };
     const close = () => { name(); show(false); sh.back = null; sh.habit = ""; shBanner(); };
     let t = null;
-    bn.addEventListener("click", () => { sh.back = null; sh.habit = ""; Haptics.buzz("tick"); show(true); shCtl(); shPaint(); o.querySelector(".gm-body").scrollTop = 0; });
+    sh.open = (back) => { sh.back = back; sh.habit = ""; Haptics.buzz("tick"); show(true); shCtl(); shPaint(); o.querySelector(".gm-body").scrollTop = 0; };
+    bn.addEventListener("click", () => sh.open(null));
     o.addEventListener("click", (e) => {
       if (e.target === o || e.target.closest(".gm-back")) return close();
       if (e.target.closest("[data-sh-go]")) { name(); return shGo(); }
@@ -14872,7 +14880,7 @@ label:has(> .cc-haptics){min-height:44px}
   // V26 · Widgets del iPhone: hábitos y gastos sin abrir la app
   // El widget vive en widget.js y corre en Scriptable; aquí solo se instala y se conecta
   // =====================================================================
-  const wd = { src: "" };
+  const WD_VER = 27, wd = { src: "" };
   function wdCopy(btn, text, said) {
     const was = btn.dataset.label || (btn.dataset.label = btn.textContent);
     const end = (ok) => { btn.textContent = ok ? said : "No se pudo copiar"; Haptics.buzz(ok ? "success" : "undo"); clearTimeout(btn._t); btn._t = setTimeout(() => { btn.textContent = was; }, 2600); };
@@ -14890,15 +14898,62 @@ label:has(> .cc-haptics){min-height:44px}
     b.disabled = !wd.src;
     if (wd.src) return;
     b.textContent = "Preparando";
-    fetch("widget.js?v=26").then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); }).then((t) => { wd.src = t; b.textContent = "Copiar widget"; b.disabled = false; }, () => { b.textContent = "Sin internet, reintentar"; b.disabled = false; });
+    fetch("widget.js?v=" + WD_VER).then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); }).then((t) => { wd.src = t; b.textContent = "Copiar widget"; b.disabled = false; }, () => { b.textContent = "Sin internet, reintentar"; b.disabled = false; });
   }
   function wdOpen() {
     const o = document.getElementById("wd-overlay");
     closePersonalizePopover();
     o.classList.add("open"); o.setAttribute("aria-hidden", "false");
     o.querySelector(".gm-body").scrollTop = 0;
+    avRender();
     wdLoad();
   }
+  // V27 · Avisos: aquí se eligen; el iPhone los programa desde widget.js
+  function avCfg() {
+    const g = state.settings;
+    if (!g.avisos || typeof g.avisos !== "object") g.avisos = {};
+    const a = g.avisos;
+    if (!a.noche || typeof a.noche !== "object") a.noche = {};
+    if (typeof a.noche.on !== "boolean") a.noche.on = true;
+    if (!/^\d{2}:\d{2}$/.test(a.noche.hora || "")) a.noche.hora = "22:30";
+    if (!a.semana || typeof a.semana !== "object") a.semana = {};
+    if (typeof a.semana.on !== "boolean") a.semana.on = true;
+    if (a.semana.cuando !== "lun") a.semana.cuando = "dom";
+    return a;
+  }
+  // el widget necesita saber de dónde actualizarse y qué abrir
+  function avInit() {
+    const a = avCfg(), url = location.protocol === "https:" ? location.origin + location.pathname.replace(/[^/]*$/, "") : "";
+    if (!url || (a.url === url && Number(a.ver) >= WD_VER)) return;
+    a.url = url; a.ver = WD_VER;
+    saveState();
+  }
+  function avRender() {
+    const a = avCfg(), sw = (k, on, name) => '<label class="rem-switch"><input type="checkbox" data-av-on="' + k + '" aria-label="' + name + '"' + (on ? " checked" : "") + "><span></span></label>";
+    document.getElementById("av-box").innerHTML = '<div class="av-row"><div><b>En la noche</b><small>Solo si te falta algo por marcar</small></div>' + sw("noche", a.noche.on, "Aviso en la noche") + "</div>" +
+      (a.noche.on ? '<label class="av-sub">A las<input type="time" class="cc-in" data-av-hora value="' + a.noche.hora + '"></label>' : "") +
+      '<div class="av-row"><div><b>Resumen de la semana</b><small>De lunes a domingo</small></div>' + sw("semana", a.semana.on, "Aviso del resumen de la semana") + "</div>" +
+      shSeg("data-av-sem", [["dom", "Domingo 8 p. m."], ["lun", "Lunes 9 a. m."]], a.semana.cuando);
+  }
+
+  // El resumen sale el domingo en la noche o el lunes. Devuelve el domingo de esa semana.
+  function wkDue(now) {
+    const t = todayISO(), d = dateFromISO(t).getDay(), h = (now || new Date()).getHours();
+    if (d === 0) return avCfg().semana.cuando === "dom" && (h >= 20 || h < 4) ? t : "";
+    return d === 1 ? shiftISO(t, -1) : "";
+  }
+  function wkSeen(sun) { return state.settings.lastWeeklySummaryWeek === "v27:" + sun; }
+  function wkOpen(sun) {
+    const html = anWeekHTML(false, sun);
+    if (!html) return false; // semana sin días registrados
+    const m = document.getElementById("weekly-summary-modal"), b = document.getElementById("weekly-summary-modal-body");
+    b.innerHTML = html; b.dataset.sun = sun;
+    m.classList.add("active"); m.setAttribute("aria-hidden", "false");
+    if (sun === wkDue() && !wkSeen(sun)) { state.settings.lastWeeklySummaryWeek = "v27:" + sun; saveState(); }
+    renderWeekCard();
+    return true;
+  }
+
   (function wdSetup() {
     const o = document.getElementById("wd-overlay");
     const close = () => { o.classList.remove("open"); o.setAttribute("aria-hidden", "true"); };
@@ -14909,6 +14964,19 @@ label:has(> .cc-haptics){min-height:44px}
       if (s) return wd.src ? wdCopy(s, wd.src, "Copiado, pégalo en Scriptable") : wdLoad();
       if (c) wdCopy(c, wdCode(), "Copiado, abre Scriptable");
     });
+    o.addEventListener("change", (e) => {
+      const a = avCfg(), k = e.target.getAttribute("data-av-on");
+      if (k) { a[k].on = e.target.checked; Haptics.buzz("tick"); avRender(); }
+      else if (e.target.hasAttribute("data-av-hora")) { if (e.target.value) a.noche.hora = e.target.value; }
+      else return;
+      saveState();
+    });
+    o.addEventListener("click", (e) => {
+      const x = e.target.closest("[data-av-sem]");
+      if (!x) return;
+      avCfg().semana.cuando = x.getAttribute("data-av-sem"); Haptics.buzz("tick"); saveState(); avRender(); renderWeekCard();
+    });
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && state && state.settings) renderWeekCard(); });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && o.classList.contains("open")) close(); });
   })();
 
@@ -15649,6 +15717,7 @@ label:has(> .cc-haptics){min-height:44px}
     voiceInit();
     ccDeepLink();
     syStart();
+    avInit();
     dayStart();
   }
 

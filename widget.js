@@ -2,11 +2,13 @@
 // These must be at the very top of the file. Do not edit.
 // icon-color: blue; icon-glyph: check-circle;
 
-// Control Center: widgets para iPhone (V26)
+// Control Center: widgets para iPhone (V27)
 // Marca hábitos y anota gastos sin abrir la app.
 // Parámetro del widget: habitos o gastos. El tamaño grande muestra los dos.
+// También avisa en la noche si te falta algo y cuando sale el resumen de la semana.
 // Aquí no hay datos ni contraseñas: la conexión se guarda en el llavero del iPhone.
 
+const VER = 27;
 const K_SES = "cc.sesion", K_TOK = "cc.pase";
 let state = {};
 
@@ -282,6 +284,45 @@ function onParse(raw, base) {
   }
   return out.concat(tail);
 }
+const slPad = (n) => String(n).padStart(2, "0");
+const slMin = (t) => { const p = String(t || "0:0").split(":").map(Number); return (p[0] || 0) * 60 + (p[1] || 0); };
+const slScale = (m) => (m - 18 * 60 + 1440) % 1440;
+const slUnscale = (s) => (s + 18 * 60) % 1440;
+function sleepCfg() {
+  if (!state.sleep || typeof state.sleep !== "object") state.sleep = {};
+  const s = state.sleep;
+  const tm = /^\d{2}:\d{2}$/;
+  if (!tm.test(s.bed || "")) s.bed = "23:00";
+  if (!tm.test(s.wake || "")) s.wake = "08:00";
+  if (!s.step || typeof s.step !== "object") s.step = {};
+  if (typeof s.step.on !== "boolean") s.step.on = true;
+  if (!tm.test(s.step.from || "")) s.step.from = "00:45";
+  s.step.every = [2, 3, 4, 7].indexOf(Number(s.step.every)) !== -1 ? Number(s.step.every) : 3;
+  s.step.by = [10, 15, 20, 30].indexOf(Number(s.step.by)) !== -1 ? Number(s.step.by) : 15;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(s.step.start || "")) s.step.start = todayISO();
+  if (typeof s.remind !== "boolean") s.remind = true;
+  if (typeof s.night !== "boolean") s.night = true;
+  if ([30, 45, 60].indexOf(Number(s.nightMin)) === -1) s.nightMin = 45;
+  if (!s.log || typeof s.log !== "object") s.log = {};
+  return s;
+}
+function slDiffDays(a, b) { return Math.round((dateFromISO(b) - dateFromISO(a)) / 864e5); }
+function slDayISO(now) { return now.getHours() < 5 ? shiftISO(localISO(now), -1) : localISO(now); }
+function slTargetMin(sd) {
+  const s = sleepCfg();
+  const goal = slScale(slMin(s.bed));
+  if (!s.step.on) return slMin(s.bed);
+  const from = slScale(slMin(s.step.from));
+  if (from <= goal) return slMin(s.bed);
+  const k = Math.floor(Math.max(0, slDiffDays(s.step.start, sd)) / s.step.every);
+  return slUnscale(Math.max(goal, from - k * s.step.by));
+}
+function slAbs(sd, minOfDay) {
+  const p = sd.split("-").map(Number);
+  return new Date(p[0], p[1] - 1, p[2] + (minOfDay < 18 * 60 ? 1 : 0), Math.floor(minOfDay / 60) % 24, minOfDay % 60, 0);
+}
+function slBedAbs(sd, hhmm) { return slAbs(sd, slMin(hhmm)); }
+function slLate(sd, hhmm) { return Math.round((slBedAbs(sd, hhmm) - slAbs(sd, slTargetMin(sd))) / 60000); }
 
 // ---------------------------------------------------------------- guardado local
 const fm = FileManager.local();
@@ -317,8 +358,12 @@ async function pase(ses, nuevo) {
   Keychain.set(K_TOK, JSON.stringify({ u: ses.u, t: r.json.id_token, exp: Date.now() + (Number(r.json.expires_in) || 3600) * 1000 }));
   return r.json.id_token;
 }
-// Solo se pide lo que usa el widget: hábitos y gastos. Nada más sale de tu cuenta.
-const CAMPOS = ["habits", "expensesLog", "expenses", "noSpend", "settings.accentColor", "_rev"];
+// Solo se pide lo que usa el widget: hábitos, gastos y tu hora de dormir. Nada más sale de tu cuenta.
+function campos(cola) {
+  const noches = {}; noches[slDayISO(new Date())] = 1;
+  (cola || []).forEach((o) => { if (o.t === "cama") noches[o.sd] = 1; });
+  return ["habits", "expensesLog", "expenses", "noSpend", "settings.accentColor", "settings.avisos", "sleep.bed", "sleep.step", "sleep.autoHabit", "_rev"].concat(Object.keys(noches).map((d) => "sleep.log.`" + d + "`"));
+}
 const docURL = (ses) => "https://firestore.googleapis.com/v1/projects/" + ses.p + "/databases/(default)/documents/users/" + encodeURIComponent(ses.u);
 async function nube(ses, method, q, body) {
   for (let i = 0; i < 2; i++) {
@@ -328,8 +373,8 @@ async function nube(ses, method, q, body) {
   }
   throw new Falla("sesion", "Hay que volver a conectar");
 }
-async function leer(ses) {
-  const r = await nube(ses, "GET", CAMPOS.map((c) => "mask.fieldPaths=" + encodeURIComponent(c)).join("&"));
+async function leer(ses, cola) {
+  const r = await nube(ses, "GET", campos(cola).map((c) => "mask.fieldPaths=" + encodeURIComponent(c)).join("&"));
   if (r.code === 200 && r.json && r.json.fields) return r.json;
   if (r.code === 404) throw new Falla("datos", "Abre primero la app en Safari");
   if (r.code === 403) throw new Falla("sesion", "Tu cuenta no dio permiso");
@@ -383,21 +428,27 @@ function aplicar(F, op, toca) {
     if (!!ns[op.iso] === !!op.v) return;
     if (op.v) ns[op.iso] = { booleanValue: true }; else delete ns[op.iso];
     toca.add("noSpend/" + op.iso);
+  } else if (op.t === "cama") {
+    const log = mapa(mapa(F, "sleep"), "log"), noche = mapa(log, op.sd);
+    if (noche.bed && dec(noche.bed) === op.v.bed) return;
+    Object.keys(op.v).forEach((k) => { noche[k] = enc(op.v[k]); });
+    toca.add("sleep/log/" + op.sd);
   }
 }
 async function guardar(ses, ops) {
   for (let i = 0; i < 5; i++) {
-    const doc = await leer(ses), F = doc.fields, toca = new Set();
+    const doc = await leer(ses, ops), F = doc.fields, toca = new Set();
     ops.forEach((o) => aplicar(F, o, toca));
     if (!toca.size) return F;
     F._rev = { integerValue: String((Number(dec(F._rev)) || 0) + 1) };
     toca.add("_rev");
     const q = [], body = {};
     toca.forEach((c) => {
-      const [a, b] = c.split("/");
-      q.push("updateMask.fieldPaths=" + encodeURIComponent(b ? a + ".`" + b + "`" : a));
-      if (!b) body[a] = F[a];
-      else { if (!body[a]) body[a] = { mapValue: { fields: {} } }; const v = F[a].mapValue.fields[b]; if (v) body[a].mapValue.fields[b] = v; }
+      const p = c.split("/"), fin = p.pop();
+      q.push("updateMask.fieldPaths=" + encodeURIComponent(p.concat(p.length ? "`" + fin + "`" : fin).join(".")));
+      let de = F, a = body;
+      p.forEach((k) => { de = de[k].mapValue.fields; a = mapa(a, k); });
+      if (de[fin]) a[fin] = de[fin]; // si ya no existe, la nube lo borra
     });
     // si la app guardó algo entre la lectura y este envío, la nube lo rechaza y se vuelve a leer
     q.push("currentDocument.updateTime=" + encodeURIComponent(doc.updateTime));
@@ -435,7 +486,7 @@ async function sincronizar(ops) {
 function cargar(F) {
   state = dec({ mapValue: { fields: F } });
   if (!Array.isArray(state.habits)) state.habits = [];
-  ["expensesLog", "expenses", "noSpend", "settings"].forEach((k) => { if (!state[k] || typeof state[k] !== "object") state[k] = {}; });
+  ["expensesLog", "expenses", "noSpend", "settings", "sleep"].forEach((k) => { if (!state[k] || typeof state[k] !== "object") state[k] = {}; });
   if (!state.expenses.catMemory) state.expenses.catMemory = {};
   Object.assign(state, { diet: [], todos: [], routines: [], gym: {} }); // el widget no pide estas secciones
 }
@@ -534,12 +585,15 @@ function bloqueHabitos(p, r, info, w, cols, filas, alto) {
   }
   p.addSpacer();
 }
-function cifra(p, r, n) {
-  if (!r.tope) { txt(p, "Hoy llevas", Font.regularSystemFont(13), C.suave); txt(p, dinero(r.hoy), SERIF(n)); return; }
-  const pasa = r.queda < 0;
-  txt(p, pasa ? "Hoy llevas" : "Te quedan", Font.regularSystemFont(13), C.suave);
-  txt(p, dinero(pasa ? r.hoy : r.queda), SERIF(n));
-  txt(p, "de " + dinero(r.tope) + (pasa ? "" : " hoy"), Font.regularSystemFont(12), C.suave);
+// Tocar la cifra la pone al día con lo que hayas anotado en la app.
+function cifra(q, r, n, w) {
+  const p = q.addStack(); p.layoutVertically();
+  const f = (t, font, color) => { const l = p.addStack(); l.size = new Size(w, 0); txt(l, t, font, color); l.addSpacer(); };
+  const pasa = r.tope > 0 && r.queda < 0;
+  f(!r.tope || pasa ? "Hoy llevas" : "Te quedan", Font.regularSystemFont(13), C.suave);
+  f(dinero(!r.tope || pasa ? r.hoy : r.queda), SERIF(n));
+  if (r.tope) f("de " + dinero(r.tope) + (pasa ? "" : " hoy"), Font.regularSystemFont(12), C.suave);
+  boton(p, "Actualizar saldo", "r");
 }
 function barra(p, r, w) {
   if (!r.tope || typeof p.addProgress !== "function") return;
@@ -562,7 +616,7 @@ function bloqueGastos(p, r, info, w, alto) {
   const fila = p.addStack(); fila.size = new Size(w, alto); fila.topAlignContent();
   const izq = Math.floor(w * 0.36), der = w - izq - 8, a = fila.addStack();
   a.layoutVertically(); a.size = new Size(izq, alto);
-  cifra(a, r, 30); a.addSpacer(); pieGasto(a, r, izq);
+  cifra(a, r, 30, izq); a.addSpacer(); pieGasto(a, r, izq);
   fila.addSpacer(8);
   const c = fila.addStack(); c.layoutVertically(); c.spacing = 6;
   const cw = Math.floor((der - 6) / 2), ch = Math.floor((alto - 6) / 2);
@@ -625,12 +679,65 @@ function hacerWidget(fam, que, info) {
     bloqueHabitos(w, r, info, ancho, 2, 5, Math.min(40, Math.floor((alto - 104 - 12 - 28 - 5 * (filas - 1)) / filas)));
   } else if (que === "gastos") {
     if (fam === "small") {
-      cifra(w, r, 34); w.addSpacer(7); barra(w, r, ancho); w.addSpacer();
+      cifra(w, r, 34, ancho); w.addSpacer(7); barra(w, r, ancho); w.addSpacer();
       const b = caja(w, ancho, 34, 12); b.addSpacer(); icono(b, "plus", 12, C.acento); b.addSpacer(6); txt(b, "Gasto", Font.semiboldSystemFont(14)); b.addSpacer();
       w.url = enlace("gasto");
     } else bloqueGastos(w, r, info, ancho, alto);
   } else bloqueHabitos(w, r, info, ancho, fam === "small" ? 1 : 2, 3, Math.min(32, Math.floor((alto - 28 - 10) / 3)));
   return w;
+}
+
+// ---------------------------------------------------------------- avisos del iPhone
+// Quedan programados en el teléfono: llegan aunque la app esté cerrada y se ajustan cada vez que corre el widget.
+const A_NOCHE = "cc-noche", A_SEMANA = "cc-semana";
+function ajustesAviso() {
+  const a = state.settings.avisos || {}, n = a.noche || {}, s = a.semana || {};
+  return { noche: n.on !== false, hora: /^\d{2}:\d{2}$/.test(n.hora || "") ? n.hora : "22:30", semana: s.on !== false, cuando: s.cuando === "lun" ? "lun" : "dom", url: /^https:\/\/[^\s?#]+$/.test(a.url || "") ? a.url : "", ver: Number(a.ver) || 0 };
+}
+// Dormir no cuenta como pendiente antes de acostarte.
+function pendientes(r) { return r.list.filter((h) => !h.done && h.id !== state.sleep.autoHabit && !/dormir|acostar/.test(normText(h.name))).length; }
+function hora(iso, hhmm) { const p = iso.split("-").map(Number), t = hhmm.split(":").map(Number); return new Date(p[0], p[1] - 1, p[2] + (t[0] < 4 ? 1 : 0), t[0], t[1], 0); }
+const reloj = (hhmm) => { const t = hhmm.split(":").map(Number); return (t[0] % 12 || 12) + ":" + String(t[1]).padStart(2, "0"); };
+function textoNoche(r) {
+  const n = pendientes(r), g = !r.hay && !r.cero;
+  if (!n && !g) return "";
+  return n ? (n === 1 ? "Te falta 1 hábito" : "Te faltan " + n + " hábitos") + (g ? " y anotar tus gastos." : ".") + " Toca para marcar y a dormir." : "Falta anotar tus gastos de hoy. Toca y a dormir.";
+}
+async function programar(id, titulo, texto, url, cuando) {
+  const n = new Notification();
+  n.identifier = id; n.title = titulo; n.body = texto; n.sound = "default"; n.openURL = url;
+  n.setTriggerDate(cuando);
+  await n.schedule();
+}
+async function avisos() {
+  try {
+    const a = ajustesAviso(), r = resumen(), ya = Date.now() + 20000;
+    const t = a.noche ? textoNoche(r) : "", d = hora(r.iso, a.hora);
+    if (!t) { await Notification.removePending([A_NOCHE]); await Notification.removeDelivered([A_NOCHE]); }
+    else if (d.getTime() > ya) await programar(A_NOCHE, "Son las " + reloj(a.hora), t, enlace("noche"), d);
+    if (!a.semana || !a.url) await Notification.removePending([A_SEMANA]);
+    else {
+      const dia = a.cuando === "lun" ? 1 : 0, hh = a.cuando === "lun" ? "09:00" : "20:00", hoy = localISO(new Date());
+      let f = shiftISO(hoy, (dia - dateFromISO(hoy).getDay() + 7) % 7);
+      if (hora(f, hh).getTime() <= ya) f = shiftISO(f, 7);
+      await programar(A_SEMANA, "Tu semana está lista", "Mira cómo te fue y comparte tu cartel.", a.url + "?go=semana", hora(f, hh));
+    }
+  } catch (e) { console.warn(e); } // sin permiso de avisos, el widget sigue funcionando
+}
+async function probarAviso() {
+  await programar("cc-prueba", "Así te va a avisar", "Toca para marcar lo que falte.", enlace("noche"), new Date(Date.now() + 6000));
+  return aviso("Sal de Scriptable ahora", "El aviso llega en unos segundos. Si no llega, abre Ajustes > Notificaciones > Scriptable y actívalas.");
+}
+// Reemplaza este mismo script por el que está publicado con la app.
+async function actualizar() {
+  try {
+    const r = new Request(ajustesAviso().url + "widget.js?v=" + Date.now()); r.timeoutInterval = 20;
+    const t = await r.loadString(), v = /^const VER = (\d+);$/m.exec(t);
+    if (r.response.statusCode !== 200 || t.indexOf("// Variables used by Scriptable.") !== 0 || !v || Number(v[1]) <= VER || !/Script\.complete\(\);\s*$/.test(t)) return aviso("Todavía no hay versión nueva", "Prueba más tarde.");
+    const f = fm.isFileStoredIniCloud(module.filename) ? FileManager.iCloud() : fm;
+    f.writeString(module.filename, t);
+    return aviso("Widget actualizado", "Cierra Control Center y ábrelo otra vez.");
+  } catch (e) { return aviso("No se pudo actualizar", "Revisa tu internet y prueba otra vez."); }
 }
 
 // ---------------------------------------------------------------- dentro de Scriptable
@@ -665,7 +772,8 @@ async function conectar() {
   Keychain.set(K_SES, JSON.stringify(ses));
   boxSet({});
   try { Pasteboard.copyString(""); } catch (e) { /* el código se queda en el portapapeles */ }
-  await sincronizar();
+  const info = await sincronizar();
+  if (info.F) { cargar(info.F); await avisos(); }
   await aviso("Conectado", "Ahora agrega el widget: deja presionada tu pantalla de inicio, toca Editar > Agregar widget y busca Scriptable.");
   return true;
 }
@@ -695,39 +803,53 @@ async function verHabitos() {
   const info = await sincronizar();
   if (!info.F) return aviso("No se pudo abrir", info.falla.message + ".");
   cargar(info.F);
-  const t = new UITable(); t.showSeparators = true;
+  const t = new UITable(), tareas = []; t.showSeparators = true;
+  const h0 = new Date().getHours(), noche = h0 >= 20 || h0 < 5, sd = slDayISO(new Date());
+  const fila = (texto, alTocarla) => {
+    const f = new UITableRow(); f.height = 52; f.dismissOnSelect = false; f.addText(texto);
+    if (alTocarla) f.onSelect = () => { const ops = alTocarla(); pinta(); t.reload(); tareas.push(sincronizar(ops)); };
+    t.addRow(f);
+  };
   const pinta = () => {
     t.removeAllRows();
     const r = resumen(), h = new UITableRow(); h.isHeader = true; h.addText(r.hechos + " de " + r.list.length + " hábitos"); t.addRow(h);
-    r.list.forEach((x) => {
-      const f = new UITableRow(); f.height = 52; f.dismissOnSelect = false;
-      f.addText((x.done ? "✓  " : "○  ") + x.name);
-      f.onSelect = async () => {
-        const y = state.habits.find((q) => q.id === x.id); setLocal(y, r.iso, !x.done); pinta(); t.reload();
-        await sincronizar([{ t: "hab", iso: r.iso, id: x.id, v: !x.done }]);
-      };
-      t.addRow(f);
+    r.list.forEach((x) => fila((x.done ? "✓  " : "○  ") + x.name, () => { setLocal(state.habits.find((q) => q.id === x.id), r.iso, !x.done); return [{ t: "hab", iso: r.iso, id: x.id, v: !x.done }]; }));
+    if (!r.hay) fila((r.cero ? "✓  " : "○  ") + "Hoy no gasté", () => { if (r.cero) delete state.noSpend[r.iso]; else state.noSpend[r.iso] = true; return [{ t: "cero", iso: r.iso, v: !r.cero }]; });
+    if (!noche) return;
+    const log = (state.sleep.log || {})[sd] || {};
+    if (log.bed) return fila("✓  Te acostaste a las " + log.bed + ". Descansa.");
+    fila("☾  Ya me acosté", () => {
+      const now = new Date(), bed = slPad(now.getHours()) + ":" + slPad(now.getMinutes()), late = slLate(sd, bed), v = { bed, late, askReason: late > 20 }, a = state.habits.find((q) => q.id === state.sleep.autoHabit);
+      state.sleep.log = state.sleep.log || {}; state.sleep.log[sd] = Object.assign({}, log, v);
+      if (a) setLocal(a, sd, late <= 20);
+      return [{ t: "cama", sd, v }].concat(a ? [{ t: "hab", iso: sd, id: a.id, v: late <= 20 }] : []);
     });
   };
   pinta();
   await t.present();
+  await Promise.all(tareas);
 }
 function setLocal(h, iso, v) { if (!h.doneLog) h.doneLog = {}; if (v) h.doneLog[iso] = true; else delete h.doneLog[iso]; }
 async function menu() {
-  const a = new Alert(); a.title = "Control Center";
-  ["Anotar gasto", "Marcar hábitos", "Hoy no gasté", "Ver el widget"].forEach((x) => a.addAction(x));
+  const b = boxGet(); if (b.F) cargar(b.F);
+  const a = new Alert(), nuevo = b.F && ajustesAviso().ver > VER && ajustesAviso().url; a.title = "Control Center";
+  const op = [["Anotar gasto", () => pedirGasto()], ["Marcar hábitos", verHabitos], ["Hoy no gasté", noGaste], ["Ver el widget", async () => hacerWidget("large", "todo", await sincronizar()).presentLarge()], ["Probar un aviso", probarAviso]];
+  if (nuevo) op.unshift(["Actualizar el widget", actualizar]);
+  op.forEach((x) => a.addAction(x[0]));
   a.addDestructiveAction("Desconectar mi cuenta"); a.addCancelAction("Cerrar");
   const n = await a.presentSheet();
-  if (n === 0) return pedirGasto();
-  if (n === 1) return verHabitos();
-  if (n === 2) {
-    const i = await sincronizar([{ t: "cero", iso: todayISO(), v: true }]);
-    if (!i.F) return aviso("No se guardó", i.falla.message + ".");
-    cargar(i.F);
-    return state.noSpend[todayISO()] ? aviso("Listo, hoy sin gastos", enEspera(i).trim()) : aviso("Hoy ya tienes gastos", fraseSaldo());
+  if (op[n]) return op[n][1]();
+  if (n === op.length) {
+    desconectar();
+    try { await Notification.removePending([A_NOCHE, A_SEMANA]); } catch (e) { console.warn(e); }
+    return aviso("Desconectado", "El iPhone ya no guarda el acceso a tu cuenta.");
   }
-  if (n === 3) { const i = await sincronizar(); return hacerWidget("large", "todo", i).presentLarge(); }
-  if (n === 4) { desconectar(); return aviso("Desconectado", "El iPhone ya no guarda el acceso a tu cuenta."); }
+}
+async function noGaste() {
+  const i = await sincronizar([{ t: "cero", iso: todayISO(), v: true }]);
+  if (!i.F) return aviso("No se guardó", i.falla.message + ".");
+  cargar(i.F);
+  return state.noSpend[todayISO()] ? aviso("Listo, hoy sin gastos", enEspera(i).trim()) : aviso("Hoy ya tienes gastos", fraseSaldo());
 }
 // Desde Siri o Atajos: «gasté 45 en café y ya leí»
 async function porTexto(s) {
@@ -750,21 +872,27 @@ async function porTexto(s) {
   return "Guardé " + ya.join(", ") + ". " + fraseSaldo() + enEspera(i) + (no.length ? " No anoté: " + no.join(", ") + "." : "");
 }
 
+// lo que acabas de marcar cambia el aviso de la noche
+async function alFinal() { const b = boxGet(); if (keyGet(K_SES) && b.F) { cargar(b.F); await avisos(); } }
+
 // ---------------------------------------------------------------- arranque
 const PARAM = normText(args.widgetParameter), QUE = /gast|diner/.test(PARAM) ? "gastos" : "habitos";
 if (config.runsInWidget) {
   const tocado = args.widgetAction && args.widgetAction.id;
   const info = await sincronizar(tocado ? alTocar(tocado) : []);
   Script.setWidget(hacerWidget(config.widgetFamily || "medium", QUE, info));
+  if (info.F && !(info.falla && info.falla.kind === "sesion")) await avisos();
 } else if (args.shortcutParameter) {
   Script.setShortcutOutput(await porTexto(String(args.shortcutParameter)));
+  await alFinal();
 } else {
   const q = args.queryParameters || {};
   if (!Keychain.contains(K_SES)) await conectar();
   else {
     if (q.a === "gasto" || (!q.a && args.widgetParameter && QUE === "gastos")) await pedirGasto(q.nota || "");
-    else if (q.a === "habitos") await verHabitos();
+    else if (q.a === "habitos" || q.a === "noche") await verHabitos();
     else await menu();
+    await alFinal();
   }
 }
 Script.complete();
