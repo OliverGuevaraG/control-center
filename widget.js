@@ -2,13 +2,13 @@
 // These must be at the very top of the file. Do not edit.
 // icon-color: blue; icon-glyph: check-circle;
 
-// Control Center: widgets para iPhone (V28)
+// Control Center: widgets para iPhone (V29)
 // Marca hábitos y anota gastos sin abrir la app.
 // Parámetro del widget: habitos o gastos. El tamaño grande muestra los dos.
 // También avisa antes de tu hora de dormir y cuando sale el resumen de la semana.
 // Aquí no hay datos ni contraseñas: la conexión se guarda en el llavero del iPhone.
 
-const VER = 28;
+const VER = 29;
 const K_SES = "cc.sesion", K_TOK = "cc.pase";
 let state = {};
 
@@ -690,7 +690,8 @@ function hacerWidget(fam, que, info) {
 }
 
 // ---------------------------------------------------------------- avisos del iPhone
-// Quedan programados en el teléfono: llegan aunque la app esté cerrada y se ajustan cada vez que corre el widget.
+// Quedan programados en el teléfono, siete noches por adelantado: llegan aunque la app esté cerrada
+// y aunque no tengas el widget en tu pantalla. Se ajustan cada vez que corre este script.
 const A_NOCHE = "cc-noche", A_SEMANA = "cc-semana";
 function ajustesAviso() {
   const a = state.settings.avisos || {}, n = a.noche || {}, s = a.semana || {};
@@ -711,26 +712,53 @@ async function programar(id, titulo, texto, url, cuando) {
   n.setTriggerDate(cuando);
   await n.schedule();
 }
+async function quitarNoches(salvo) {
+  const ids = (await Notification.allPending()).map((n) => n.identifier).filter((x) => String(x).indexOf(A_NOCHE) === 0 && salvo.indexOf(x) === -1);
+  if (ids.length) await Notification.removePending(ids);
+}
+// Devuelve lo que quedó programado, para poder enseñarlo en «Mis avisos».
 async function avisos() {
+  const e = { noche: null, semana: null, duerme: false, error: "" };
   try {
-    const a = ajustesAviso(), r = resumen(), ya = Date.now() + 20000;
-    // sigue tu hora de dormir de hoy, que puede ir bajando poco a poco
-    const sd = slDayISO(new Date()), dormir = slAbs(sd, slTargetMin(sd)), d = a.antes ? new Date(dormir.getTime() - a.antes * 60000) : hora(r.iso, a.hora);
-    const yaDuerme = ((state.sleep.log || {})[sd] || {}).bed;
-    if (!a.noche || yaDuerme) { await Notification.removePending([A_NOCHE]); await Notification.removeDelivered([A_NOCHE]); }
-    else if (d.getTime() > ya) await programar(A_NOCHE, !a.antes ? "Son las " + reloj(a.hora) : a.antes === 60 ? "En 1 hora a dormir" : "En " + a.antes + " minutos a dormir", textoNoche(r), enlace("noche"), d);
+    const a = ajustesAviso(), r = resumen(), ya = Date.now() + 20000, sd = slDayISO(new Date()), ids = [];
+    e.duerme = !!((state.sleep.log || {})[sd] || {}).bed;
+    if (e.duerme) await Notification.removeDelivered([A_NOCHE + "-" + sd]);
+    for (let i = 0; a.noche && i < 7; i++) {
+      // sigue tu hora de dormir de cada noche, que puede ir bajando poco a poco
+      const n = shiftISO(sd, i), d = a.antes ? new Date(slAbs(n, slTargetMin(n)) - a.antes * 60000) : hora(n, a.hora);
+      if (d.getTime() <= ya || (!i && e.duerme)) continue;
+      const id = A_NOCHE + "-" + n;
+      await programar(id, !a.antes ? "Son las " + reloj(a.hora) : a.antes === 60 ? "En 1 hora a dormir" : "En " + a.antes + " minutos a dormir", i ? "Marca lo que te falte y deja el celular." : textoNoche(r), enlace("noche"), d);
+      ids.push(id);
+      if (!e.noche) e.noche = d;
+    }
+    await quitarNoches(ids);
     if (!a.semana || !a.url) await Notification.removePending([A_SEMANA]);
     else {
       const dia = a.cuando === "lun" ? 1 : 0, hh = a.cuando === "lun" ? "09:00" : "20:00", hoy = localISO(new Date());
       let f = shiftISO(hoy, (dia - dateFromISO(hoy).getDay() + 7) % 7);
       if (hora(f, hh).getTime() <= ya) f = shiftISO(f, 7);
       await programar(A_SEMANA, "Tu semana está lista", "Mira cómo te fue y comparte tu cartel.", a.url + "?go=semana", hora(f, hh));
+      e.semana = hora(f, hh);
     }
-  } catch (e) { console.warn(e); } // sin permiso de avisos, el widget sigue funcionando
+  } catch (x) { console.warn(x); e.error = String(x.message || x); } // sin permiso de avisos, el widget sigue funcionando
+  return e;
 }
-async function probarAviso() {
+function cuandoEs(d) {
+  const iso = localISO(d), hoy = localISO(new Date()), h = d.getHours();
+  const dia = iso === hoy ? "hoy" : iso === shiftISO(hoy, 1) ? "mañana" : "el " + ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"][d.getDay()];
+  return dia + " a las " + (h % 12 || 12) + ":" + slPad(d.getMinutes()) + (h < 12 ? " a. m." : " p. m.");
+}
+async function misAvisos() {
+  const info = await sincronizar();
+  if (!info.F) return aviso("No se pudo abrir", info.falla.message + ".");
+  cargar(info.F);
+  const e = await avisos(), a = ajustesAviso();
+  if (e.error) return aviso("Tus avisos no se programaron", "Abre Ajustes > Notificaciones > Scriptable y permite las notificaciones. Luego vuelve a entrar aquí.");
+  const n = await aviso("Mis avisos", "Dormir: " + (e.noche ? cuandoEs(e.noche) : "apagado") + "\nTu semana: " + (e.semana ? cuandoEs(e.semana) : "apagado") + "\n\n" + (a.noche ? "La hora sale de tu horario en Sueño." : "Los enciendes en Sueño, dentro de la app."), ["Mandar uno de prueba"]);
+  if (n !== 0) return;
   await programar("cc-prueba", "Así te va a avisar", "Toca para marcar lo que falte.", enlace("noche"), new Date(Date.now() + 6000));
-  return aviso("Sal de Scriptable ahora", "El aviso llega en unos segundos. Si no llega, abre Ajustes > Notificaciones > Scriptable y actívalas.");
+  return aviso("Sal de Scriptable ahora", "Llega en unos segundos. Tus otros avisos ya quedaron programados.");
 }
 // Reemplaza este mismo script por el que está publicado con la app.
 async function actualizar() {
@@ -799,6 +827,7 @@ async function pedirGasto(nota) {
   if (!info.F) return aviso("No se guardó", info.falla.message + ".");
   cargar(info.F);
   boxEdit((x) => { x.ult = { iso: op.iso, id: op.e.id, note, amount, at: Date.now() }; });
+  await avisos();
   const n = await aviso("Guardado: " + note + " " + dinero(amount), fraseSaldo() + enEspera(info), ["Otro gasto", "Deshacer"]);
   if (n === 0) return pedirGasto();
   if (n === 1) { boxEdit((x) => { delete x.ult; }); await sincronizar([{ t: "quita", iso: op.iso, id: op.e.id }]); }
@@ -811,7 +840,7 @@ async function verHabitos() {
   const h0 = new Date().getHours(), noche = h0 >= 20 || h0 < 5, sd = slDayISO(new Date());
   const fila = (texto, alTocarla) => {
     const f = new UITableRow(); f.height = 52; f.dismissOnSelect = false; f.addText(texto);
-    if (alTocarla) f.onSelect = () => { const ops = alTocarla(); pinta(); t.reload(); tareas.push(sincronizar(ops)); };
+    if (alTocarla) f.onSelect = () => { const ops = alTocarla(); pinta(); t.reload(); tareas.push(sincronizar(ops).then(avisos)); };
     t.addRow(f);
   };
   const pinta = () => {
@@ -830,14 +859,17 @@ async function verHabitos() {
     });
   };
   pinta();
+  await avisos();
   await t.present();
   await Promise.all(tareas);
 }
 function setLocal(h, iso, v) { if (!h.doneLog) h.doneLog = {}; if (v) h.doneLog[iso] = true; else delete h.doneLog[iso]; }
 async function menu() {
-  const b = boxGet(); if (b.F) cargar(b.F);
-  const a = new Alert(), nuevo = b.F && ajustesAviso().ver > VER && ajustesAviso().url; a.title = "Control Center";
-  const op = [["Anotar gasto", () => pedirGasto()], ["Marcar hábitos", verHabitos], ["Hoy no gasté", noGaste], ["Ver el widget", async () => hacerWidget("large", "todo", await sincronizar()).presentLarge()], ["Probar un aviso", probarAviso]];
+  // primero se programan los avisos: así quedan listos aunque salgas sin cerrar el menú
+  const i = await sincronizar();
+  if (i.F) { cargar(i.F); await avisos(); }
+  const a = new Alert(), nuevo = i.F && ajustesAviso().ver > VER && ajustesAviso().url; a.title = "Control Center";
+  const op = [["Anotar gasto", () => pedirGasto()], ["Marcar hábitos", verHabitos], ["Hoy no gasté", noGaste], ["Ver el widget", async () => hacerWidget("large", "todo", await sincronizar()).presentLarge()], ["Mis avisos", misAvisos]];
   if (nuevo) op.unshift(["Actualizar el widget", actualizar]);
   op.forEach((x) => a.addAction(x[0]));
   a.addDestructiveAction("Desconectar mi cuenta"); a.addCancelAction("Cerrar");
@@ -845,7 +877,7 @@ async function menu() {
   if (op[n]) return op[n][1]();
   if (n === op.length) {
     desconectar();
-    try { await Notification.removePending([A_NOCHE, A_SEMANA]); } catch (e) { console.warn(e); }
+    try { await quitarNoches([]); await Notification.removePending([A_SEMANA]); } catch (e) { console.warn(e); }
     return aviso("Desconectado", "El iPhone ya no guarda el acceso a tu cuenta.");
   }
 }
