@@ -3730,7 +3730,7 @@ label:has(> .cc-haptics){min-height:44px}
         <li><h3>Ponlo en tu pantalla</h3><p>Deja presionada la pantalla de inicio, toca <b>Editar</b>, <b>Agregar widget</b> y busca Scriptable. Luego deja presionado el widget y toca <b>Editar widget</b>:</p>
           <dl class="wd-set"><div><dt>Script</dt><dd>Control Center</dd></div><div><dt>When Interacting</dt><dd>Run Script</dd></div><div><dt>Parameter</dt><dd>habitos o gastos</dd></div></dl></li>
       </ol>
-      <section class="av"><h3>Avisos en tu iPhone</h3><p>Llegan aunque la app esté cerrada. Necesitas tener el widget en tu pantalla.</p><div id="av-box"></div></section>
+      <section class="av"><h3>Avisos en tu iPhone</h3><p>Llegan aunque la app esté cerrada. Para ver a qué hora te toca cada uno, abre <b>Control Center</b> en Scriptable y toca <b>Mis avisos</b>.</p><div id="av-box"></div></section>
       <details class="wd-more"><summary>Anotar con tu voz o con Siri</summary><ol><li>Abre <b>Atajos</b>, toca <b>+</b> y ponle de nombre <b>Anotar</b>.</li><li>Agrega <b>Dictar texto</b>.</li><li>Agrega <b>Run Script</b> de Scriptable, elige <b>Control Center</b> y en el parámetro de texto pon <b>Texto dictado</b>.</li><li>Agrega <b>Mostrar resultado</b>.</li></ol><p>Di «Oye Siri, Anotar» y luego algo como «45 en café y ya leí».</p></details>
       <details class="wd-more"><summary>Ya tenía el widget</summary><p>Copia el widget otra vez y reemplaza todo el texto de <b>Control Center</b> en Scriptable. Luego córrelo una vez y acepta las notificaciones. Las próximas versiones se actualizan desde su menú.</p></details>
       <details class="wd-more"><summary>Quitar el acceso</summary><p>Abre <b>Control Center</b> en Scriptable y toca <b>Desconectar mi cuenta</b>. El iPhone borra el código.</p></details>
@@ -13275,7 +13275,7 @@ label:has(> .cc-haptics){min-height:44px}
       '<div class="card sl-cfg"><h2 class="sl-h">Mi horario</h2>' +
       row("Dormirme a las", "", time("bed", s.bed)) + row("Levantarme a las", "", time("wake", s.wake)) +
       row("Acercarme poco a poco", slStepText(st), sw("data-sl-step", s.step.on)) +
-      row("Avisarme", "En tu iPhone, con el widget", '<select class="cc-in" data-sl-av>' + opts.map((o) => '<option value="' + o[0] + '"' + (String(o[0]) === String(cur) ? " selected" : "") + ">" + o[1] + "</option>").join("") + "</select>") +
+      row("Avisarme", "En tu iPhone, con Scriptable", '<select class="cc-in" data-sl-av>' + opts.map((o) => '<option value="' + o[0] + '"' + (String(o[0]) === String(cur) ? " selected" : "") + ">" + o[1] + "</option>").join("") + "</select>") +
       '<details id="sl-more"' + (slMore ? " open" : "") + "><summary>Más opciones</summary>" +
       row("Marcar mi hábito solo", "«Dormir a tiempo» se marca cuando cumples", sw("data-sl-auto", s.autoHabit && state.habits.some((h) => h.id === s.autoHabit))) +
       row("Luz cálida en la noche", "Inicio muestra solo lo esencial una hora antes", sw('data-sl-f="night"', s.night)) + "</details></div>";
@@ -14779,7 +14779,7 @@ label:has(> .cc-haptics){min-height:44px}
   // V26 · Widgets del iPhone: hábitos y gastos sin abrir la app
   // El widget vive en widget.js y corre en Scriptable; aquí solo se instala y se conecta
   // =====================================================================
-  const WD_VER = 28, wd = { src: "" };
+  const WD_VER = 29, wd = { src: "" };
   function wdCopy(btn, text, said) {
     const was = btn.dataset.label || (btn.dataset.label = btn.textContent);
     const end = (ok) => { btn.textContent = ok ? said : "No se pudo copiar"; Haptics.buzz(ok ? "success" : "undo"); clearTimeout(btn._t); btn._t = setTimeout(() => { btn.textContent = was; }, 2600); };
