@@ -2,13 +2,13 @@
 // These must be at the very top of the file. Do not edit.
 // icon-color: blue; icon-glyph: check-circle;
 
-// Control Center: widgets para iPhone (V27)
+// Control Center: widgets para iPhone (V28)
 // Marca hábitos y anota gastos sin abrir la app.
 // Parámetro del widget: habitos o gastos. El tamaño grande muestra los dos.
-// También avisa en la noche si te falta algo y cuando sale el resumen de la semana.
+// También avisa antes de tu hora de dormir y cuando sale el resumen de la semana.
 // Aquí no hay datos ni contraseñas: la conexión se guarda en el llavero del iPhone.
 
-const VER = 27;
+const VER = 28;
 const K_SES = "cc.sesion", K_TOK = "cc.pase";
 let state = {};
 
@@ -300,9 +300,7 @@ function sleepCfg() {
   s.step.every = [2, 3, 4, 7].indexOf(Number(s.step.every)) !== -1 ? Number(s.step.every) : 3;
   s.step.by = [10, 15, 20, 30].indexOf(Number(s.step.by)) !== -1 ? Number(s.step.by) : 15;
   if (!/^\d{4}-\d{2}-\d{2}$/.test(s.step.start || "")) s.step.start = todayISO();
-  if (typeof s.remind !== "boolean") s.remind = true;
   if (typeof s.night !== "boolean") s.night = true;
-  if ([30, 45, 60].indexOf(Number(s.nightMin)) === -1) s.nightMin = 45;
   if (!s.log || typeof s.log !== "object") s.log = {};
   return s;
 }
@@ -323,6 +321,10 @@ function slAbs(sd, minOfDay) {
 }
 function slBedAbs(sd, hhmm) { return slAbs(sd, slMin(hhmm)); }
 function slLate(sd, hhmm) { return Math.round((slBedAbs(sd, hhmm) - slAbs(sd, slTargetMin(sd))) / 60000); }
+function avAntes(n) {
+  if ([15, 30, 45, 60].indexOf(Number(n && n.antes)) !== -1) return Number(n.antes);
+  return n && /^\d{2}:\d{2}$/.test(n.hora || "") && n.hora !== "22:30" ? 0 : 30;
+}
 
 // ---------------------------------------------------------------- guardado local
 const fm = FileManager.local();
@@ -692,7 +694,7 @@ function hacerWidget(fam, que, info) {
 const A_NOCHE = "cc-noche", A_SEMANA = "cc-semana";
 function ajustesAviso() {
   const a = state.settings.avisos || {}, n = a.noche || {}, s = a.semana || {};
-  return { noche: n.on !== false, hora: /^\d{2}:\d{2}$/.test(n.hora || "") ? n.hora : "22:30", semana: s.on !== false, cuando: s.cuando === "lun" ? "lun" : "dom", url: /^https:\/\/[^\s?#]+$/.test(a.url || "") ? a.url : "", ver: Number(a.ver) || 0 };
+  return { noche: n.on !== false, antes: avAntes(n), hora: /^\d{2}:\d{2}$/.test(n.hora || "") ? n.hora : "22:30", semana: s.on !== false, cuando: s.cuando === "lun" ? "lun" : "dom", url: /^https:\/\/[^\s?#]+$/.test(a.url || "") ? a.url : "", ver: Number(a.ver) || 0 };
 }
 // Dormir no cuenta como pendiente antes de acostarte.
 function pendientes(r) { return r.list.filter((h) => !h.done && h.id !== state.sleep.autoHabit && !/dormir|acostar/.test(normText(h.name))).length; }
@@ -700,8 +702,8 @@ function hora(iso, hhmm) { const p = iso.split("-").map(Number), t = hhmm.split(
 const reloj = (hhmm) => { const t = hhmm.split(":").map(Number); return (t[0] % 12 || 12) + ":" + String(t[1]).padStart(2, "0"); };
 function textoNoche(r) {
   const n = pendientes(r), g = !r.hay && !r.cero;
-  if (!n && !g) return "";
-  return n ? (n === 1 ? "Te falta 1 hábito" : "Te faltan " + n + " hábitos") + (g ? " y anotar tus gastos." : ".") + " Toca para marcar y a dormir." : "Falta anotar tus gastos de hoy. Toca y a dormir.";
+  if (n) return (n === 1 ? "Te falta 1 hábito" : "Te faltan " + n + " hábitos") + (g ? " y anotar tus gastos." : ".") + " Toca para marcar.";
+  return g ? "Falta anotar tus gastos de hoy. Toca para hacerlo." : "Ya marcaste todo. Deja el celular y descansa.";
 }
 async function programar(id, titulo, texto, url, cuando) {
   const n = new Notification();
@@ -712,9 +714,11 @@ async function programar(id, titulo, texto, url, cuando) {
 async function avisos() {
   try {
     const a = ajustesAviso(), r = resumen(), ya = Date.now() + 20000;
-    const t = a.noche ? textoNoche(r) : "", d = hora(r.iso, a.hora);
-    if (!t) { await Notification.removePending([A_NOCHE]); await Notification.removeDelivered([A_NOCHE]); }
-    else if (d.getTime() > ya) await programar(A_NOCHE, "Son las " + reloj(a.hora), t, enlace("noche"), d);
+    // sigue tu hora de dormir de hoy, que puede ir bajando poco a poco
+    const sd = slDayISO(new Date()), dormir = slAbs(sd, slTargetMin(sd)), d = a.antes ? new Date(dormir.getTime() - a.antes * 60000) : hora(r.iso, a.hora);
+    const yaDuerme = ((state.sleep.log || {})[sd] || {}).bed;
+    if (!a.noche || yaDuerme) { await Notification.removePending([A_NOCHE]); await Notification.removeDelivered([A_NOCHE]); }
+    else if (d.getTime() > ya) await programar(A_NOCHE, !a.antes ? "Son las " + reloj(a.hora) : a.antes === 60 ? "En 1 hora a dormir" : "En " + a.antes + " minutos a dormir", textoNoche(r), enlace("noche"), d);
     if (!a.semana || !a.url) await Notification.removePending([A_SEMANA]);
     else {
       const dia = a.cuando === "lun" ? 1 : 0, hh = a.cuando === "lun" ? "09:00" : "20:00", hoy = localISO(new Date());
@@ -819,7 +823,7 @@ async function verHabitos() {
     const log = (state.sleep.log || {})[sd] || {};
     if (log.bed) return fila("✓  Te acostaste a las " + log.bed + ". Descansa.");
     fila("☾  Ya me acosté", () => {
-      const now = new Date(), bed = slPad(now.getHours()) + ":" + slPad(now.getMinutes()), late = slLate(sd, bed), v = { bed, late, askReason: late > 20 }, a = state.habits.find((q) => q.id === state.sleep.autoHabit);
+      const now = new Date(), bed = slPad(now.getHours()) + ":" + slPad(now.getMinutes()), late = slLate(sd, bed), v = { bed, late }, a = state.habits.find((q) => q.id === state.sleep.autoHabit);
       state.sleep.log = state.sleep.log || {}; state.sleep.log[sd] = Object.assign({}, log, v);
       if (a) setLocal(a, sd, late <= 20);
       return [{ t: "cama", sd, v }].concat(a ? [{ t: "hab", iso: sd, id: a.id, v: late <= 20 }] : []);
